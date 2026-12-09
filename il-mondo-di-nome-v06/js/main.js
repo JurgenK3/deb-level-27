@@ -11,8 +11,8 @@ import { createLevel7 } from "./level7.js";
 import { createLevel8 } from "./level8.js";
 
 const $ = s => document.querySelector(s);
-const KEY = "mondo-di-nome-proto-v05"; // v0.5: chiave propria, così le versioni pubblicate prima (chiavi v04 e v02) non vengono toccate
-const OLD_KEYS = ["mondo-di-nome-proto-v04", "mondo-di-nome-proto-v02"]; // alla prima apertura si importa la configurazione della v0.4 (o v0.2/v0.3), se c'è
+const KEY = "mondo-di-nome-proto-v06"; // v0.6: chiave propria, così le versioni pubblicate prima (chiavi v05, v04 e v02) non vengono toccate
+const OLD_KEYS = ["mondo-di-nome-proto-v05", "mondo-di-nome-proto-v04", "mondo-di-nome-proto-v02"]; // alla prima apertura si importa la configurazione della v0.5 (o v0.4, v0.2/v0.3), se c'è
 
 /* Archivio locale protetto (QA-PROTO-020, 030): ogni accesso a localStorage passa da qui.
  * Se il browser lo blocca, il gioco funziona lo stesso con una copia in memoria e avvisa che i progressi non verranno salvati. */
@@ -85,6 +85,9 @@ const EXAMPLE_QUIZ2 = age => [
 ];
 
 let state = load();
+// v0.6 QA-PROTO-036: alla prima apertura, se la configurazione arriva da una chiave precedente (v0.4/v0.2), la si scrive subito sulla chiave v05
+// (le vecchie chiavi restano in sola lettura): così l'import non si perde se i dati vecchi vengono rimossi.
+if (store.get(KEY) === null && OLD_KEYS.some(k => store.get(k) !== null)) { try { save(); } catch {} }
 let frames = null, headCanvas = null;
 const isTouch = () => window.matchMedia("(pointer: coarse)").matches || touchSeen;
 let touchSeen = false;
@@ -101,6 +104,8 @@ function load() {
     return s;
   } catch { return defaults(); }
 }
+/** v0.6 QA-PROTO-037: «1 stella», non «1 stelle» (anche per l'aria-label). Mezze stelle: «1,5 stelle». */
+const starsWord = n => +n === 1 ? "stella" : "stelle";
 const quiz2 = () => EXAMPLE_QUIZ2(Math.max(18, Math.min(99, +state.age || 40)));
 /** stelle 0–3 con mezze stelle (L6): HTML per mappa e vittoria */
 function starsHTML(n, on = "★", off = "☆") {
@@ -467,9 +472,9 @@ function layoutMap() {
     const locked = L.id > pr.unlocked, stars = pr.stars[L.id] || 0;
     b.className = "node" + (locked ? " locked" : stars ? " done" : "");
     at(b, NODE_POS[L.id]);
-    b.innerHTML = `${locked ? "🔒" : L.id}<span class="lbl"></span>${locked ? "" : `<span class="st" aria-label="${fmtStars(stars)} stelle su 3">${starsHTML(stars)}</span>`}`;
+    b.innerHTML = `${locked ? "🔒" : L.id}<span class="lbl"></span>${locked ? "" : `<span class="st" aria-label="${fmtStars(stars)} ${starsWord(stars)} su 3">${starsHTML(stars)}</span>`}`;
     b.querySelector(".lbl").textContent = `${L.name}`;
-    b.setAttribute("aria-label", `Livello ${L.id}: ${L.name} (${L.kind})${locked ? ", bloccato" : `, ${fmtStars(stars)} stelle`}`);
+    b.setAttribute("aria-label", `Livello ${L.id}: ${L.name} (${L.kind})${locked ? ", bloccato" : `, ${fmtStars(stars)} ${starsWord(stars)}`}`);
     b.dataset.level = L.id;
     if (!locked) b.addEventListener("click", () => startLevel(L.id)); else b.disabled = true;
     nodes.appendChild(b);
@@ -535,7 +540,10 @@ window.addEventListener("resize", () => {
 /* Rotazione a metà livello (QA-PROTO-013) */
 function updateRotateHint() {
   const portrait = window.innerHeight > window.innerWidth;
-  $("#rotate-hint").classList.toggle("hidden", !((levelId === 1 || levelId === 4 || levelId === 7) && portrait && isTouch() && !rotateDismissed));
+  // v0.6 CD mod. 23: L5 in orizzontale invita a ruotare in verticale (il campo di L5 è alto e stretto)
+  const wantLandscape = (levelId === 1 || levelId === 4 || levelId === 7) && portrait, wantPortrait = levelId === 5 && !portrait;
+  $("#rotate-text").textContent = wantPortrait ? "Ruota il telefono in verticale per giocare meglio" : "Ruota il telefono in orizzontale per giocare meglio";
+  $("#rotate-hint").classList.toggle("hidden", !((wantLandscape || wantPortrait) && isTouch() && !rotateDismissed));
 }
 function checkOrientationChange() {
   const portrait = window.innerHeight > window.innerWidth;
@@ -568,7 +576,32 @@ window.addEventListener("popstate", () => {
 
 /* ------------------------------ LIVELLI ------------------------------ */
 let level = null, levelId = 0, paused = false, raf = 0, last = 0, quiz = null;
-function hud(l, m) { $("#hud-left").textContent = l; $("#hud-mid").textContent = m; }
+/* HUD. v0.6 (validazione CD, modifiche 20 e 21): con `rich` i glifi ♥ e ◆ diventano icone SVG da 18 px (contorno ink 2 px) e un valore
+ * {text, bar} nella striscia centrale diventa una barra di avanzamento 160×14 px con etichetta accessibile. Senza `rich` resta solo testo. */
+const HUD_ICON = {
+  "♥": `<svg class="hud-ico" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 15.6C3 11 1.8 7.4 3.4 5c1.6-2.2 4.4-1.8 5.6.6 1.2-2.4 4-2.8 5.6-.6 1.6 2.4.4 6-5.6 10.6z" fill="#C8553D" stroke="#2B2320" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  "◆": `<svg class="hud-ico" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 1.8 16 9 9 16.2 2 9z" fill="#BFE3CF" stroke="#2B2320" stroke-width="2" stroke-linejoin="round"/></svg>`,
+};
+const hudEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hudCache = { l: null, m: null };
+function hudLeft(l, rich) {
+  const key = (rich ? "R" : "T") + l; if (hudCache.l === key) return; hudCache.l = key;
+  const el = $("#hud-left");
+  if (!rich) { el.removeAttribute("role"); el.removeAttribute("aria-label"); el.textContent = l; return; }
+  el.innerHTML = [...l].map(c => HUD_ICON[c] || hudEsc(c)).join("");
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", l.replace(/◆ /g, "Scudo ").replace(/♥/g, "Vite").replace(/Scudo (◆+)/, (_, d) => "Scudo " + d.length));
+}
+function hudMid(m, rich) {
+  const bar = rich && typeof m === "object" ? m : null, txt = bar ? (bar.text || "") : String(m);
+  const key = (bar ? "B" + bar.bar + "|" : "T") + txt; if (hudCache.m === key) return; hudCache.m = key;
+  const el = $("#hud-mid");
+  if (!bar) { el.removeAttribute("role"); el.removeAttribute("aria-label"); el.textContent = txt; return; }
+  const p = Math.max(0, Math.min(100, Math.round(bar.bar)));
+  el.removeAttribute("role"); el.removeAttribute("aria-label");
+  el.innerHTML = `${txt ? `<span class="hud-txt">${hudEsc(txt)}</span>` : ""}<span class="faro-bar" role="progressbar" aria-label="${hudEsc(bar.label)} ${p}%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i><b style="left:${p}%"></b></span>`;
+}
+function hud(l, m, rich = false) { hudLeft(l, rich); hudMid(m, rich); }
 function bindTouch(id, cb) {
   const pad = $("#" + id); pad.classList.toggle("hidden", !isTouch());
   pad.querySelectorAll("[data-k]").forEach(b => {
@@ -669,7 +702,7 @@ function finishLevel(stats) {
   const w = words();
   $("#win-title").textContent = QUIZ_IDS.includes(id) ? "La porta è aperta!" : `${w.bravo}, ${state.name}!`;
   $("#win-stars").innerHTML = starsHTML(stats.stars, "★", "★");
-  $("#win-stars").setAttribute("aria-label", `${fmtStars(stats.stars)} stelle su 3`);
+  $("#win-stars").setAttribute("aria-label", `${fmtStars(stats.stars)} ${starsWord(stats.stars)} su 3`);
   $("#win-text").textContent = `«${LEVELS[id - 1].name}» completato. ${stats.detail}.` + (id === 3 ? " Si apre il Mondo 2 «L'avventura»: lo trovi sulla mappa." : id === 6 ? " Si apre il Mondo 3 «Oggi»: lo trovi sulla mappa." : id === 9 ? " Il Mondo 4 «Domani» non è incluso in questo prototipo." : "");
   $("#btn-win-map").onclick = () => openMap(id === 3 || id === 6 ? worldOf(id) + 1 : worldOf(id));
   const g = $("#win-char").getContext("2d"); g.clearRect(0, 0, 200, 500); g.drawImage(frames.idle, 0, 0);

@@ -272,3 +272,11 @@ input:focus-visible, select:focus-visible, button:focus-visible, .seg-btn:focus-
 #btn-autofire { right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); }
 /* CD mod. 22: su touch il fuoco è sempre automatico: solo etichetta, nessun pulsante */
 #btn-autofire.label-only { pointer-events: none; }
+
+/* v0.6 · validazione CD, modifiche 20 e 21: icone SVG nell'HUD e barra di avanzamento del faro */
+.hud-ico { width: 18px; height: 18px; vertical-align: -3px; margin-right: 1px; }
+.hud-txt { margin-right: 10px; }
+.faro-bar { display: inline-block; position: relative; vertical-align: middle; width: 160px; height: 14px; box-sizing: border-box; background: #F3E9D7; border: 2px solid #2B2320; border-radius: 7px; }
+.faro-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #6B9A7A; border-radius: 5px 0 0 5px; }
+.faro-bar b { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; box-sizing: border-box; background: #E0A526; border: 2px solid #2B2320; border-radius: 50%; }
+@media (max-width: 340px) { .faro-bar { width: 128px; } } /* 320 px: lo spazio tra vite e pausa è 151 px; sotto i 341 px la barra scende da 160 a 128 px (limite documentato nel README) */

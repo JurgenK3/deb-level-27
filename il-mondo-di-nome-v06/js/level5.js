@@ -19,7 +19,7 @@ export function createLevel5(api) {
   let ship, bullets, mets, pups, wave, waveT, formIdx, shield, invuln, t = 0, fireCd = 0, dbl = 0, banner = null, done = false, defeats = 0, shieldLost = 0;
   let spawned = 0, popped = 0, pupsTotal = 0, pupsGot = 0, station = null, waveStats = null;
   const keys = { left: false, right: false, up: false, down: false, fire: false };
-  const autoKey = "mondo-di-nome-proto-v05-autofire";
+  const autoKey = "mondo-di-nome-proto-v06-autofire";
   let autoFire = (() => { try { return localStorage.getItem(autoKey) === "1"; } catch { return false; } })();
   // v0.5 CD mod. 1: un solo generatore (prima i semi consecutivi mettevano tutte le stelle in una colonna); stelle a 5 punte su tutto il canvas
   const sr = rng(5);
@@ -154,7 +154,7 @@ export function createLevel5(api) {
     // v0.5 CD mod. 6: sotto i 481 px l'HUD è compatto (prima veniva troncato e lo scudo non si leggeva)
     const compact = canvas.clientWidth < 481, sh = Math.max(0, shield);
     api.hud(maxShield === Infinity ? (compact ? "◆ ∞" : "Scudo ∞") : (compact ? `◆ ${sh}` : "Scudo " + "◆".repeat(sh)),
-      compact || !spawned ? `Ondata ${wave}/3` : `Ondata ${wave}/3 · Meteorine ${popped}/${spawned}`); // CD mod. 24: niente «0/0» iniziale
+      compact || !spawned ? `Ondata ${wave}/3` : `Ondata ${wave}/3 · Meteorine ${popped}/${spawned}`, true); // CD mod. 24: niente «0/0» iniziale · v0.6 CD mod. 20: ◆ come icona SVG
   }
 
   const SKY = ["#203E56", "#2A5475", "#356A94"]; // v0.5 CD mod. 2: tinte B registrate nel Design System

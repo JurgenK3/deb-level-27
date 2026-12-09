@@ -116,3 +116,18 @@ Non è una correzione QA ma un'aggiunta di contenuto, registrata qui per complet
 | Mappa (`js/main.js`, `index.html`) | 3 pagine; «Mondo 3» si apre dopo L6; «Mondo 4» bloccato e dichiarato non incluso; cartolina 3; stelle su 27; nomi brevi delle tappe in verticale | V12 |
 
 Correzione emersa durante le prove: nella prima stesura di L7 l'interruttore del 2° piano si toccava saltando dal piano terra, e chi lo faceva restava senza modo di tornare indietro. Gli interruttori sono stati alzati (140 u sopra il piano di sotto) ed è stato aggiunto quello del 1° piano. Sempre in L7, perdere una vita rimetteva le vite al massimo: corretto prima del rilascio. Verifica: e2e «v0.5 Mondo 3», «L7 …», «L8 …», «L9 …» e QA-PROTO-034 sui 3 mondi.
+
+## v0.6 (09/12/2026): anomalie e modifiche grafiche applicate
+Base: `proto-v0.5` (non modificata), `05-qa/anomalie/registro-anomalie-v0.6.md` e `04-creative/validazione-grafica-L4-L5.md`. Come sopra, «Corretta» significa corretta dallo sviluppo e verificata dal test automatico: chiude l'anomalia solo il QA nel suo giro unico (checklist `05-qa/checklist-v0.6.md`).
+
+| ID | Gravità | Stato | Cosa è cambiato | Come verificarla |
+|---|---|---|---|---|
+| QA-PROTO-036 | P2 | Corretta (da verificare dal QA) | Dopo `load()`, se la chiave v06 non esiste e ne esiste una precedente (v05, v04, v02), si chiama `save()`: l'import è scritto subito sulla chiave v06. Primo avvio pulito: nessuna scrittura. Le vecchie chiavi non vengono mai riscritte. | e2e «v0.6 QA-PROTO-036» (da v0.5 e da v0.4) |
+| QA-PROTO-037 | P3 | Corretta (da verificare dal QA) | `starsWord()`: «1 stella» / «N stelle» in `aria-label` dei nodi, etichette dei livelli e carta di vittoria. | e2e «v0.6 QA-PROTO-037» |
+| CD 17 | P3 | Applicata | Cartolina L4 64×76 u, francobollo `#C8553D` 14×16 con bordo dentato bianco, nastro `rgba(224,165,38,.7)` 24×12 a 6°. Hit-box invariato. | e2e «mod. 17» (codice) + screenshot `70-v06-L4-cartolina.png` |
+| CD 20 | P3 | Applicata | Icone SVG 18 px: cuore `#C8553D` e rombo `#BFE3CF`, contorno `#2B2320` 2 px, solo in L4 e L5 (HUD con parametro `rich`). | e2e «mod. 20» + `71-`, `72-` |
+| CD 21 | P3 | Applicata | Barra del faro 160×14 px (128 px sotto i 341 px di larghezza), `role="progressbar"`, etichetta «Faro N%». | e2e «mod. 21» + e2e HUD compatto 320/360 |
+| CD 23 | P3 | Applicata | `updateRotateHint`: L5 con telefono in orizzontale mostra «Ruota il telefono in verticale per giocare meglio» (secondo testo in `index.html`, `#rotate-text`). | e2e «mod. 23» |
+| CD 25 | P3 | **Non applicata** | Attende la conferma del Game Designer su quali modalità ricevono il +25% (nessuna risposta nei documenti). | — |
+
+Altre anomalie aperte nel registro (008, 010, 012–019, 021–024, 026, 027, 029, 030): per 008 e 010 serve una decisione (Q1, Q2); le altre sono già corrette nel codice (vedi tabella sopra e `CORREZIONI.md` v0.2) e restano «Aperta» finché il QA non le verifica. La meccanica «Prosegui comunque» non è stata toccata.
