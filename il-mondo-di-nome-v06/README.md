@@ -1,4 +1,4 @@
-# «Il Mondo di [Nome]» · prototipo interno v0.5
+# «Il Mondo di [Nome]» · prototipo interno v0.6
 
 | Campo | Valore |
 |---|---|
@@ -6,22 +6,22 @@
 | Specifiche | `03-design/gdd-v0.1.md` (§1.2, §2.0–2.3, §3, §4, §5, §7, §8) · `04-creative/direzioni-artistiche-v0.1.md` (direzione B «Album di Carta», tecnica A) |
 | Decisioni di Jurgen applicate | Ritaglio della testa **completamente automatico** (con «Rifai ritaglio» facoltativo) · corpi uomo e donna (bambino e bambina previsti, non inclusi) · voucher non incluso nel prototipo |
 | Stato | Prototipo interno **non destinato alla vendita né ai clienti**. Grafica segnaposto. |
-| Versione | **v0.5** — telemetria di MediaPipe bloccata (QA-PROTO-033), mappa in verticale (034), README (035), grafica di L4–L5 corretta secondo la validazione del Creative Director, **Mondo 3 «Oggi» (L7–L9)** (vedi «Changelog» e `CORREZIONI.md`). Le versioni precedenti restano invariate in `06-prototipi/proto-v0.1/` … `proto-v0.4/` e online. |
-| Data | 03/12/2026 (v0.5) · 01/12/2026 (v0.4) · 27/11/2026 (v0.1–v0.3) |
-| Online | https://jurgenk3.github.io/deb-level-27/il-mondo-di-nome-v05/ (previsto, accanto a `il-mondo-di-nome/`, `-v02/`, `-v03/`, `-v04/`) |
+| Versione | **v0.6** — import dei dati precedenti scritto subito sulla chiave v06 (QA-PROTO-036), «1 stella» al singolare nelle etichette accessibili (037), grafica di L4–L5: cartolina (CD 17), icone SVG dell'HUD (20), barra del faro (21), invito a ruotare in L5 (23). Stesse meccaniche e stessi livelli della v0.5 (vedi «Changelog»). **v0.5** — telemetria di MediaPipe bloccata (QA-PROTO-033), mappa in verticale (034), README (035), grafica di L4–L5 corretta secondo la validazione del Creative Director, **Mondo 3 «Oggi» (L7–L9)** (vedi «Changelog» e `CORREZIONI.md`). Le versioni precedenti restano invariate in `06-prototipi/proto-v0.1/` … `proto-v0.4/` e online. |
+| Data | 09/12/2026 (v0.6) · 03/12/2026 (v0.5) · 01/12/2026 (v0.4) · 27/11/2026 (v0.1–v0.3) |
+| Online | https://jurgenk3.github.io/deb-level-27/il-mondo-di-nome-v06/ (previsto, accanto a `il-mondo-di-nome-v05/` e `il-mondo-di-nome-v03/`; **non pubblicato**: serve l'approvazione di Jurgen) |
 
 ## Come avviarlo
 
-**File pesanti condivisi con la v0.3.** Per non ricaricare ~15 MB, la v0.5 non contiene `models/`, `fonts/` né il WebAssembly: li prende in modo relativo da `../il-mondo-di-nome-v03/` (`lib/mediapipe/wasm/`, il modello `blaze_face_short_range.tflite`, i font). Contiene invece **solo** la libreria JS di MediaPipe in `lib/mediapipe/vision_bundle.mjs` (156 KB), copia della 1.2.3 **con la telemetria disattivata** (QA-PROTO-033, vedi «Privacy»). Online funziona perché le cartelle sono affiancate nel repo `JurgenK3/deb-level-27`. **La cartella `il-mondo-di-nome-v03/` non va cancellata né spostata finché esistono la v0.4 e la v0.5.**
+**File pesanti condivisi con la v0.3.** Per non ricaricare ~15 MB, la v0.6 non contiene `models/`, `fonts/` né il WebAssembly: li prende in modo relativo da `../il-mondo-di-nome-v03/` (`lib/mediapipe/wasm/`, il modello `blaze_face_short_range.tflite`, i font). Contiene invece **solo** la libreria JS di MediaPipe in `lib/mediapipe/vision_bundle.mjs` (156 KB), copia della 1.2.3 **con la telemetria disattivata** (QA-PROTO-033, vedi «Privacy»). Online funziona perché le cartelle sono affiancate nel repo `JurgenK3/deb-level-27`. **La cartella `il-mondo-di-nome-v03/` non va cancellata né spostata finché esistono la v0.4 e la v0.5.**
 
 In locale serve quindi una radice con le due cartelle affiancate, come su GitHub Pages:
 
 ```bash
 mkdir -p /tmp/sito && cd /tmp/sito
 ln -sfn /home/box/progetto-giochi/06-prototipi/proto-v0.3 il-mondo-di-nome-v03
-ln -sfn /home/box/progetto-giochi/06-prototipi/proto-v0.5 il-mondo-di-nome-v05
+ln -sfn /home/box/progetto-giochi/06-prototipi/proto-v0.6 il-mondo-di-nome-v06
 python3 -m http.server 8765
-# poi apri http://localhost:8765/il-mondo-di-nome-v05/
+# poi apri http://localhost:8765/il-mondo-di-nome-v06/
 ```
 
 Va servito da un server: aperto con doppio clic (`file://`) i moduli JS e il modello del volto non si caricano.
@@ -137,13 +137,21 @@ Tutta la grafica (corpi, scenari, nemici, oggetti, mappa, texture di carta) è d
 
 ## Test automatico
 ```bash
-# radice con le cartelle v03 e v05 affiancate, vedi «Come avviarlo», server su 8765
+# radice con le cartelle v03 e v06 affiancate, vedi «Come avviarlo», server su 8765
 (cd test && npm install)               # una volta: installa playwright-core
-CHROME=/usr/bin/google-chrome node test/e2e.mjs http://localhost:8765/il-mondo-di-nome-v05/
+CHROME=/usr/bin/google-chrome node test/e2e.mjs http://localhost:8765/il-mondo-di-nome-v06/
 ```
-Il test usa Chrome headless: **214 controlli nella v0.5** (sezioni «v0.5 QA-PROTO-033/034/035», «v0.5 grafica L4/L5», «v0.5 Mondo 3», «L7», «L8», «L9»; durata ~2,5 min perché il controllo di rete tiene due pagine aperte 95 s, in parallelo al resto). Nella v0.4 erano 144 (quelli della v0.1–v0.3 più le sezioni «v0.4»: file pesanti caricati da `../il-mondo-di-nome-v03/`, mappa a pagine e collegamento tra i mondi, L4 salto/scivolata/urto/buca/cartolina/faro, L5 movimento/fuoco/scudo/ondate/stazione, L6 cursore, mezza stella e segnaposto della foto, QA-PROTO-031 e 032, comandi touch di L4–L6 su telefono in orizzontale). Esito dell'ultima esecuzione in `test/ultimo-esito-e2e.log`, schermate in `screenshots/`. Il test controlla anche che non ci siano errori JS né richieste verso l'esterno.
+Il test usa Chrome headless: **235 controlli nella v0.6** (sezioni «v0.6 QA-PROTO-036/037» e «v0.6 grafica mod. 17/20/21/23»; le altre come nella v0.5: sezioni «v0.5 QA-PROTO-033/034/035», «v0.5 grafica L4/L5», «v0.5 Mondo 3», «L7», «L8», «L9»; durata ~2,5 min perché il controllo di rete tiene due pagine aperte 95 s, in parallelo al resto). Nella v0.4 erano 144 (quelli della v0.1–v0.3 più le sezioni «v0.4»: file pesanti caricati da `../il-mondo-di-nome-v03/`, mappa a pagine e collegamento tra i mondi, L4 salto/scivolata/urto/buca/cartolina/faro, L5 movimento/fuoco/scudo/ondate/stazione, L6 cursore, mezza stella e segnaposto della foto, QA-PROTO-031 e 032, comandi touch di L4–L6 su telefono in orizzontale). Esito dell'ultima esecuzione in `test/ultimo-esito-e2e.log`, schermate in `screenshots/`. Il test controlla anche che non ci siano errori JS né richieste verso l'esterno.
 
 ## Changelog
+
+### v0.6 — 09/12/2026
+Copia della v0.5 (invariata) con **solo** le correzioni sotto. Nessuna modifica a meccaniche, livelli, mappa, privacy (la CSP e la libreria senza telemetria sono identiche alla v0.5) né a decisioni ancora aperte nel pacchetto decisioni.
+- **QA-PROTO-036 (P2)**: alla prima apertura, se la configurazione arriva da una chiave precedente (v0.5, v0.4 o v0.2/v0.3), viene subito scritta sulla chiave v06 (`js/main.js`, dopo `load()`); le vecchie chiavi restano in sola lettura. Se i dati vecchi vengono rimossi, la ricarica non torna più al setup.
+- **QA-PROTO-037 (P3)**: «1 stella su 3» al singolare nell'`aria-label` dei nodi della mappa, nelle etichette dei livelli e nella carta di vittoria (`starsWord` in `js/main.js`); «1,5 stelle» e «2 stelle» restano al plurale.
+- **Grafica, validazione CD (`04-creative/validazione-grafica-L4-L5.md`)**: 17 cartolina di L4 64×76 u con francobollo terracotta 14×16 dal bordo dentato e nastro adesivo inclinato di 6° (hit-box invariato); 20 icone SVG da 18 px per ♥ (L4) e ◆ (L5), filo ink 2 px, valore in testo; 21 barra del faro 160×14 px (pista kraft, bordo ink 2 px, riempimento salvia, pomello senape) con etichetta accessibile «Faro N%» al posto del testo; 23 invito «Ruota il telefono in verticale per giocare meglio» in L5 su telefono in orizzontale. Tinte tutte della palette B / Design System. **25 (testi +25% Piccoli/Senior) non applicata**: manca la conferma del Game Designer.
+- **Chiave di salvataggio** `mondo-di-nome-proto-v06` (importa v0.5 → v0.4 → v0.2 in sola lettura; anche la preferenza del fuoco automatico di L5 passa alla chiave v06). Le versioni v0.5 e v0.4 online non vengono toccate.
+- Non toccati: «Prosegui comunque», QA-PROTO-008/010, i default V1–V12, i 36 default, il Mondo 4.
 
 ### v0.5 — 03/12/2026
 - **Privacy, QA-PROTO-033 (P1)**: telemetria di MediaPipe bloccata da una Content-Security-Policy (`connect-src 'self'`) e disattivata nella copia locale della libreria (`lib/mediapipe/vision_bundle.mjs`). Nuovo controllo di rete permanente nell'e2e (7 controlli «v0.5 QA-PROTO-033»).
@@ -183,10 +191,11 @@ Correzioni delle anomalie del report QA `05-qa/report/report-proto-v0.1.md` (reg
 ### v0.1 — 27/11/2026
 Prima versione: Mondo 1 (L1–L3), configurazione, ritaglio automatico, mappa, test e2e 36/36.
 
-## Limiti noti (v0.5)
+## Limiti noti (v0.6)
+- **v0.6**: a 320 px di larghezza la barra del faro è di 128 px (non 160) perché tra le vite e la pausa restano 151 px. Le icone e la barra sono solo in L4 e L5; gli altri livelli hanno l'HUD in testo come nella v0.5. Il +25% dei testi per Piccoli/Senior (CD 25) non è applicato.
 - **Mondo 2 (v0.4)**: durate stimate dai parametri (L4 ≈ 2 min, L5 ≈ 2,5–3 min, L6 ≈ 1,5–2 min in Avventura), non misurate con giocatori. L5 su telefono in orizzontale ha un campo stretto (il default proposto è il verticale per L5). L6 usa dati fittizi fissi e un segnaposto al posto della foto. Grafica di L4–L5 corretta nella v0.5 secondo la validazione del Creative Director (6 modifiche non applicate, vedi Changelog).
 - **Mondo 3 (v0.5)**: durate non misurate (stima L7 ≈ 1,5–2,5 min, sotto i 3–4 min del GDD; L8 ≈ 1,5–2 min). Un solo layout per la torre e per il labirinto. Grafica e scenario della mappa segnaposto; quadri della torre segnaposto etichettati. L9 usa dati fittizi fissi (le schede «frase tipica» e «passione» non sono nel modulo). Manca l'animazione che completa i nomi lunghi in L8. Comandi di L7 come L1 nel prototipo (◀ ▶ + Salto), non la camminata automatica del GDD §4.
-- **Dipendenza dalla v0.3**: se `il-mondo-di-nome-v03/` venisse cancellata, il ritaglio (wasm e modello) e i font della v0.5 smetterebbero di funzionare.
+- **Dipendenza dalla v0.3**: se `il-mondo-di-nome-v03/` venisse cancellata, il ritaglio (wasm e modello) e i font della v0.5 e della v0.6 smetterebbero di funzionare.
 - **CSP in meta**: la policy è dichiarata nella pagina (GitHub Pages non permette intestazioni HTTP proprie). Copre tutto ciò che la pagina carica; in produzione (Hetzner) va messa anche come intestazione del server.
 - **Durate da tarare**: il Mondo 1 dura 97–107 s contro i 6–8 minuti del GDD (questione nel pacchetto decisioni); L1 si attraversa in meno di 1 minuto correndo, contro i 2–3 minuti del GDD; L2 dura ~1–2 minuti. Valori di velocità e densità sono indicativi.
 - **Ritaglio**: provato con una sola foto sintetica frontale (volto trovato con confidenza 0,91) e con un'immagine senza volto. Non provato su foto reali, di profilo, scure, con occhiali scuri, con più persone, su HEIC (non supportato: il browser non lo apre; serve conversione lato server o un decoder). Il modello «short range» funziona meglio quando il volto è grande: per foto con volti piccoli il codice riprova su 5 riquadri sovrapposti, ma non è garantito. L'ovale è calcolato con proporzioni fisse: capelli molto voluminosi possono uscire dal bordo. Nessun controllo sui contenuti inappropriati. Dalla v0.2 ci sono soglie provvisorie di dimensione, confidenza, luce e inclinazione (vedi `js/face.js`, oggetto `QUALITY`), tarate solo su immagini sintetiche.

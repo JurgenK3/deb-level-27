@@ -102,7 +102,8 @@ export function createLevel4(api) {
     const lv = mode.lives === Infinity ? "♥ ∞" : "♥ " + lives;
     const got = L.shells.filter(c => c.got).length;
     const pct = Math.min(100, Math.floor(pl.x / L.end * 100)), compact = canvas.clientWidth < 481; // v0.5 CD mod. 6: HUD compatto, mai troncato
-    api.hud(lv, compact ? `Faro ${pct}%` : `Conchiglie ${got}/${L.shells.length}${L.cart.got ? " · Cartolina ✓" : ""} · Faro ${pct}%`);
+    // v0.6 CD mod. 20 e 21: vite con icona SVG, avanzamento del faro come barra (etichetta accessibile «Faro N%»)
+    api.hud(lv, { text: compact ? "" : `Conchiglie ${got}/${L.shells.length}${L.cart.got ? " · Cartolina ✓" : ""}`, bar: pct, label: "Faro" }, true);
   }
   const overHole = x1 => L.holes.some(h => x1 + 6 > h.x1 && x1 + PW - 6 < h.x2);
 
@@ -261,10 +262,16 @@ export function createLevel4(api) {
     for (const c of L.shells) if (!c.got && c.x > cam - 30 && c.x < cam + viewW + 30) drawShell(c.x, c.y);
     if (L.cart && !L.cart.got && L.cart.x > cam - 60 && L.cart.x < cam + viewW + 60) {
       const c = L.cart; g.save(); g.translate(c.x, c.y + Math.sin(t * 3) * 3); g.rotate(0.1);
-      drawPoly(g, tornRect(-26, -32, 52, 62, 41, 1), "#fff", { ink: true });
-      g.fillStyle = "#7fb0cf"; g.fillRect(-20, -26, 40, 38); g.fillStyle = COL.senape; g.beginPath(); g.arc(-6, -14, 6, 0, 7); g.fill();
-      g.fillStyle = COL.mare; g.fillRect(-20, 2, 40, 10);
-      g.fillStyle = "rgba(224,165,38,.7)"; g.fillRect(-10, -38, 20, 10);
+      // v0.6 CD mod. 17: cartolina 64×76 u con francobollo (terracotta 14×16, bordo dentato bianco) e nastro adesivo inclinato di 6°; hit-box invariato
+      drawPoly(g, tornRect(-32, -38, 64, 76, 41, 1), "#fff", { ink: true });
+      g.fillStyle = "#7fb0cf"; g.fillRect(-25, -31, 50, 46); g.fillStyle = COL.senape; g.beginPath(); g.arc(-8, -16, 7, 0, 7); g.fill();
+      g.fillStyle = COL.mare; g.fillRect(-25, 3, 50, 12);
+      g.fillStyle = COL.carta; g.fillRect(-25, 15, 50, 2); g.fillStyle = COL.ink; g.fillRect(-24, 22, 22, 3); g.fillRect(-24, 29, 34, 3); // righe d'indirizzo
+      { const sx = 8, sy = -34, sw = 18, sh = 20; g.fillStyle = "#fff"; g.fillRect(sx, sy, sw, sh);
+        g.beginPath(); for (let i = 0; i <= 4; i++) { g.moveTo(sx + i * sw / 4 + 2, sy); g.arc(sx + i * sw / 4, sy, 2, 0, 7); g.moveTo(sx + i * sw / 4 + 2, sy + sh); g.arc(sx + i * sw / 4, sy + sh, 2, 0, 7); }
+        for (let i = 0; i <= 5; i++) { g.moveTo(sx + 2, sy + i * sh / 5); g.arc(sx, sy + i * sh / 5, 2, 0, 7); g.moveTo(sx + sw + 2, sy + i * sh / 5); g.arc(sx + sw, sy + i * sh / 5, 2, 0, 7); }
+        g.fill(); g.fillStyle = COL.terracotta; g.fillRect(sx + 2, sy + 2, 14, 16); g.fillStyle = COL.carta; g.fillRect(sx + 5, sy + 6, 8, 3); }
+      g.save(); g.translate(0, -39); g.rotate(6 * Math.PI / 180); g.fillStyle = "rgba(224,165,38,.7)"; g.fillRect(-12, -6, 24, 12); g.restore();
       g.restore();
     }
     // faro (traguardo)

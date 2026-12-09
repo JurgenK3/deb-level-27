@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Il Mondo di [Nome] — prototipo interno v0.5</title>
+<title>Il Mondo di [Nome] — prototipo interno v0.6</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23E0A526%22 stroke=%22%232B2320%22 stroke-width=%223%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -17,7 +17,7 @@
   <section id="screen-setup" class="screen active" aria-labelledby="setup-title">
     <div class="page">
       <header class="panel title-panel">
-        <p class="badge">Prototipo interno v0.5 · solo per test</p>
+        <p class="badge">Prototipo interno v0.6 · solo per test</p>
         <h1 id="setup-title">Il Mondo di <span class="name-slot">[Nome]</span></h1>
         <p>Configura il gioco come farebbe chi regala. Tutto resta in questo browser: nessun dato viene inviato.</p>
       </header>
@@ -151,7 +151,7 @@
       </div>
     </div>
     <button class="btn btn-small hidden" id="btn-autofire">Fuoco automatico: no (F)</button>
-    <div id="rotate-hint" class="toast hidden">Ruota il telefono in orizzontale per giocare meglio <button class="btn btn-small" id="btn-rotate-ok">OK</button></div>
+    <div id="rotate-hint" class="toast hidden"><span id="rotate-text">Ruota il telefono in orizzontale per giocare meglio</span> <button class="btn btn-small" id="btn-rotate-ok">OK</button></div>
   </section>
 
   <!-- ============ QUIZ ============ -->
