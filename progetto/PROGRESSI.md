@@ -1,6 +1,6 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 17:18 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Ultimo aggiornamento: 11/12/2026, ore 17:21 (ora di Santo Domingo, UTC-4). Autore: GPT.*
 *Stato: v0.8 online, con 7 personaggi giocabili; v0.7 ancora disponibile (11/12/2026).*
 
 ---
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:21 | GPT | v0.9 | Aggiunta alla Super di Jurgi la gigantografia e il nuovo nome «Gancio del Capitano»; sequenza e danni invariati. |
 | 11/12/2026 17:18 | GPT | v0.8 | [Decisione del Founder] Pubblicata e verificata la v0.8 su un link separato, lasciando intatta la v0.7. |
 | 11/12/2026 17:11 | GPT | v0.8 | Adeguato GU agli altri fighter: nuove pose difensive, sgambetto a terra e calcio volante separati, foglio sinistro e test di parità su tutto il roster. La v0.7 non è stata modificata. |
 | 11/12/2026 17:05 | GPT | v0.7 (aggiornamenti online) | Aggiornato il diario con il ritocco di Melons, GU #32, le due mosse, la ricarica e la Super con ritratto rivisto; aggiunti commit, verifiche e TODO. |
@@ -61,6 +62,7 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 |---|---|
 | Ultima versione **online** | **v0.8** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) (11/12/2026; vedi §6) |
 | Versione precedente | **v0.7** – [ancora disponibile](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), invariata. |
+| Versione successiva | **v0.9** (`pacinotti-fighters-v09/`): nuovo cut-in per la Super di Jurgi. |
 | Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -95,7 +97,7 @@ Note sui nomi:
 **JURGI (#8)**
 - Attacco base: «Braccio Lungo».
 - SPECIALE: **Parabola Alta** – tiro ad arco alto che cade sulla testa dell'avversario. → + SPECIALE: **Parabola Tesa** – tiro teso e veloce in linea retta.
-- SUPER: **Spallata e Gancio** – vero post basso: si mette **di spalle** all'avversario, fa **3 palleggi**, **2 spallate all'indietro** (5 + 5), si **gira** e tira un **gancio** con il pallone che cade sulla testa dell'avversario (20).
+- SUPER: **Gancio del Capitano** in v0.9 (nelle versioni precedenti **Spallata e Gancio**). La nuova introduzione mostra a tutto schermo il ritratto pixel art di Jurgi e il titolo della mossa. La sequenza resta quella del post basso: si mette **di spalle** all'avversario, fa **3 palleggi**, **2 spallate all'indietro** (5 + 5), si **gira** e tira un **gancio** con il pallone che cade sulla testa dell'avversario (20).
 - Limite noto: la posa «di spalle» è lo sprite di profilo specchiato, non una vera vista di schiena.
 
 **BROLLO (#30)**
@@ -359,6 +361,12 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 - Nella v0.7 il motore comune già rispondeva ad A/B a terra e in salto, ma per GU guardia, accovacciata, sgambetto e colpo volante riusavano altre pose. Nella v0.8 ciascuna ha un fotogramma dedicato. Pugno A, calcio B e relative collisioni restano quelli standard del roster.
 - Aggiornato il foglio sprite di GU e aggiunto quello per il lato sinistro. Il ritratto della Super, la Doppia Mini-tripla, la ricarica a 4 secondi e la Tripla Catapulta sono invariati.
 - **Verifica:** 84 prove con input touch simulato: 7 fighter × 2 direzioni × 6 combinazioni (pugno, calcio, sgambetto con A/B e volante con A/B). Per ogni prova verificati posa, danno e altezza del colpo. Controllati i due fogli GU, le pose distinte e la regressione delle sue due mosse. Prova su dispositivo fisico ancora da fare.
+
+### v0.9 – Gancio del Capitano
+
+- **[Decisione del Founder]** La Super di Jurgi si chiama «Gancio del Capitano» e inizia con la sua gigantografia pixel art, in stile Pacinotti Fighters. Menu di selezione e titolo durante il combattimento usano il nuovo nome.
+- Nessun cambio a comandi, statistiche, risorse, tre palleggi, due spallate, giro o gancio. I ritratti di Sponchia, Melons e GU restano invariati.
+- **Verifica:** introduzione, ritratto e scritta controllati nel canvas a 844×390. Confrontata con la v0.8 la sequenza di pose e dei tre colpi a segno, in entrambe le direzioni: stessi danni e stesso esito dopo l'introduzione. Non testato su telefono reale.
 
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
