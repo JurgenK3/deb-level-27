@@ -54,7 +54,7 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultima versione **online** | **v0.7** – https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ (PR PR_V07, 11/12/2026) |
+| Ultima versione **online** | **v0.7** – https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ (PR #17, 11/12/2026) |
 | Versione **in lavorazione** | Nessuna. Prossimi passi nella sezione TODO. |
 | Personaggi giocabili | 6: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons |
 | Campi | 6 + «Casuale» |
@@ -278,7 +278,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 | v0.4 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v04/ | #14 | 11:38 |
 | v0.5 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v05/ | #15 | 12:25 |
 | v0.6 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v06/ | #16 | 13:13 |
-| v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ | PR_V07 | 11/12/2026 |
+| v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ | #17 | 11/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
