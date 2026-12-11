@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 17:44 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: rilascio v0.11, con 7 personaggi giocabili; v0.10 e versioni precedenti ancora disponibili (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 17:49 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.11 online e verificata, con 7 personaggi giocabili; v0.10 e versioni precedenti ancora disponibili (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:49 | GPT | v0.10–v0.11 | Registrati link, commit e verifiche della v0.10 (Bozzo e AB) e della v0.11 (Colpo visionario, ritratto di Brollo rifinito). Nessuna modifica al codice del gioco. |
 | 11/12/2026 17:43 | GPT | v0.11 | Nuovo nome e gigantografia della Super di Brollo. Sequenza e danni confrontati con v0.10. |
 | 11/12/2026 17:40 | GPT | v0.10 | Esteso il raggio di Fisico in Area di Bozzo e aggiunti i ritratti introduttivi delle Super di Bozzo e AB; sequenze e danni invariati. |
 | 11/12/2026 17:22 | GPT | v0.9 | [Decisione del Founder] Pubblicata e verificata la v0.9 su link separato; v0.8 invariata. |
@@ -63,11 +64,15 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.11** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/) (11/12/2026; vedi §6) |
+| Ultima versione **online** | **v0.11** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/) (11/12/2026; vedi §6) |
 | Versioni precedenti | [v0.10](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/), [v0.9](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/), [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
 | Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
+
+**Verifica v0.11 (11/12/2026, circa 17:46 UTC-4):** il sito serve la pagina, gli script e il ritratto corretto di Brollo. La v0.10 resta raggiungibile.
+
+**Verifica v0.10 (11/12/2026, circa 17:41 UTC-4):** il sito serve la pagina, gli script e i ritratti di Bozzo e AB. La v0.9 resta raggiungibile.
 
 **Verifica v0.9 (11/12/2026, circa 17:22 UTC-4):** verificati su GitHub Pages titolo, script e ritratto di Jurgi; anche la v0.8 resta raggiungibile.
 
@@ -113,7 +118,7 @@ Note sui nomi:
 **AB (#9)**
 - Attacco base: «Colpo Rapido».
 - SPECIALE: **Contropiede Fulmine** – scatto rapidissimo in avanti che travolge (12). In aria, SPECIALE: **Schiacciata Potente** – schiacciata verso il basso (13).
-- SUPER: **Schiacciata in Testa** – salta altissimo e schiaccia il pallone sulla testa dell'avversario (24). Nella v0.5: apice del salto abbassato, pallone allineato a quello dello sprite.
+- SUPER: **Schiacciata in Testa** – salta altissimo e schiaccia il pallone sulla testa dell'avversario (24). Nella v0.5: apice del salto abbassato, pallone allineato a quello dello sprite. Dalla v0.10 si apre con il ritratto di AB e «Ti schiaccio in testa!».
 
 **SPONCHIA (#77, ALE)**
 - Attacco base: «Braccia Lunghe».
@@ -123,7 +128,7 @@ Note sui nomi:
 **BOZZO (#91, Sean)**
 - Attacco base: «Colpo Solido».
 - SPECIALE: **Fisico in Area** – zona attorno a sé che spinge via e colpisce chi si avvicina (8). In v0.10 il raggio orizzontale e la relativa aura visiva passano da 48 a 56 pixel logici (+17% circa); altezza, danno e durata invariati. → + SPECIALE: **Esperienza in Area** – colpo in avanzamento (13), invariato.
-- SUPER: **Stoppata** (v0.5) – **è l'avversario a tirare**; Sean salta e **stoppa** il tiro, poi il pallone viene **ricacciato addosso all'avversario** (24).
+- SUPER: **Stoppata** (v0.5) – dalla v0.10 si apre con il ritratto di Bozzo e «Ti inchiodo a terra!». Poi **è l'avversario a tirare**; Sean salta e **stoppa** il tiro, poi il pallone viene **ricacciato addosso all'avversario** (24).
 
 **MELONS (#5, Manuel)**
 - Attacco base: «Colpo Corto».
@@ -287,9 +292,9 @@ Nota: `LEGGIMI.md` dice «Nulla è stato pubblicato: la pubblicazione spetta al 
 
 ## 6. Storico versioni
 
-Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli di unione della PR, convertiti in ora di Santo Domingo (UTC-4).
+Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo Domingo (UTC-4): per i primi rilasci, unione della PR; per i più recenti, verifica online indicativa.
 
-| Versione | Link | PR | Pubblicata (UTC-4) |
+| Versione | Link | PR / commit | Pubblicata (UTC-4) |
 |---|---|---|---|
 | v0.1 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v01/ (rimossa dal sito) | #11 | 09:30 |
 | v0.2 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v02/ (rimossa dal sito) | #12 | 10:06 |
@@ -300,6 +305,8 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 | v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ | #17 | 11/12/2026 |
 | v0.8 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/ | [f0e3a19](https://github.com/JurgenK3/deb-level-27/commit/f0e3a1979a9caaab3629215688329a17081b311a) | 17:18 |
 | v0.9 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/ | [3e9aac0](https://github.com/JurgenK3/deb-level-27/commit/3e9aac090913089b17848b05298dea439c5eb8db) | 17:22 |
+| v0.10 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/ | [69822a0](https://github.com/JurgenK3/deb-level-27/commit/69822a022f1af686ebd27fc8184219054f19eb36) | ~17:41 |
+| v0.11 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/ | [c826c6b](https://github.com/JurgenK3/deb-level-27/commit/c826c6b8d4d0e1c266657778824dba7011f002d2) | ~17:46 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
