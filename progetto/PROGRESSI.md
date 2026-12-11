@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 17:49 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.11 online e verificata, con 7 personaggi giocabili; v0.10 e versioni precedenti ancora disponibili (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 17:59 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: rilascio v0.12, con 8 personaggi giocabili; v0.11 e versioni precedenti ancora disponibili (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:56 | GPT | v0.12 | Aggiunto Marcy #11 (vice capitano), ottavo fighter, con Doppia Stampellata e Schema del Vice; test di parità su tutto il roster. |
 | 11/12/2026 17:49 | GPT | v0.10–v0.11 | Registrati link, commit e verifiche della v0.10 (Bozzo e AB) e della v0.11 (Colpo visionario, ritratto di Brollo rifinito). Nessuna modifica al codice del gioco. |
 | 11/12/2026 17:43 | GPT | v0.11 | Nuovo nome e gigantografia della Super di Brollo. Sequenza e danni confrontati con v0.10. |
 | 11/12/2026 17:40 | GPT | v0.10 | Esteso il raggio di Fisico in Area di Bozzo e aggiunti i ritratti introduttivi delle Super di Bozzo e AB; sequenze e danni invariati. |
@@ -64,9 +65,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultima versione **online** | **v0.11** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/) (11/12/2026; vedi §6) |
-| Versioni precedenti | [v0.10](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/), [v0.9](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/), [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
-| Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
+| Ultimo rilascio | **v0.12** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v12/) (11/12/2026; vedi §6) |
+| Versioni precedenti | [v0.11](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/), [v0.10](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/), [v0.9](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/), [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
+| Personaggi giocabili | 8: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -95,6 +96,7 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 91 | Sean Bozzo | **BOZZO** | Veterano, esperienza e fisico | 2 | 4 | 3 | 4 | 140 |
 | 5 | Manuel Meloni | **MELONS** | Infiltrato veloce | 5 | 2 | 2 | 2 | 120 |
 | 32 | GU | **GU** | Tiratore tecnico | 3 | 3 | 5 | 4 | 140 |
+| 11 | MARCY | **MARCY** | Vice capitano, lettura di gioco (dalla v0.12) | 3 | 3 | 4 | 3 | 130 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
@@ -143,6 +145,13 @@ Note sui nomi:
 - Attacco base: «Colpo Corto».
 - SPECIALE: **Doppia Mini-tripla** – due tiri alti rapidi in sequenza, mirati alla testa al momento del rilascio. Il colpo conta in discesa ed è parabile in piedi. **Ricarica di 4 s di gioco (240 frame attivi)** dall'avvio della mossa; su telefono il pulsante mostra un conto alla rovescia. Durante la ricarica, un nuovo tocco non fa partire la Speciale né consuma barra.
 - SUPER: **Tripla Catapulta** – schermata a tutto schermo con il ritratto pixel art e **«Adesso tiro da tre!»**; GU carica il pallone dietro la testa e lo lancia con un arco molto alto. Il pallone rompe il muro e sono i mattoni a colpire una sola volta l'avversario nella zona di caduta. Si può schivare uscendo dalla zona oppure parare in piedi. La Super resta disponibile durante la ricarica della Speciale se la barra è piena.
+
+---
+
+**MARCY (#11, dalla v0.12)**
+- Attacchi normali e difese come il resto del roster: pugno A, calcio B, sgambetto con ↓ + A/B, colpo volante con A/B in aria e guardia alta/bassa.
+- SPECIALE: **Doppia Stampellata** – due colpi ravvicinati parabili. Usa le regole comuni della barra della Super, senza una ricarica extra.
+- SUPER: **Schema del Vice** – a barra piena si apre la gigantografia; Marcy porta in campo la lavagna, disegna in rapida sequenza cerchi, una croce e una freccia, poi lascia cadere la lavagna sulla testa dell'avversario. L'area di caduta è segnalata e si può schivare uscendo dalla zona oppure parare in piedi. Al massimo un impatto per Super.
 
 ---
 
@@ -396,6 +405,13 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - Il ritratto si chiude prima della trasformazione originale. Scatto, riapparizione alle spalle e onda conservano comandi, pose, proprietà e danni della v0.10. Con Brollo tutti e sette i fighter hanno una schermata introduttiva per la Super.
 - **Verifica:** titolo e ritratto renderizzati a 844×390; input touch simulato da entrambi i lati, stessa sequenza e stesso danno rispetto a v0.10. Controllati anche i sei ritratti già presenti. Prova su telefono reale ancora da fare.
 
+### v0.12 – Marcy, il Vice
+
+**[Decisione del Founder]** Pubblicazione approvata l'11/12/2026 alle 17:59 UTC-4, su link separato dalla v0.11.
+
+- **[Decisione del Founder]** Nuovo personaggio con doppio colpo di stampelle e Super «Schema del Vice», con gigantografia, disegno rapido e lavagna in caduta. Nessun cambiamento alle mosse o alle statistiche dei sette fighter precedenti.
+- **Verifica:** 96 attacchi normali con input touch simulato (8 fighter × 2 direzioni × 6 comandi), inclusi pugno, calcio, sgambetto e colpo volante; verificate le guardie di Marcy e le sue pose dedicate nei due fogli sprite. Testate Speciale a segno/parata/a vuoto, regole della barra, schermata della Super, disegno progressivo, impatto singolo e schivata. Prova su telefono fisico ancora da fare; bilanciamento a 8 non ancora misurato.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -448,7 +464,7 @@ A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a f
 - Jurgi «di spalle» nella super è lo sprite di profilo specchiato.
 - Somiglianza di Melons: il Founder ha approvato la gigantografia del cut-in; il giudizio del Founder sui nuovi sprite in campo della v0.7 è ancora da raccogliere *(non verificato)*.
 - Modalità previste dal piano ma non presenti: Arcade a 7 avversari, Allenamento, 1 contro 1. Oggi si gioca solo giocatore contro CPU *(verificato dal codice: schermate titolo, selezione, campo, presentazione, incontro, risultato)*.
-- Rosa: 7 personaggi su 21.
+- Rosa: 8 personaggi su 21.
 - **Privacy**: il piano segnalava che pubblicare su un GitHub Pages pubblico rende visibili volti, nomi e soprannomi dei giocatori, e che il consenso riguardava l'uso dell'immagine nel gioco, non necessariamente la pubblicazione online. Le pagine hanno `noindex`, ma il repository è pubblico. Da chiarire con il Founder se serve.
 
 ### TODO
