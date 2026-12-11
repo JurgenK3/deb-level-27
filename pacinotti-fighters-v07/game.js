@@ -1,4 +1,5 @@
 /* PACINOTTI FIGHTERS - v0.7 (tappa 1)
+   GU #32: Doppia Mini-tripla e Tripla Catapulta con crollo del muro.
    Novita' v0.6: sesto fighter MELONS (Manuel Meloni, #5, infiltrato): speciale Back-door (teletrasporto alle spalle) e super BACK DOOR
    (5 teletrasporti davanti/dietro con immagine residua, passaggio da fuori schermo alle spalle, ricezione e tiro in testa).
    Novita' v0.5: pallone proporzionato (diametro ~ larghezza della testa) in TUTTE le mosse con palla; Jurgi post basso vero (spalle all'avversario,
@@ -46,7 +47,10 @@ var CHARS = [
     mv: { atk: 'Colpo Solido', spc: 'Fisico in Area', fwd: 'Esperienza in Area', sup: 'Stoppata', supD: 'L\'avversario tira, Sean salta e stoppa: il pallone gli torna addosso' } },
   { id: 'melons', name: 'MELONS', num: 5, full: 'Manuel Meloni', tag: 'INFILTRATO', skill: 'Infiltrato veloce',
     st: { vel: 5, pot: 2, por: 2, res: 2 }, jersey: '#f4f4f4', trim: '#2a4fbf', skin: '#d99a6a', hair: '#2a1a10',
-    mv: { atk: 'Colpo Corto', spc: 'Back-door', sup: 'Back Door', supD: 'Si teletrasporta davanti e dietro l\'avversario, riceve il passaggio da dietro e gli tira il pallone in testa' } }
+    mv: { atk: 'Colpo Corto', spc: 'Back-door', sup: 'Back Door', supD: 'Si teletrasporta davanti e dietro l\'avversario, riceve il passaggio da dietro e gli tira il pallone in testa' } },
+  { id: 'gu', name: 'GU', num: 32, full: 'GU', tag: 'TIRATORE', skill: 'Tiratore tecnico',
+    st: { vel: 3, pot: 3, por: 5, res: 4 }, jersey: '#f4f4f4', trim: '#2a4fbf', skin: '#c38a62', hair: '#221913',
+    mv: { atk: 'Colpo Corto', spc: 'Doppia Mini-tripla', sup: 'Tripla Catapulta', supD: 'Tiro da dietro la testa: sfonda il muro e fa piovere mattoni' } }
 ];
 var MEL_K = 2.2;   // v0.7: moltiplicatore dei danni di Melons (colpi normali e Back-door; la super e' esclusa)
 var BRO_K = 1.02;   // v0.7: piccola spinta ai danni di Brollo
@@ -558,7 +562,7 @@ function proj(f, o) {
   var p = { owner: f.side, x: f.x + f.dir * 22, y: o.y || 52, vx: o.vx * f.dir, vy: o.vy || 0, g: o.g || 0,
     dmg: o.dmg, r: o.r || 5, life: o.life || 160, kind: o.kind || 'ball', home: o.home || 0, arc: !!o.arc,
     unblock: !!o.unblock, kd: !!o.kd, name: o.name, stun: o.stun || 16, hearts: o.hearts || 0, bounce: !!o.bounce,
-    noBoost: !!o.noBoost, big: !!o.big, trail: (o.kind || 'ball') === 'kiss' ? null : [], hitDone: false };
+    noBoost: !!o.noBoost, big: !!o.big, highArc: !!o.highArc, radiusVisual: o.radiusVisual || 0, trail: (o.kind || 'ball') === 'kiss' ? null : [], hitDone: false };
   if (f.mv && f.mv.spcTok && f.mv.spcTok.res === null) { p.spcTok = f.mv.spcTok; p.spcTok.proj++; }   // proiettile di una SPECIALE: l'esito conta per la barra
   game.projs.push(p); return p;
 }
@@ -613,7 +617,79 @@ function bdJump(f, o, nx, pose) {
   for (i = 0; i < 8; i++) spark(nx, f.y + 20 + i * 8, '#ffffff');
   sfx('special');
 }
+// GU: i tiri rapidi puntano alla testa all'uscita; la super colpisce
+// solo nella zona visibile di caduta dei mattoni, non con il pallone.
+var GU_FLIGHT = 43, GU_RAIN = 21, GU_BREAK_Y = 118, GU_WIDTH = 44;
+function guMini(f) {
+  var o = other(f), T = 19, startX = f.x + f.dir * 16, startY = f.y + 90, g = 0.30;
+  var endX = clampN(o.x + (o.vx + o.kb) * 6, 16, ARENA_W - 16);
+  var p = proj(f, { kind: 'guMini', vx: ((endX - startX) / T) * f.dir,
+    vy: (o.y + 76 - startY) / T + g * (T + 1) / 2, y: startY, g: g,
+    arc: true, highArc: true, radiusVisual: 4.6, dmg: 6, r: 5, life: 38, stun: 10, bounce: true, name: 'mini-tripla' });
+  p.x = startX;
+  sfx('swingP');
+}
+function guCatapult(f) {
+  var o = other(f);
+  var x = clampN(o.x, 18, ARENA_W - 18);
+  game.fx.push({ k: 'guCatapult', owner: f.side, x: x, y: GU_BREAK_Y, fromX: f.x + f.dir * 20,
+    fromY: f.y + 93, life: GU_FLIGHT + GU_RAIN + 32, t: 0, dir: f.dir, debris: [] });
+  sfx('swingP');
+}
+function guArc(e, t) {
+  var u = clampN(t / GU_FLIGHT, 0, 1);
+  return { x: e.fromX + (e.x - e.fromX) * u, y: e.fromY + (e.y - e.fromY) * u + 4 * 77 * u * (1 - u) };
+}
+function updateGuCatapult(e) {
+  var a = e.t - GU_FLIGHT;
+  if (a === 0) {
+    var impact = guArc(e, GU_FLIGHT);
+    for (var i = 0; i < 18; i++) {
+      var j = i % 6, row = Math.floor(i / 6);
+      e.debris.push({ x: impact.x - 20 + j * 8, y: impact.y - row * 8,
+        vx: (j - 2.5) * 0.43, vy: 2.5 + (i % 4) * 0.35, spin: (i % 2 ? -1 : 1) * (0.08 + (i % 3) * 0.03), shade: i % 3 });
+    }
+    game.shake = Math.max(game.shake, 10);
+    game.fx.push({ k: 'flash', x: e.x, y: GU_BREAK_Y, life: 10, t: 0, red: true });
+    spark(e.x, GU_BREAK_Y, '#ffc183'); sfx('ballHit'); sfx('hitK'); vibe(40);
+  }
+  if (a >= 0) for (var i = 0; i < e.debris.length; i++) {
+    var b = e.debris[i];
+    if (b.y > 3 || b.vy > 1) { b.vy -= 0.36; b.x += b.vx; b.y += b.vy; if (b.y <= 3) { b.y = 3; b.vy *= -0.29; b.vx *= 0.45; } }
+  }
+  if (game.phase === 'fight' && a >= GU_RAIN && a <= GU_RAIN + 9 && !e.struck) {
+    var f = game.fighters[e.owner], o = other(f), head = hurt(o).y1;
+    // Una sola collisione, durante la pioggia; salto, scatto o guardia alta danno una difesa.
+    if (!o.invul && o.state !== 'ko' && o.state !== 'down' && Math.abs(o.x - e.x) <= 29 && head <= 102 && head >= 52) {
+      e.struck = true;
+      damage(f, o, { dmg: 25, stun: 28, kb: 3, kd: true, lvl: 'high', onHit: function () {
+        game.shake = Math.max(game.shake, 13); sfx('ballHit'); spark(o.x, head, '#ffc183');
+      } }, true);
+    }
+  }
+}
 var SPECIALS = {
+  gu: {
+    spc: function (f) {
+      if (f.y > 0) return null;
+      return { name: 'DOPPIA MINI-TRIPLA', pose: 'guWind', stat: 'special', dur: 37, upd: function (f, t) {
+        f.vx = 0;
+        f.mv.pose = (t < 7 || (t >= 16 && t < 24)) ? 'guWind' : 'special';
+        f.mv.ball = f.mv.pose === 'guWind' ? function () { return [-9, 86]; } : null;
+        if (t === 7 || t === 24) guMini(f);
+      } };
+    },
+    sup: function () {
+      return { name: 'TRIPLA CATAPULTA', pose: 'guWind', stat: 'super', dur: 43, armor: true, freeze: 16, upd: function (f, t) {
+        f.vx = 0;
+        if (t === 1) sfx('cutin');
+        if (t < 21) {
+          f.mv.pose = t < 17 ? 'guWind' : 'guRelease';
+          f.mv.ball = function () { var q = clampN((t - 15) / 6, 0, 1); return [-13 + q * 33, 86 + 7 * q + 4 * Math.sin(q * Math.PI)]; };
+        } else if (t === 21) { f.mv.pose = 'guRelease'; f.mv.ball = null; guCatapult(f); }
+      } };
+    }
+  },
   jurgi: {
     spc: function (f, inp) {
       if (f.y > 0) return null;
@@ -1096,12 +1172,12 @@ function updateProjectiles() {
     // collisione col bersaglio
     var hb = hurt(tgt);
     if (p.trail && !p.bouncing) { p.trail.push([p.x, p.y]); if (p.trail.length > 9) p.trail.shift(); }
-    if (!p.bouncing && p.x + p.r > hb.x0 && p.x - p.r < hb.x1 && p.y + p.r > hb.y0 && p.y - p.r < hb.y1 &&
+    if (!p.bouncing && (!p.highArc || p.vy < 0) && p.x + p.r > hb.x0 && p.x - p.r < hb.x1 && p.y + p.r > hb.y0 && p.y - p.r < hb.y1 &&
         !tgt.invul && tgt.state !== 'ko' && tgt.state !== 'down') {
       var owner = game.fighters[p.owner];
       var hh = p.hearts;
-      damage(owner, tgt, { tok: p.spcTok, noBoost: p.noBoost, dmg: p.dmg, stun: p.stun, kb: 2.5, kd: p.kd, unblock: p.unblock, chip: 1,
-        onHit: hh ? function () { tgt.hearts = hh; sfx('heartHit'); spark(tgt.x, tgt.y + 84, '#ff6fa8'); } : null }, true);
+      damage(owner, tgt, { tok: p.spcTok, noBoost: p.noBoost, dmg: p.dmg, stun: p.stun, kb: 2.5, kd: p.kd, unblock: p.unblock, chip: 1, lvl: p.highArc ? 'high' : undefined,
+        onHit: hh ? function () { tgt.hearts = hh; sfx('heartHit'); spark(tgt.x, tgt.y + 84, '#ff6fa8'); } : p.kind === 'guMini' ? function () { spark(p.x, p.y, '#ffd567'); } : null }, true);
       if (p.bounce) {   // v0.4: il pallone grande rimbalza via dalla testa con un lampo
         p.bouncing = true; p.vy = 3.4; p.vx = -Math.sign(p.vx || 1) * 1.7; p.g = 0.24; p.life = 34; p.flash = 7; p.home = 0;
         game.fx.push({ k: 'flash', x: p.x, y: p.y, life: 9, t: 0 }); sfx('ballHit');
@@ -1155,10 +1231,10 @@ function cpuThink(f, inp, lvl) {
   ai.thinkT = L.think + ((Math.random() * L.think) | 0);
   inp.left = inp.right = inp.up = inp.down = 0;
   var r = Math.random();
-  if (f.meter >= 100 && Math.random() < L.sup && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300 }[c.id])) { inp.sup = 1; return; }
+  if (f.meter >= 100 && Math.random() < L.sup && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305 }[c.id])) { inp.sup = 1; return; }
   if (dist > 150) {
     if ((c.id === 'jurgi' && r < L.spc * 1.3 || c.id === 'brollo' && r < L.spc * 0.5)) { inp.spc = 1; if (c.id === 'brollo') inp[fwd] = 1; return; }
-    if (c.id === 'ab' && r < L.spc) { inp.spc = 1; return; }
+    if ((c.id === 'ab' || c.id === 'gu') && r < L.spc) { inp.spc = 1; return; }
     if (c.id === 'melons' && f.bdCd <= 0 && r < L.spc * 1.2) { inp.spc = 1; return; }          // Back-door: entra alle spalle anche da lontano
     inp[fwd] = 1; if (Math.random() < 0.08) inp.up = 1; return;
   }
@@ -1230,6 +1306,7 @@ function updateFight() {
   separate();
   updateProjectiles();
   for (var i = game.fx.length - 1; i >= 0; i--) { var e = game.fx[i]; e.t++;
+    if (e.k === 'guCatapult') updateGuCatapult(e);
     if (e.k === 'spark') { e.x += e.vx; e.y += e.vy; e.vy -= 0.1; }
     if (e.k === 'bball' && !e.fixed) { e.vy -= 0.24; e.x += e.vx; e.y += e.vy; if (e.y < BIG_R && e.vy < 0) { e.y = BIG_R; e.vy = -e.vy * 0.55; e.vx *= 0.8; } }
     if (e.t >= e.life) game.fx.splice(i, 1); }
@@ -1438,10 +1515,52 @@ function drawBigBall(x, y, r, flash, energy) {
   if (energy) { ctx.strokeStyle = 'rgba(255,60,20,' + (0.6 + 0.3 * Math.sin(t / 2)) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r + 2.5, 0, 6.28); ctx.stroke(); }
   ctx.restore();
 }
+function drawGuBrick(x, y, w, h, shade) {
+  ctx.fillStyle = '#4e2b29'; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = ['#b85b42', '#ce7150', '#a84c3b'][shade]; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+  ctx.fillStyle = '#e29268'; ctx.fillRect(x + 1, y + 1, w - 2, 1);
+}
+function drawGuWall(e, cam) {
+  var fall = e.t - GU_FLIGHT;
+  if (e.t < 14 || fall >= 14) return;
+  var height = fall < 0 ? GU_BREAK_Y : Math.max(0, 83 - fall * 6);
+  if (!height) return;
+  var left = Math.round(e.x - cam - GU_WIDTH / 2), top = Math.round(GROUND - height);
+  ctx.save(); ctx.globalAlpha = fall < 0 ? Math.min(0.96, (e.t - 13) / 8) : Math.max(0, 0.75 - fall * 0.04);
+  ctx.beginPath(); ctx.rect(left, top, GU_WIDTH, height); ctx.clip();
+  ctx.fillStyle = '#c49b80'; ctx.fillRect(left, top, GU_WIDTH, height);
+  for (var r = 0; r < Math.ceil(height / 8); r++) {
+    for (var c = -1; c < 5; c++) drawGuBrick(left + c * 12 + (r % 2) * 6, top + r * 8, 12, 8, (r + c + 4) % 3);
+  }
+  if (fall < 0 && e.t > GU_FLIGHT - 9) {
+    ctx.strokeStyle = '#4a2627'; ctx.lineWidth = 1.6; ctx.beginPath();
+    ctx.moveTo(left + 22, top); ctx.lineTo(left + 17, top + 13); ctx.lineTo(left + 27, top + 22);
+    ctx.lineTo(left + 19, top + 35); ctx.lineTo(left + 25, top + 44); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawGuCatapult(e, cam) {
+  if (e.t < GU_FLIGHT) {
+    for (var i = 7; i >= 0; i--) {
+      var p = guArc(e, e.t - i * 1.8); var q = i / 8;
+      if (i && e.t > i * 1.8) { ctx.fillStyle = 'rgba(255,213,100,' + (0.5 - q * 0.45) + ')'; ctx.beginPath();
+        ctx.arc(p.x - cam, GROUND - p.y, 6 - q * 4, 0, Math.PI * 2); ctx.fill(); }
+      if (i === 0) drawBigBall(p.x - cam, GROUND - p.y, 7.2, true, false);
+    }
+  } else {
+    var dt = e.t - GU_FLIGHT;
+    for (var i = 0; i < e.debris.length; i++) {
+      var b = e.debris[i];
+      ctx.save(); ctx.globalAlpha = Math.min(1, (e.life - e.t) / 12);
+      ctx.translate(Math.round(b.x - cam), Math.round(GROUND - b.y)); ctx.rotate(b.spin * Math.min(dt, 40));
+      drawGuBrick(-5, -3, 10, 6, b.shade); ctx.restore();
+    }
+  }
+}
 function drawProjTrail(p, cam) {
   if (!p.trail) return;
   for (var i = 0; i < p.trail.length; i++) {
-    var q = p.trail[i], a = (i + 1) / p.trail.length, rr = BIG_R * (0.3 + 0.6 * a);
+    var q = p.trail[i], a = (i + 1) / p.trail.length, rr = (p.radiusVisual || BIG_R) * (0.3 + 0.6 * a);
     if (p.kind === 'wave') { ctx.fillStyle = 'rgba(255,' + (30 + 60 * a) + ',10,' + (0.3 + 0.55 * a) + ')'; }
     else { ctx.fillStyle = 'rgba(255,190,90,' + (0.12 + 0.3 * a) + ')'; }
     ctx.beginPath(); ctx.arc(q[0] - cam, GROUND - q[1], rr, 0, 6.28); ctx.fill();
@@ -1574,7 +1693,9 @@ function drawTitle() {
   txt('PALESTRA PACINOTTI MESTRE', VW / 2, y + 52, 8, '#9fd8ff');
   txt(VERSION, VW / 2 + 70, y + 31, 11, '#ffd23f', 'left', '#7a1010');
   var t = game.t;
-  var TX = [-190, -145, -100, 100, 145, 190]; for (var i = 0; i < CHARS.length; i++) drawSprite(CHARS[i].id, 'idle', VW / 2 + TX[i] * Math.min(1, VW / 440), VH - 6 + Math.sin(t / 12 + i) * 0.6, i < 3 ? 1 : -1, { sc: 0.62, alpha: 0.95 });
+  // Tre fighter a sinistra, quattro a destra, senza coprire il pulsante GIOCA.
+  var TX = [-190, -150, -110, 93, 128, 163, 198];
+  for (var i = 0; i < CHARS.length; i++) drawSprite(CHARS[i].id, 'idle', VW / 2 + TX[i] * Math.min(1, (VW - 20) / 440), VH - 6 + Math.sin(t / 12 + i) * 0.6, i < 3 ? 1 : -1, { sc: 0.60, alpha: 0.95 });
   BTN = [];
   var bw = 120, bx = VW / 2 - bw / 2, by = y + 66;
   button('GIOCA', bx, by, bw, 20, goSelect, t % 40 < 26);
@@ -1658,14 +1779,16 @@ function drawFight() {
     else if (e.k === 'ghost') { var ga = 0.8 * (1 - e.t / e.life); drawSprite(e.id, e.pose, e.x - cam, GROUND - e.y, e.dir, { alpha: ga * 0.75, white: true }); drawSprite(e.id, e.pose, e.x - cam, GROUND - e.y, e.dir, { alpha: ga * 0.3 }); }
     else if (e.k === 'streak') { var sa = 0.55 * (1 - e.t / e.life), sx0 = Math.min(e.x0, e.x1) - cam, sw = Math.abs(e.x1 - e.x0); ctx.fillStyle = 'rgba(150,225,255,' + sa + ')'; ctx.fillRect(sx0, GROUND - e.y - 26, sw, 52); ctx.fillStyle = 'rgba(255,255,255,' + sa + ')'; ctx.fillRect(sx0, GROUND - e.y - 3, sw, 6); }
   });
+  game.fx.forEach(function (e) { if (e.k === 'guCatapult') drawGuWall(e, cam); });
   game.fx.forEach(function (e) { if (e.k === 'trail') drawSprite(e.id, e.pose, e.x - cam, GROUND - e.y, e.dir, { alpha: 0.35 * (1 - e.t / e.life) }); });
   var F = game.fighters;
   var order = F[0].state === 'move' ? [1, 0] : [0, 1];
   order.forEach(function (i) { drawFighter(F[i], cam); });
   game.projs.forEach(function (p) {
-    if (p.kind !== 'kiss') { drawProjTrail(p, cam); drawBigBall(p.x - cam, GROUND - p.y, BIG_R, p.flash > 0, p.kind === 'wave'); }
+    if (p.kind !== 'kiss') { drawProjTrail(p, cam); drawBigBall(p.x - cam, GROUND - p.y, p.radiusVisual || BIG_R, p.flash > 0, p.kind === 'wave'); }
     else drawBall(p.x - cam, GROUND - p.y, p.r, p.kind); });
   game.fx.forEach(function (e) { if (e.k === 'sline') { ctx.strokeStyle = 'rgba(255,200,120,' + 0.7 * (1 - e.t / e.life) + ')'; ctx.lineWidth = 5 * (1 - e.t / e.life) + 1; ctx.beginPath(); ctx.moveTo(e.x0 - cam, GROUND - e.y0); ctx.lineTo(e.x1 - cam, GROUND - e.y1); ctx.stroke(); } });
+  game.fx.forEach(function (e) { if (e.k === 'guCatapult') drawGuCatapult(e, cam); });
   game.fx.forEach(function (e) { if (e.k === 'bball') drawBigBall(e.x - cam, GROUND - e.y, BIG_R, false); });
   game.fx.forEach(function (e) { if (e.k === 'flash') { var fr = (e.small ? 4 : 10) + e.t * (e.small ? 1.4 : 2.2); ctx.globalAlpha = 1 - e.t / e.life; ctx.fillStyle = e.red ? '#ffb070' : '#fffbe0';
     ctx.beginPath(); ctx.arc(e.x - cam, GROUND - e.y, fr * 0.6, 0, 6.28); ctx.fill(); ctx.strokeStyle = e.red ? '#ff3a10' : '#fff'; ctx.lineWidth = 2;
