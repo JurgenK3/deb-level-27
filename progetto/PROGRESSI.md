@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 17:40 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: rilascio v0.10, con 7 personaggi giocabili; v0.9, v0.8 e v0.7 ancora disponibili (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 17:44 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: rilascio v0.11, con 7 personaggi giocabili; v0.10 e versioni precedenti ancora disponibili (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:43 | GPT | v0.11 | Nuovo nome e gigantografia della Super di Brollo. Sequenza e danni confrontati con v0.10. |
 | 11/12/2026 17:40 | GPT | v0.10 | Esteso il raggio di Fisico in Area di Bozzo e aggiunti i ritratti introduttivi delle Super di Bozzo e AB; sequenze e danni invariati. |
 | 11/12/2026 17:22 | GPT | v0.9 | [Decisione del Founder] Pubblicata e verificata la v0.9 su link separato; v0.8 invariata. |
 | 11/12/2026 17:21 | GPT | v0.9 | Aggiunta alla Super di Jurgi la gigantografia e il nuovo nome «Gancio del Capitano»; sequenza e danni invariati. |
@@ -62,8 +63,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.10** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/) (11/12/2026; vedi §6) |
-| Versioni precedenti | [v0.9](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/), [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
+| Ultimo rilascio | **v0.11** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/) (11/12/2026; vedi §6) |
+| Versioni precedenti | [v0.10](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/), [v0.9](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/), [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
 | Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -106,7 +107,7 @@ Note sui nomi:
 **BROLLO (#30)**
 - Attacco base: «Colpo Esperto».
 - SPECIALE: **Esperienza** – contrattacco: per una breve finestra para il colpo in arrivo e risponde (13 da vicino, passaggio da 10 da lontano). → + SPECIALE: **Passaggio del Veterano** – passaggio lento e guidato.
-- SUPER: **Scatto e alle Spalle** – si trasforma «incazzato» (circa 0,8 s, tempo fermo, aura rossa e fiamme, invulnerabile), scatta, sparisce, **riappare più distante dietro l'avversario** (circa 92 px) e lancia il pallone come **onda energetica** (22).
+- SUPER: **Colpo visionario** dalla v0.11 (prima **Scatto e alle Spalle**). Il nuovo ritratto di Brollo e il titolo appaiono prima della sequenza invariata: si trasforma «incazzato» (circa 0,8 s, tempo fermo, aura rossa e fiamme, invulnerabile), scatta, sparisce, **riappare più distante dietro l'avversario** (circa 92 px) e lancia il pallone come **onda energetica** (22).
 - v0.7: danni ×1,02 (piccola spinta: nella v0.6 era al 37,1% di vittorie).
 
 **AB (#9)**
@@ -379,6 +380,14 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 - **[Decisione del Founder]** Aumentare moderatamente la portata della Speciale di Bozzo e aggiungere la sua gigantografia con «Ti inchiodo a terra!». La variante in avanzamento resta invariata; la Super si chiama ancora Stoppata.
 - **[Decisione del Founder]** La Super «Schiacciata in Testa» di AB mostra la sua gigantografia e «Ti schiaccio in testa!». Mosse, comandi e sprite in campo non cambiano.
 - **Verifica:** input touch simulato da entrambi i lati. Fisico in Area colpisce a 50 e 55 pixel, non a 56, produce un solo colpo e mostra un'aura coerente con il raggio. Esperienza in Area confrontata con v0.9. Controllati entrambi i ritratti con le frasi esatte, le pose e i danni delle due Super confrontati con v0.9. Prova su telefono reale ancora da fare.
+
+### v0.11 – Colpo visionario di Brollo
+
+**[Decisione del Founder]** Pubblicazione approvata l'11/12/2026 alle 17:43 UTC-4 su link separato dalla v0.10. Prima della pubblicazione rimosso il piccolo segno sulla fronte, senza cambiare il resto del ritratto.
+
+- **[Decisione del Founder]** «Colpo visionario» è il nuovo nome della Super di Brollo, con la sua gigantografia pixel art a tutto schermo. Il nome è aggiornato anche nella selezione del fighter.
+- Il ritratto si chiude prima della trasformazione originale. Scatto, riapparizione alle spalle e onda conservano comandi, pose, proprietà e danni della v0.10. Con Brollo tutti e sette i fighter hanno una schermata introduttiva per la Super.
+- **Verifica:** titolo e ritratto renderizzati a 844×390; input touch simulato da entrambi i lati, stessa sequenza e stesso danno rispetto a v0.10. Controllati anche i sei ritratti già presenti. Prova su telefono reale ancora da fare.
 
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
