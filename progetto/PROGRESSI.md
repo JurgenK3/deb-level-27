@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 17:21 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.8 online, con 7 personaggi giocabili; v0.7 ancora disponibile (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 17:22 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.9 online, con 7 personaggi giocabili; v0.8 e v0.7 ancora disponibili (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:22 | GPT | v0.9 | [Decisione del Founder] Pubblicata e verificata la v0.9 su link separato; v0.8 invariata. |
 | 11/12/2026 17:21 | GPT | v0.9 | Aggiunta alla Super di Jurgi la gigantografia e il nuovo nome «Gancio del Capitano»; sequenza e danni invariati. |
 | 11/12/2026 17:18 | GPT | v0.8 | [Decisione del Founder] Pubblicata e verificata la v0.8 su un link separato, lasciando intatta la v0.7. |
 | 11/12/2026 17:11 | GPT | v0.8 | Adeguato GU agli altri fighter: nuove pose difensive, sgambetto a terra e calcio volante separati, foglio sinistro e test di parità su tutto il roster. La v0.7 non è stata modificata. |
@@ -60,12 +61,13 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultima versione **online** | **v0.8** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) (11/12/2026; vedi §6) |
-| Versione precedente | **v0.7** – [ancora disponibile](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), invariata. |
-| Versione successiva | **v0.9** (`pacinotti-fighters-v09/`): nuovo cut-in per la Super di Jurgi. |
+| Ultima versione **online** | **v0.9** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/) (11/12/2026; vedi §6) |
+| Versioni precedenti | [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
 | Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
+
+**Verifica v0.9 (11/12/2026, circa 17:22 UTC-4):** verificati su GitHub Pages titolo, script e ritratto di Jurgi; anche la v0.8 resta raggiungibile.
 
 **Verifica v0.8 (11/12/2026, circa 17:18 UTC-4):** GitHub Pages serve la pagina, gli script e gli sprite di GU verificati; anche la v0.7 è ancora raggiungibile.
 
@@ -295,6 +297,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 | v0.6 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v06/ (rimossa dal sito) | #16 | 13:13 |
 | v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ | #17 | 11/12/2026 |
 | v0.8 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/ | [f0e3a19](https://github.com/JurgenK3/deb-level-27/commit/f0e3a1979a9caaab3629215688329a17081b311a) | 17:18 |
+| v0.9 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/ | [3e9aac0](https://github.com/JurgenK3/deb-level-27/commit/3e9aac090913089b17848b05298dea439c5eb8db) | 17:22 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
