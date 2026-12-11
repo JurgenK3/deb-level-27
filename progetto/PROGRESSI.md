@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 16:10 (ora di Santo Domingo, UTC-4). Autore: CEO.*
-*Stato: v0.7 online (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 17:05 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.7 online, con 7 personaggi giocabili (11/12/2026).*
 
 ---
 
@@ -30,6 +30,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:05 | GPT | v0.7 (aggiornamenti online) | Aggiornato il diario con il ritocco di Melons, GU #32, le due mosse, la ricarica e la Super con ritratto rivisto; aggiunti commit, verifiche e TODO. |
 | 11/12/2026 | CEO | v0.7 | [Decisione del Founder] rimosse dal sito le versioni v0.1-v0.6 (restano nella cronologia git); online solo la v0.7. |
 | 11/12/2026 16:10 | CEO/Grok | v0.7 (in rifinitura) | Prima stesura del diario: regole, stato, roster, meccaniche, struttura tecnica, storico v0.1–v0.7, bilanciamento, limiti e TODO. Valori finali della v0.7 e numero della PR lasciati come segnaposto. |
 
@@ -55,13 +56,13 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultima versione **online** | **v0.7** – https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ (PR #17, 11/12/2026) |
+| Ultima versione **online** | **v0.7** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut) (PR #17 e aggiornamenti del 11/12/2026; vedi §6) |
 | Versione **in lavorazione** | Nessuna. Prossimi passi nella sezione TODO. |
-| Personaggi giocabili | 6: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons |
+| Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
-Verifica fatta l'11/12/2026 alle 16:04 (UTC-4) con `curl`: v01…v06 rispondono 200 con il titolo corretto; v07 e `progetto/PROGRESSI.md` rispondono 404.
+**Verifica più recente (11/12/2026, circa 17:03 UTC-4):** la v0.7 su GitHub Pages serve il titolo corretto e i file HTML, JavaScript e ritratto di GU corrispondono a quelli testati e pubblicati. Il controllo delle 16:04 precedeva l'uscita della v0.7 e la rimozione delle vecchie versioni dal sito (PR #18).
 
 ---
 
@@ -77,13 +78,14 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 77 | Alessandro Sponchia (ALE) | **SPONCHIA** | Difensore e rimbalzista | 3 | 4 | 4 | 4 | 140 |
 | 91 | Sean Bozzo | **BOZZO** | Veterano, esperienza e fisico | 2 | 4 | 3 | 4 | 140 |
 | 5 | Manuel Meloni | **MELONS** | Infiltrato veloce | 5 | 2 | 2 | 2 | 120 |
+| 32 | GU | **GU** | Tiratore tecnico | 3 | 3 | 5 | 4 | 140 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
 - **MELONS**: nel piano era scritto «MELLONS»; **[Decisione del Founder]** «Chiamalo melons» (con una sola L).
 - Alcune statistiche nel gioco differiscono dal piano v0.2 (es. Jurgi Por 5 → 4 nel gioco, AB Por 2 → 3 nel gioco): valgono quelle del gioco.
 
-### 3.1 Mosse per personaggio (stato v0.7 in lavorazione)
+### 3.1 Mosse per personaggio (v0.7 online)
 
 **JURGI (#8)**
 - Attacco base: «Braccio Lungo».
@@ -120,6 +122,11 @@ Note sui nomi:
 - SUPER: **BACK DOOR** – **cut-in a tutto schermo** (~1 s) con la **gigantografia del volto** di Melons e la scritta grande **BACK DOOR**, nello stile del cut-in di Sponchia ma in rosso → **5 teletrasporti** alternati dietro/davanti all'avversario, con immagine residua e scia (l'ultimo dietro) → il **passaggio** entra da fuori schermo **alle spalle** di Melons → **ricezione con le mani in alto** → **tiro in testa** con il pallone proporzionato. Durante la sequenza Melons è invulnerabile. Danno base 26, moltiplicato per il coefficiente di potenza del personaggio.
 - Variante prevista dal piano e **non implementata**: → + SPECIALE «Taglio».
 - **[Decisione del Founder]** La gigantografia del cut-in «BACK DOOR» va bene e **non va cambiata**; è lo **sprite piccolo in campo** che somigliava poco a Manuel. Nella v0.7 sono stati rifatti solo gli sprite in campo.
+
+**GU (#32)**
+- Attacco base: «Colpo Corto».
+- SPECIALE: **Doppia Mini-tripla** – due tiri alti rapidi in sequenza, mirati alla testa al momento del rilascio. Il colpo conta in discesa ed è parabile in piedi. **Ricarica di 4 s di gioco (240 frame attivi)** dall'avvio della mossa; su telefono il pulsante mostra un conto alla rovescia. Durante la ricarica, un nuovo tocco non fa partire la Speciale né consuma barra.
+- SUPER: **Tripla Catapulta** – schermata a tutto schermo con il ritratto pixel art e **«Adesso tiro da tre!»**; GU carica il pallone dietro la testa e lo lancia con un arco molto alto. Il pallone rompe il muro e sono i mattoni a colpire una sola volta l'avversario nella zona di caduta. Si può schivare uscendo dalla zona oppure parare in piedi. La Super resta disponibile durante la ricarica della Speciale se la barra è piena.
 
 ---
 
@@ -331,6 +338,16 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 - Danni di Melons ritoccati per compensare la Back-door indebolita; super riportata a circa 25 danni. **Valori finali: super BACK DOOR 25 danni (esclusa dal moltiplicatore); colpi normali e Back-door ×2,2; Back-door danno base 14 = 30 danni a segno, parabile, ricarica 4 s.**
 - **[Richiesta del Founder]** «Poi quando finisci sta versione mi crei una cartella con un file MD con tutto quello che è stato fatto fin ora e che manterrai aggiornato ogni volta. Perché voglio lavorare anche con GPT su questo progetto…». Questo file nasce da quella richiesta.
 
+### v0.7 – aggiornamenti pubblicati l'11/12/2026
+
+| Aggiornamento | Commit | Esito verificato |
+|---|---|---|
+| Ritocco di Melons | [ee439f4](https://github.com/JurgenK3/deb-level-27/commit/ee439f4c2be46b263599a34f4a82b4b0a6367019) | Ritoccati soltanto i due fogli sprite in campo, con capelli, sopracciglia e barba più vicini al volto. Verificate 15 pose nelle due direzioni; la gigantografia di «BACK DOOR» è rimasta identica. |
+| Aggiunta di GU #32 | [61a625a](https://github.com/JurgenK3/deb-level-27/commit/61a625affbab00e6909358076578c30a72a4a446) | Settimo personaggio, selezionabile su telefono; introdotte Doppia Mini-tripla e Tripla Catapulta. |
+| Ricarica e ritratto rivisto di GU | [100e442](https://github.com/JurgenK3/deb-level-27/commit/100e4427f0db6305c768f4bf31003acf2be2f3e1) | [Decisione del Founder] Ricarica come per Manuel; gigantografia ispirata allo stile di Manuel e Sponchia con «Adesso tiro da tre!». Ritratto rivisto sulla foto per sguardo, forma del viso e sorriso; il Founder ha approvato la pubblicazione. |
+
+**Verifiche GPT:** rendering su canvas a 844×390, selezione touch simulata e mosse di GU da entrambi i lati. Controllati i due tiri su bersaglio fermo, la caduta dei mattoni dopo il crollo, il singolo colpo della Super, parata e schivata. Sulla rifinitura: 240 frame di ricarica, nessun nuovo tiro o consumo di barra prima della scadenza, Super utilizzabile durante la ricarica, testo e ritratto caricati; controllata anche la regressione di Manuel. L'aggiunta iniziale di GU ha superato 12 partite simulate CPU contro CPU come controllo di funzionamento, **non** come misura del bilanciamento. Non testato su un iPhone o Android reale.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -351,9 +368,10 @@ Percentuale di vittorie per personaggio in partite **CPU contro CPU a difficolt�
 | v0.5 | 2400 | 47,8 | 49,9 | 43,4 | 57,0 | 52,0 | – |
 | **v0.6** | 12000 | 52,5 | 37,1 | 46,2 | 57,4 | 54,1 | 52,6 |
 | v0.7 prima stesura | 12000 | 52,4 | 44,8 | 43,7 | 54,6 | 55,6 | 48,9 |
-| **v0.7 finale** | 12000 | 53,2 | 44,7 | 44,8 | 53,9 | 55,5 | 47,9 |
+| **v0.7 (prima di GU)** | 12000 | 53,2 | 44,7 | 44,8 | 53,9 | 55,5 | 47,9 |
 
 Note:
+- Dopo l'aggiunta di GU non c'è ancora una matrice completa di bilanciamento a sette personaggi.
 - Nella v0.6 Brollo era il più basso (37,1%): la sua speciale è un contrattacco e con il consumo di barra rende meno. Nella v0.7 ha ricevuto danni ×1,02.
 - Nella prima stesura della v0.7, con la sola Back-door rallentata e senza aumentare i danni, Melons scendeva sotto l'1%.
 - Le singole coppie non sono tutte 50/50 (normale in un picchiaduro): nella v0.6, per esempio, Brollo contro Melons faceva 331 vittorie su 2400.
@@ -382,13 +400,14 @@ A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a f
 - Jurgi «di spalle» nella super è lo sprite di profilo specchiato.
 - Somiglianza di Melons: il Founder ha approvato la gigantografia del cut-in; il giudizio del Founder sui nuovi sprite in campo della v0.7 è ancora da raccogliere *(non verificato)*.
 - Modalità previste dal piano ma non presenti: Arcade a 7 avversari, Allenamento, 1 contro 1. Oggi si gioca solo giocatore contro CPU *(verificato dal codice: schermate titolo, selezione, campo, presentazione, incontro, risultato)*.
-- Rosa: 6 personaggi su 21.
+- Rosa: 7 personaggi su 21.
 - **Privacy**: il piano segnalava che pubblicare su un GitHub Pages pubblico rende visibili volti, nomi e soprannomi dei giocatori, e che il consenso riguardava l'uso dell'immagine nel gioco, non necessariamente la pubblicazione online. Le pagine hanno `noindex`, ma il repository è pubblico. Da chiarire con il Founder se serve.
 
 ### TODO
-- [ ] Finire la rifinitura della v0.7, pubblicarla, completare i segnaposto (link, PR, danni finali, tabella di bilanciamento, esito dei test).
+- [x] Pubblicare la v0.7 e gli aggiornamenti approvati di Melons e GU; link, commit e test in §6.
+- [ ] Aggiornare il bilanciamento con tutti e sette i personaggi, incluso GU.
 - [ ] Raccogliere il parere del Founder sui nuovi sprite in campo di Melons e sulla Back-door con ricarica.
-- [ ] Pubblicare questo file in `progetto/PROGRESSI.md` nel repository e tenerlo aggiornato a ogni versione.
+- [x] Pubblicare il diario nel repository in `progetto/PROGRESSI.md`. Tenerlo aggiornato a ogni versione.
 - [ ] Valutare la mossa «Taglio» di Melons.
 - [ ] Misurare e correggere il bilanciamento a difficoltà facile e difficile.
 - [ ] Correggere lo schiacciamento verticale degli sfondi.
