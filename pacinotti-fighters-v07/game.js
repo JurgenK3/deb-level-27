@@ -498,7 +498,7 @@ function makeFighter(ci, side) {
   var c = CHARS[ci];
   return { c: c, side: side, x: side === 0 ? ARENA_W / 2 - 70 : ARENA_W / 2 + 70, y: 0, vx: 0, vy: 0,
     dir: side === 0 ? 1 : -1, hp: c.hp, meter: 0, state: 'idle', t: 0, mv: null, stun: 0, kb: 0,
-    bdCd: 0, flash: 0, invul: 0, buf: { pun: 0, kck: 0, spc: 0, sup: 0 }, prev: { pun: 0, kck: 0, spc: 0, sup: 0 }, crouch: false, guard: false, blockLow: false,
+    bdCd: 0, guCd: 0, flash: 0, invul: 0, buf: { pun: 0, kck: 0, spc: 0, sup: 0 }, prev: { pun: 0, kck: 0, spc: 0, sup: 0 }, crouch: false, guard: false, blockLow: false,
     lastHitT: 0, hitsTaken: 0, hearts: 0, landPose: null, ai: { hold: newInput(), holdT: 0, thinkT: 0, blockT: 0, hist: [] } };
 }
 
@@ -680,9 +680,11 @@ var SPECIALS = {
       } };
     },
     sup: function () {
-      return { name: 'TRIPLA CATAPULTA', pose: 'guWind', stat: 'super', dur: 43, armor: true, freeze: 16, upd: function (f, t) {
+      return { name: 'TRIPLA CATAPULTA', pose: 'guWind', stat: 'super', dur: 43, armor: true, freeze: 0, upd: function (f, t) {
         f.vx = 0;
-        if (t === 1) sfx('cutin');
+        if (t === 1) {
+          game.cutin = { side: f.side, id: 'gu' }; game.superFreeze = CUTIN_N; game.superBy = f.side; sfx('cutin');
+        }
         if (t < 21) {
           f.mv.pose = t < 17 ? 'guWind' : 'guRelease';
           f.mv.ball = function () { var q = clampN((t - 15) / 6, 0, 1); return [-13 + q * 33, 86 + 7 * q + 4 * Math.sin(q * Math.PI)]; };
@@ -952,7 +954,9 @@ var SPECIALS = {
 // v0.6: la mossa SPECIALE consuma barra della super se va a vuoto o viene parata, la genera se va a segno
 var SPC_GAIN = 22, SPC_COST = 15;
 // v0.7: Back-door di Melons con tempo di ricarica, preavviso, vulnerabilita' alla ricomparsa e colpo parabile
-var BD_CD = 240;            // ricarica: 240 frame = 4 s
+var BD_CD = 240;            // ricarica di Manuel: 240 frame attivi = 4 s
+var GU_CD = BD_CD;           // stessa durata per la Doppia Mini-tripla
+function specialCooldown(f) { return f.c.id === 'gu' ? f.guCd : f.c.id === 'melons' ? f.bdCd : 0; }
 var BD_TELL = 21;           // preavviso prima di sparire: 21 frame = 0,35 s
 var BD_VULN = 15;           // ricomparsa: 15 frame = 0,25 s prima del colpo
 var BD_DMG = 14;            // danno del colpo (ora parabile)
@@ -1070,7 +1074,8 @@ function updateFighter(f, inp) {
   f.t++;
   if (f.spcTok && !(f.state === 'move' && f.mv && f.mv.spcTok === f.spcTok)) { f.spcTok.ended = true; spcSettle(f.spcTok); f.spcTok = null; }   // v0.6: la speciale e' finita
   if (f.mflash) { f.mflash.t++; if (f.mflash.t > 30) f.mflash = null; }
-  if (f.bdCd > 0) f.bdCd--;   // v0.7: ricarica della Back-door
+  if (f.bdCd > 0) f.bdCd--;
+  if (f.guCd > 0) { f.guCd--; if (f.guCd > 0) f.buf.spc = 0; }
   if (f.flash > 0) f.flash--;
   if (f.invul > 0) f.invul--;
   if (f.hearts > 0) f.hearts--;
@@ -1087,9 +1092,9 @@ function updateFighter(f, inp) {
       game.superFreeze = m.freeze != null ? m.freeze : 36; game.superBy = f.side; vibe(50);
     } else if (f.buf.spc) {
       f.buf.spc = 0;
-      if (c.id === 'melons' && f.bdCd > 0) { /* v0.7: Back-door in ricarica: il tasto non fa nulla e non consuma barra */ }
+      if (specialCooldown(f) > 0) { /* In ricarica: non parte e non consuma barra. */ }
       else { var sm = SPECIALS[c.id].spc(f, inp);
-        if (sm) { doMove(f, sm); spcStart(f, sm); if (c.id === 'melons') f.bdCd = BD_CD; showName(f, sm.name); sfx('special'); } }
+        if (sm) { doMove(f, sm); spcStart(f, sm); if (c.id === 'melons') f.bdCd = BD_CD; else if (c.id === 'gu') f.guCd = GU_CD; showName(f, sm.name); sfx('special'); } }
     } else if (hasAtk) {
       f.buf.pun = f.buf.kck = 0; doMove(f, normalMove(f, kind, !!inp.down, false));   // giu' + pugno/calcio = sgambetto basso
     } else if (inp.up) {
@@ -1234,12 +1239,12 @@ function cpuThink(f, inp, lvl) {
   if (f.meter >= 100 && Math.random() < L.sup && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305 }[c.id])) { inp.sup = 1; return; }
   if (dist > 150) {
     if ((c.id === 'jurgi' && r < L.spc * 1.3 || c.id === 'brollo' && r < L.spc * 0.5)) { inp.spc = 1; if (c.id === 'brollo') inp[fwd] = 1; return; }
-    if ((c.id === 'ab' || c.id === 'gu') && r < L.spc) { inp.spc = 1; return; }
+    if ((c.id === 'ab' || (c.id === 'gu' && specialCooldown(f) <= 0)) && r < L.spc) { inp.spc = 1; return; }
     if (c.id === 'melons' && f.bdCd <= 0 && r < L.spc * 1.2) { inp.spc = 1; return; }          // Back-door: entra alle spalle anche da lontano
     inp[fwd] = 1; if (Math.random() < 0.08) inp.up = 1; return;
   }
   if (dist > c.reach + 8) {
-    if (r < L.spc * (c.id === 'brollo' ? 0.4 : 1) && !(c.id === 'melons' && f.bdCd > 0)) { inp.spc = 1; if (c.id === 'jurgi' && dist < 120) inp[fwd] = 1; return; }
+    if (r < L.spc * (c.id === 'brollo' ? 0.4 : 1) && specialCooldown(f) <= 0) { inp.spc = 1; if (c.id === 'jurgi' && dist < 120) inp[fwd] = 1; return; }
     if (r < L.spc + 0.12) { inp.up = 1; inp[fwd] = 1; return; }
     inp[fwd] = 1; return;
   }
@@ -1249,7 +1254,7 @@ function cpuThink(f, inp, lvl) {
     else if (q < 0.62) inp.kck = 1; else inp.pun = 1;
     return;
   }
-  if (r < L.aggr + L.spc && !(c.id === 'melons' && f.bdCd > 0)) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
+  if (r < L.aggr + L.spc && specialCooldown(f) <= 0) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
   if (r < 0.9) { inp[back] = 1; return; }
 }
 
@@ -1616,14 +1621,14 @@ function drawTouchControls() {
     ctx.fillStyle = hexA(b.col, on ? 0.75 : 0.35 + pulse);
     ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.28); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ctx.stroke();
-    var cd = b.id === 'spc' && f && f.c.id === 'melons' && f.bdCd > 0;
+    var cd = b.id === 'spc' && f ? specialCooldown(f) : 0;
     if (cd) {   // v0.7: SPECIALE in ricarica: pulsante oscurato, riempimento circolare che avanza e secondi rimanenti
-      var prog = 1 - f.bdCd / BD_CD;
+      var prog = 1 - cd / (f.c.id === 'gu' ? GU_CD : BD_CD);
       ctx.globalAlpha = 0.55; ctx.fillStyle = 'rgba(10,12,24,0.75)'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r - 1, 0, 6.28); ctx.fill();
       ctx.globalAlpha = 0.85; ctx.fillStyle = hexA(b.col, 0.55); ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.arc(b.x, b.y, b.r - 2, -Math.PI / 2, -Math.PI / 2 + prog * 6.2832); ctx.closePath(); ctx.fill();
       ctx.globalAlpha = 1; ctx.strokeStyle = '#ffe14a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x, b.y, b.r - 1, -Math.PI / 2, -Math.PI / 2 + prog * 6.2832); ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeText((f.bdCd / 60).toFixed(1), b.x, b.y + 1); ctx.fillText((f.bdCd / 60).toFixed(1), b.x, b.y + 1);
+      ctx.lineWidth = 3; ctx.strokeStyle = '#000'; ctx.strokeText((cd / 60).toFixed(1), b.x, b.y + 1); ctx.fillText((cd / 60).toFixed(1), b.x, b.y + 1);
     } else {
     ctx.fillStyle = '#fff'; ctx.font = 'bold ' + (b.label.length === 1 ? 28 : b.label.length > 6 ? 11 : 12) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(b.label, b.x, b.y); }
@@ -1813,7 +1818,8 @@ function drawFight() {
 // cut-in a tutto schermo della super di Sponchia: banda stile arcade con la gigantografia della faccia
 var CUTIN_THEME = {
   sponchia: { g: ['#ff3a8a', '#a8186c', '#4a0a52'], shade: 'rgba(30,0,25,', stroke: '#7a1052', title: 'SPONCHIA', sub: 'SGUARDO SEDUCENTE', big: false },
-  melons: { g: ['#ff4a3a', '#a81420', '#3a0a18'], shade: 'rgba(25,0,5,', stroke: '#6a0a12', title: 'MELONS', sub: 'BACK DOOR', big: true }
+  melons: { g: ['#ff4a3a', '#a81420', '#3a0a18'], shade: 'rgba(25,0,5,', stroke: '#6a0a12', title: 'MELONS', sub: 'BACK DOOR', big: true },
+  gu: { g: ['#00a989', '#145cb0', '#0b204f'], shade: 'rgba(3,18,36,', stroke: '#0a173d', title: 'GU #32', sub: 'TRIPLA CATAPULTA' }
 };
 function drawCutin() {
   var cid = (game.cutin && game.cutin.id) || 'sponchia', TH = CUTIN_THEME[cid], FACE = FACES[cid];
@@ -1828,8 +1834,8 @@ function drawCutin() {
   for (var i = 0; i < 10; i++) { var lx = ((t * 14 + i * 71) % (VW + 80)) - 40; ctx.fillRect(VW - lx, y0 + 8 + i * ((y1 - y0 - 16) / 10), 50 + (i % 3) * 20, 2); }
   ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, VH / 2 - bh / 2, VW, 2); ctx.fillRect(0, VH / 2 + bh / 2 - 2, VW, 2);
   if (FACE) {
-    var dh = VH * 1.06 * (1 + 0.07 * p), dw = dh * FACE.width / FACE.height;
-    var fx = VW * 0.64 - dw * 0.5 + (1 - e) * dw * 0.5, fy = VH - dh + 6;
+    var dh = cid === 'gu' ? VH * 0.96 * (1 + 0.025 * p) : VH * 1.06 * (1 + 0.07 * p), dw = dh * FACE.width / FACE.height;
+    var fx = VW * (cid === 'gu' ? 0.73 : 0.64) - dw * 0.5 + (1 - e) * dw * 0.5, fy = VH - dh + 6;
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(FACE, fx, fy, dw, dh);
     ctx.imageSmoothingEnabled = false;
@@ -1840,7 +1846,13 @@ function drawCutin() {
   }
   ctx.globalAlpha = fade;
   var tx = VW * 0.05 - (1 - e) * 60;
-  if (TH.big) {                                                                 // Melons: scritta grande BACK DOOR
+  if (cid === 'gu') {
+    var gs = Math.min(34, VW / 12);
+    txt(TH.title, tx, VH * 0.26, Math.min(15, VW / 28), '#ffe27b', 'left', TH.stroke);
+    txt('ADESSO', tx, VH * 0.44, gs, '#fff', 'left', TH.stroke);
+    txt('TIRO DA TRE!', tx, VH * 0.60, gs * 0.76, '#fff', 'left', TH.stroke);
+    txt(TH.sub, tx, VH * 0.73, Math.min(11, VW / 38), '#a9ffe8', 'left', TH.stroke);
+  } else if (TH.big) {                                                                 // Melons: scritta grande BACK DOOR
     var bs = Math.min(40, VW / 11.5);
     txt(TH.title, tx, VH * 0.27, Math.min(14, VW / 32), '#ffd23f', 'left', TH.stroke);
     txt('BACK', tx, VH * 0.27 + bs * 1.0, bs, '#fff', 'left', TH.stroke);
@@ -1881,7 +1893,7 @@ function render() {
   else if (game.screen === 'fight') { BTN = []; drawFight(); }
   else if (game.screen === 'result') drawResult();
   drawAudioButtons();
-  drawTouchControls();
+  if (!game.cutin || game.cutin.id !== 'gu') drawTouchControls();
 }
 
 // ---------------------------------------------------------------- loop a passo fisso

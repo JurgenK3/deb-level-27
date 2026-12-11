@@ -798,6 +798,11 @@ window.PF_SPRITES = {
        "ax": 43
      }
    },
-   "baseH": 168
+   "baseH": 168,
+  "face": {
+   "src": "assets/sprites/gu_faccia.png?v=gu32-cut",
+   "w": 640,
+   "h": 360
+  }
  }
 };
