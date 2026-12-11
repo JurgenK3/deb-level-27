@@ -30,6 +30,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 | CEO | v0.7 | [Decisione del Founder] rimosse dal sito le versioni v0.1-v0.6 (restano nella cronologia git); online solo la v0.7. |
 | 11/12/2026 16:10 | CEO/Grok | v0.7 (in rifinitura) | Prima stesura del diario: regole, stato, roster, meccaniche, struttura tecnica, storico v0.1–v0.7, bilanciamento, limiti e TODO. Valori finali della v0.7 e numero della PR lasciati come segnaposto. |
 
 ---
@@ -272,12 +273,12 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 
 | Versione | Link | PR | Pubblicata (UTC-4) |
 |---|---|---|---|
-| v0.1 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v01/ | #11 | 09:30 |
-| v0.2 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v02/ | #12 | 10:06 |
-| v0.3 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v03/ | #13 | 11:11 |
-| v0.4 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v04/ | #14 | 11:38 |
-| v0.5 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v05/ | #15 | 12:25 |
-| v0.6 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v06/ | #16 | 13:13 |
+| v0.1 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v01/ (rimossa dal sito) | #11 | 09:30 |
+| v0.2 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v02/ (rimossa dal sito) | #12 | 10:06 |
+| v0.3 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v03/ (rimossa dal sito) | #13 | 11:11 |
+| v0.4 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v04/ (rimossa dal sito) | #14 | 11:38 |
+| v0.5 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v05/ (rimossa dal sito) | #15 | 12:25 |
+| v0.6 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v06/ (rimossa dal sito) | #16 | 13:13 |
 | v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ | #17 | 11/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
