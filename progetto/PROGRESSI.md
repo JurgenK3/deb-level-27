@@ -1,0 +1,395 @@
+# PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
+
+*Ultimo aggiornamento: 11/12/2026, ore 16:10 (ora di Santo Domingo, UTC-4). Autore: CEO.*
+*Stato: v0.7 online (11/12/2026).*
+
+---
+
+## 1. Come usare questo file
+
+Questo file è il diario condiviso del progetto «PACINOTTI FIGHTERS». Lo leggono e lo aggiornano tre parti:
+
+- **Jurgen**, il Founder e proprietario del progetto, decisore finale;
+- **il CEO** (l'agente AI che coordina lo sviluppo; nelle conversazioni può comparire anche come «Grok»);
+- **GPT**, che il Founder usa in parallelo su questo progetto.
+
+Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è il gioco, com'è fatto, cosa è stato fatto finora e cosa manca.
+
+### Regole di collaborazione
+
+1. **Rileggi questo file prima di lavorare**, partendo sempre dalla versione più recente presente nel repository.
+2. **A ogni modifica aggiungi una voce in cima allo storico** (sezione 1.1 qui sotto), con: data e ora, autore (`CEO/Grok`, `GPT` o `Jurgen`), versione del gioco interessata e cosa è cambiato nel file o nel gioco.
+3. **Non cancellare e non riscrivere le voci degli altri.** Se una voce è superata, aggiungine una nuova che la corregge e indica quale voce corregge.
+4. **Le decisioni del Founder si segnano come tali**, con l'etichetta **[Decisione del Founder]**. Nessun agente può cambiarle da solo.
+5. **Non inventare dati.** Se un dato non è verificato, scrivilo come *(non verificato)*. I valori ancora da misurare si lasciano come segnaposto `*(da completare alla pubblicazione)*`.
+6. **Aggiorna le sezioni interessate** (stato attuale, roster, meccaniche, storico versioni, bilanciamento, TODO) oltre ad aggiungere la voce nello storico.
+7. **Non inserire dati personali** oltre ai nomi e ai soprannomi dei giocatori già presenti nel gioco.
+8. Le versioni pubblicate precedenti **non si modificano**: ogni nuova versione va in una cartella nuova (vedi sezione 5).
+
+### 1.1 Storico delle modifiche a questo file (la più recente in cima)
+
+| Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
+|---|---|---|---|
+| 11/12/2026 16:10 | CEO/Grok | v0.7 (in rifinitura) | Prima stesura del diario: regole, stato, roster, meccaniche, struttura tecnica, storico v0.1–v0.7, bilanciamento, limiti e TODO. Valori finali della v0.7 e numero della PR lasciati come segnaposto. |
+
+---
+
+## 2. Visione e stato attuale
+
+### 2.1 Cos'è il gioco
+
+**PACINOTTI FIGHTERS** è un picchiaduro **uno contro uno** in pixel art, nello stile dei cabinati dei primi anni '90, **pensato per il telefono tenuto in orizzontale** (il PC con la tastiera resta supportato). I lottatori sono **giocatori reali della squadra di basket Pacinotti Mestre**, ritratti con il loro consenso **[Decisione/conferma del Founder: l'11/12/2026 Jurgen ha scritto «Ps ho il consenso di tutti né lo hanno chiesto loro»]**. Il tono è goliardico e affettuoso: è un regalo per la squadra. Le mosse nascono dalle caratteristiche di gioco di ciascuno, trasformate in gesti del basket (tiro, schiacciata, passaggio, palleggio, taglio, stoppata, rimbalzo).
+
+La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **6**.
+
+### 2.2 Tecnologia e hosting
+
+- **HTML5 Canvas + JavaScript puro**, nessuna libreria esterna, nessun file audio: suoni e musica sono sintetizzati con **WebAudio**.
+- **Controlli touch** su telefono (multitouch), tastiera su PC.
+- **Hosting: GitHub Pages** nel repository **`JurgenK3/deb-level-27`**, **una cartella per versione**. Schema dei link:
+  `https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-vXX/` (XX = 01, 02, …).
+- Le pagine hanno `<meta name="robots" content="noindex, nofollow">`. Il repository è però pubblico: vedi la nota sulla privacy nella sezione 8.
+
+### 2.3 Stato attuale
+
+| Voce | Stato |
+|---|---|
+| Ultima versione **online** | **v0.7** – https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ (PR #17, 11/12/2026) |
+| Versione **in lavorazione** | Nessuna. Prossimi passi nella sezione TODO. |
+| Personaggi giocabili | 6: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons |
+| Campi | 6 + «Casuale» |
+| Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
+
+Verifica fatta l'11/12/2026 alle 16:04 (UTC-4) con `curl`: v01…v06 rispondono 200 con il titolo corretto; v07 e `progetto/PROGRESSI.md` rispondono 404.
+
+---
+
+## 3. Roster
+
+Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res** resistenza. Valori presi dal codice (`CHARS` in `game.js`). Punti vita (PS) = 100 + Res × 10.
+
+| # | Nome reale | Nome nel gioco | Ruolo mostrato | Vel | Pot | Por | Res | PS |
+|---|---|---|---|---|---|---|---|---|
+| 8 | Jurgen Kozdhima (capitano) | **JURGI** | Capitano, tiratore ad arco | 3 | 3 | 4 | 2 | 120 |
+| 30 | Alberto Brollo | **BROLLO** | Veterano, esperienza | 2 | 3 | 3 | 3 | 130 |
+| 9 | Abdoul Seck | **AB** | Velocista potente | 5 | 4 | 3 | 2 | 120 |
+| 77 | Alessandro Sponchia (ALE) | **SPONCHIA** | Difensore e rimbalzista | 3 | 4 | 4 | 4 | 140 |
+| 91 | Sean Bozzo | **BOZZO** | Veterano, esperienza e fisico | 2 | 4 | 3 | 4 | 140 |
+| 5 | Manuel Meloni | **MELONS** | Infiltrato veloce | 5 | 2 | 2 | 2 | 120 |
+
+Note sui nomi:
+- **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
+- **MELONS**: nel piano era scritto «MELLONS»; **[Decisione del Founder]** «Chiamalo melons» (con una sola L).
+- Alcune statistiche nel gioco differiscono dal piano v0.2 (es. Jurgi Por 5 → 4 nel gioco, AB Por 2 → 3 nel gioco): valgono quelle del gioco.
+
+### 3.1 Mosse per personaggio (stato v0.7 in lavorazione)
+
+**JURGI (#8)**
+- Attacco base: «Braccio Lungo».
+- SPECIALE: **Parabola Alta** – tiro ad arco alto che cade sulla testa dell'avversario. → + SPECIALE: **Parabola Tesa** – tiro teso e veloce in linea retta.
+- SUPER: **Spallata e Gancio** – vero post basso: si mette **di spalle** all'avversario, fa **3 palleggi**, **2 spallate all'indietro** (5 + 5), si **gira** e tira un **gancio** con il pallone che cade sulla testa dell'avversario (20).
+- Limite noto: la posa «di spalle» è lo sprite di profilo specchiato, non una vera vista di schiena.
+
+**BROLLO (#30)**
+- Attacco base: «Colpo Esperto».
+- SPECIALE: **Esperienza** – contrattacco: per una breve finestra para il colpo in arrivo e risponde (13 da vicino, passaggio da 10 da lontano). → + SPECIALE: **Passaggio del Veterano** – passaggio lento e guidato.
+- SUPER: **Scatto e alle Spalle** – si trasforma «incazzato» (circa 0,8 s, tempo fermo, aura rossa e fiamme, invulnerabile), scatta, sparisce, **riappare più distante dietro l'avversario** (circa 92 px) e lancia il pallone come **onda energetica** (22).
+- v0.7: danni ×1,02 (piccola spinta: nella v0.6 era al 37,1% di vittorie).
+
+**AB (#9)**
+- Attacco base: «Colpo Rapido».
+- SPECIALE: **Contropiede Fulmine** – scatto rapidissimo in avanti che travolge (12). In aria, SPECIALE: **Schiacciata Potente** – schiacciata verso il basso (13).
+- SUPER: **Schiacciata in Testa** – salta altissimo e schiaccia il pallone sulla testa dell'avversario (24). Nella v0.5: apice del salto abbassato, pallone allineato a quello dello sprite.
+
+**SPONCHIA (#77, ALE)**
+- Attacco base: «Braccia Lunghe».
+- SPECIALE: **Muro Difensivo** – respinge i proiettili in arrivo. In aria, SPECIALE: **Rimbalzo** – colpo in caduta (9 + 11).
+- SUPER: **Sguardo Seducente** (dalla v0.4; prima «Bacio Volante») – posa seducente → **cut-in a tutto schermo di circa 1 s con la gigantografia della faccia**, nome della mossa e cuoricini → **bacio volante** (25; dalla v0.6 era 28). A segno: danno e stordimento con cuoricini sopra la testa dell'avversario.
+
+**BOZZO (#91, Sean)**
+- Attacco base: «Colpo Solido».
+- SPECIALE: **Fisico in Area** – zona attorno a sé che spinge via e colpisce chi si avvicina (8). → + SPECIALE: **Esperienza in Area** – colpo in avanzamento (13).
+- SUPER: **Stoppata** (v0.5) – **è l'avversario a tirare**; Sean salta e **stoppa** il tiro, poi il pallone viene **ricacciato addosso all'avversario** (24).
+
+**MELONS (#5, Manuel)**
+- Attacco base: «Colpo Corto».
+- SPECIALE: **Back-door** – teletrasporto **alle spalle** dell'avversario con un colpo rapido.
+  - v0.6: danno 8, **non parabile**, nessun tempo di ricarica.
+  - v0.7: **ricarica di 4 s**, **preavviso** con fumo, ricomparsa vulnerabile, colpo **parabile** (vedi sezione 4.4).
+- SUPER: **BACK DOOR** – **cut-in a tutto schermo** (~1 s) con la **gigantografia del volto** di Melons e la scritta grande **BACK DOOR**, nello stile del cut-in di Sponchia ma in rosso → **5 teletrasporti** alternati dietro/davanti all'avversario, con immagine residua e scia (l'ultimo dietro) → il **passaggio** entra da fuori schermo **alle spalle** di Melons → **ricezione con le mani in alto** → **tiro in testa** con il pallone proporzionato. Durante la sequenza Melons è invulnerabile. Danno base 26, moltiplicato per il coefficiente di potenza del personaggio.
+- Variante prevista dal piano e **non implementata**: → + SPECIALE «Taglio».
+- **[Decisione del Founder]** La gigantografia del cut-in «BACK DOOR» va bene e **non va cambiata**; è lo **sprite piccolo in campo** che somigliava poco a Manuel. Nella v0.7 sono stati rifatti solo gli sprite in campo.
+
+---
+
+## 4. Controlli e meccaniche
+
+### 4.1 Controlli
+
+**Telefono in orizzontale**
+- **Croce direzionale** a sinistra: ← → muovono, ↑ salta, ↓ si accovaccia, **indietro = guardia** (parata automatica).
+- **4 pulsanti a rombo** a destra, da circa 68 px: **A** (pugno), **B** (calcio), **SPECIALE**, **SUPER**. Multitouch con la croce.
+- In verticale compare «RUOTA IL TELEFONO».
+- Pulsanti per musica e muto; sullo schermo del titolo c'è anche «SCHERMO INTERO».
+
+**PC (tastiera)**
+- Frecce per muoversi (indietro = guardia, giù = accovacciato, su = salto).
+- **A** = A (pugno), **S** = B (calcio), **D** = speciale, **F** = super (in alternativa J, K, L, ;).
+- **Invio** conferma, **M** musica, **N** muto. Nella scelta del campo: frecce + Invio.
+
+### 4.2 Attacchi normali
+
+- **A** = pugno (danno base 7), **B** = calcio (10).
+- **↓ + A/B** = sgambetto basso (si para solo accovacciati).
+- **In salto + A/B** = colpo volante (si para solo in piedi).
+- I personaggi con Vel ≥ 5 (AB, Melons) hanno attacchi leggermente più rapidi.
+
+### 4.3 Parata
+
+- Si para **tenendo indietro**, cioè la direzione opposta all'avversario; **giù + indietro** = parata bassa.
+- La parata annulla il danno dei colpi normali; i proiettili parati fanno un piccolo danno residuo (circa 15%).
+- Molte super sono **non parabili**.
+- **Back-door di Melons (v0.7):** il colpo arriva **da dietro**. Si para come sempre tenendo la direzione opposta all'attaccante, quindi **dopo che Melons è comparso dietro bisogna girarsi verso di lui** e tenere «indietro» rispetto alla nuova direzione.
+
+### 4.4 Barra della super e mossa speciale
+
+- La barra della super va da 0 a 100. Si riempie **colpendo** (l'attaccante guadagna circa 0,9 × danno) e **venendo colpiti** (circa 0,6 × danno); anche parare o essere parati dà poco. La **SUPER** si usa solo a barra piena e la svuota; a barra piena compare «SUPER!» e il pulsante si illumina.
+- **[Richiesta del Founder, v0.6]** «la speciale consuma stamina per la super mossa se non va a segno e la genera se va segno». Implementato **per tutti i personaggi**, solo per la mossa **SPECIALE** (non per la super):
+  - **A segno: +22%** di barra (sostituisce il guadagno normale di quel colpo).
+  - **A vuoto, parata, interrotta o respinta: −15%**.
+  - La barra non scende mai sotto 0 e non supera 100.
+  - Contano come «a segno» anche l'ESPERIENZA di Brollo che contrattacca e il Muro Difensivo di Sponchia che respinge un tiro. I proiettili speciali contano quando colpiscono o spariscono.
+  - Feedback: lampo **rosso** (consumo) o **giallo** (generazione) sulla barra, con il numero **−15% / +22%**, e suoni diversi.
+
+### 4.5 Back-door di Melons nella v0.7
+
+**[Richiesta del Founder]** «L'attacco speciale di Manuel è troppo forte non può teletrasportarsi sempre altrimenti non ci si può difendere o li diamo un tempo di ricarica o cambiamo». Scelta: tempo di ricarica + mossa più leggibile.
+
+- **Ricarica di 4 s** (240 frame) dopo ogni uso. Sul telefono il pulsante SPECIALE è oscurato, mostra un riempimento circolare e i secondi rimanenti. Premerlo durante la ricarica non fa nulla e non cambia la barra. Anche la CPU rispetta la ricarica.
+- **Preavviso** di 0,35 s (21 frame) prima di sparire: fumo ai piedi, triangolo giallo sopra la testa, suono breve. In questa fase Melons è vulnerabile.
+- **Ricomparsa**: resta visibile e vulnerabile per 0,25 s (15 frame) prima del colpo.
+- **Colpo parabile** (girandosi verso di lui). Se viene parata, Melons resta scoperto per circa 26 frame e perde il 15% di barra come le altre speciali mancate.
+- **Muro**: se l'avversario è vicino al muro, Melons compare comunque dietro, più vicino (minimo 22 px); se non c'è spazio nemmeno per 22 px non si teletrasporta.
+- **Compensazione di bilanciamento**: poiché la Back-door è più lenta e parabile, i danni di Melons sono stati aumentati con un moltiplicatore. Nella prima stesura della v0.7 il moltiplicatore era ×1,85 su **tutti** i colpi, super compresa (super salita a circa 47 danni). In rifinitura il moltiplicatore è passato a ×2,2 **solo sui colpi normali e sulla Back-door**, con la super esclusa e riportata a circa 25 danni. **Danni finali: super BACK DOOR 25 danni (esclusa dal moltiplicatore); colpi normali e Back-door ×2,2; Back-door danno base 14 = 30 danni a segno, parabile, ricarica 4 s.**
+
+### 4.6 Round, livelli CPU e campi
+
+- **Round al meglio di 3**, timer di **99 secondi** per round. A fine incontro: «RIVINCITA».
+- **Livelli CPU**: FACILE, MEDIO, DIFFICILE (pulsante «CPU: …» nel titolo). Cambiano tempi di reazione, frequenza di parata, aggressività e uso di speciali e super. Il bilanciamento si misura a livello **MEDIO**.
+- **Campi** (dalla v0.3): dopo la scelta del personaggio si apre «Scegli il campo» con miniature: **Palazzetto** (originale, disegnato), **Isola tropicale**, **Vulcano**, **Luna**, **Ghiacciaio**, **Venezia**, più **Casuale**.
+- Parametri URL per i test: `index.html?auto=1&speed=20&p1=0&p2=5&cpu=1` (CPU contro CPU), `?field=N` (0 = Palazzetto … 5 = Venezia).
+
+---
+
+## 5. Struttura tecnica
+
+### 5.1 Dove si trova il progetto
+
+Cartella di lavoro sulla macchina condivisa degli agenti: **`/home/box/progetto-picchiaduro/`** (non è nel repository GitHub; nel repository ci sono solo le cartelle pubblicate).
+
+```
+progetto-picchiaduro/
+├── piano-gioco-v0.1.md          piano iniziale (21 personaggi, comandi da cabinato)
+├── piano-gioco-v0.2.md          piano per telefono in orizzontale, 3 pulsanti
+├── progetto/
+│   └── PROGRESSI.md             questo file (da pubblicare in progetto/ nel repo)
+├── per-pages/
+│   └── pacinotti-fighters-v01 … v07/   cartelle pronte per GitHub Pages
+└── tappa1/                      sorgenti di lavoro (versione corrente)
+    ├── LEGGIMI.md               note tecniche, aggiornate alla v0.7
+    ├── index.html, game.js, manifest.webmanifest, icons/
+    ├── pacinotti-fighters-vXX.html     file unico autosufficiente per versione
+    ├── screenshot/, screenshot-v02 … screenshot-v07/
+    ├── assets/
+    │   ├── raw/<id>.jpg         fogli con 6 pose: idle, camminata, attacco, speciale, colpito, KO
+    │   ├── raw2/<id>.jpg        fogli con 5 pose: calcio, guardia, accovacciato, sgambetto, calcio in salto
+    │   ├── raw3/<id>.jpg        pose dedicate alle super (Jurgi 4, Brollo 5, AB 4, Bozzo 4, Sponchia 3 + cuore, Melons 4)
+    │   ├── raw3/sponchia_faccia.jpg, raw3/melons_faccia.jpg   gigantografie dei cut-in
+    │   ├── raw*/puliti/         copie ritoccate dei fogli (numeri estranei tolti, ecc.)
+    │   ├── raw/melons_foto.jpg  foto di riferimento di Manuel
+    │   ├── raw3/campi/*.jpg     sfondi originali dei campi
+    │   ├── sprites/<id>.png, <id>_sx.png, *_faccia.png   fogli finali
+    │   ├── sprites.js           metadati degli sprite (window.PF_SPRITES)
+    │   ├── campi/*.webp, campi.js
+    └── tools/
+        ├── importa_sprite.py    importa i fogli, toglie il magenta, crea sprite e _sx
+        ├── anteprima_sx.py      anteprima per controllare i numeri a sinistra
+        ├── importa_campi.py     converte gli sfondi in WebP
+        ├── prepara_uscite.py    crea la cartella per Pages e il file unico
+        └── test/                sim.js, test-v02.js … test-v07.js
+```
+
+File del gioco pubblicato: `index.html` + `game.js` + `assets/sprites.js` + `assets/campi.js` + `assets/sprites/*.png` + `assets/campi/*.webp` + `manifest.webmanifest` + `icons/`. Solo percorsi relativi. Le cartelle `assets/raw*` **non** vengono pubblicate.
+
+### 5.2 Motore
+
+- Risoluzione logica minima 384×216, passo fisso a 60 fps, arena larga 520 px.
+- Sprite disegnati a 2× e ridotti a metà (`SPR_K = 0.5`).
+- Il gioco espone l'oggetto `PF` per i test (`PF.step`, `PF.sim`, `PF.pauseWhen`, `PF.CHARS`, …).
+
+### 5.3 Pipeline degli sprite
+
+1. I fogli originali sono immagini **1280×720** con sfondo **magenta (#E0007A)**; la tinta reale varia leggermente da foglio a foglio, quindi lo script campiona il colore dagli angoli. Si mettono in `assets/raw/<id>.jpg`, `assets/raw2/<id>.jpg`, `assets/raw3/<id>.jpg`.
+2. `python3 tools/importa_sprite.py` (tutti) oppure `python3 tools/importa_sprite.py melons` (uno solo):
+   - toglie lo sfondo (distanza di colore dal magenta campionato, pulizia dei bordi);
+   - trova le figure, ritaglia, allinea ai piedi, porta a un'altezza comune;
+   - salva `assets/sprites/<id>.png` e i fogli **specchiati `_sx.png`** per quando il personaggio guarda a sinistra, con i **numeri di maglia rimessi nel verso giusto** (per l'8 non serve);
+   - scontorna le gigantografie (`*_faccia.png`) e rigenera `assets/sprites.js`.
+   - Costanti utili nello script: `POSE3`, `REF3`, `AIR3` (pose in aria), `NUMERI_SRC3`, `pulisci_melons()` (ritocchi automatici di Melons).
+   - Richiede Pillow e numpy.
+3. I ritocchi manuali o automatici (cifre estranee, palloni nello sprite) finiscono in `assets/raw*/puliti/`; i fogli originali non vengono modificati.
+4. `python3 tools/anteprima_sx.py <id>` crea un'anteprima per controllare i numeri a sinistra.
+5. `python3 tools/importa_campi.py` converte `assets/raw3/campi/*.jpg` in `assets/campi/*.webp` (1024×576) + `assets/campi.js`.
+6. Un personaggio senza sprite usa un segnaposto pixel (maglia + numero).
+
+Ritocchi fatti su Melons: numeri 8 e 9 sostituiti con il **5**; pallone dello sprite di ricezione cancellato (si usa quello proporzionato disegnato dal codice); KO specchiato con la testa dal lato giusto; chroma key adattato al magenta del volto.
+
+### 5.4 Test automatici
+
+- **Test nel browser** (playwright-core + Chrome, serve un server statico): `node tools/test/test-v07.js <url-base> <cartella-screenshot>`. Test deterministici (il gioco si ferma e avanza a passi con `PF.step`) più tocchi veri simulati su telefono 844×390 e su PC. Ogni versione ha il suo file (`test-v02.js` … `test-v07.js`), che estende il precedente.
+- **Bilanciamento**: `node tools/test/sim.js <url-base> <n> <livello> [out.json]` gioca tutte le coppie ordinate CPU contro CPU (`livello`: 0 facile, 1 medio, 2 difficile) e restituisce la percentuale di vittorie per personaggio.
+- Ultimo esito registrato in `LEGGIMI.md` per la prima stesura della v0.7: **102 controlli superati, 0 falliti, 0 errori in console**. Esito della v0.7 rifinita: **103 controlli superati, 0 falliti, 0 errori in console** (tappa1 e per-pages).
+
+### 5.5 Come si prepara e si pubblica una versione
+
+1. Lavorare in `tappa1/`, aggiornare `VERSION` in `game.js` e il titolo in `index.html`.
+2. Se cambiano gli sprite: `python3 tools/importa_sprite.py`.
+3. Impostare `VER` in `tools/prepara_uscite.py` (es. `v07`) e lanciare `python3 tools/prepara_uscite.py`: crea `per-pages/pacinotti-fighters-vXX/` e il file unico `tappa1/pacinotti-fighters-vXX.html`. Le cartelle delle versioni precedenti non vengono toccate.
+4. Lanciare i test sulla cartella `per-pages` e la simulazione di bilanciamento; salvare gli screenshot in `tappa1/screenshot-vXX/`.
+5. Creare l'archivio: `tar -czf /workspace/pacinotti-fighters-vXX.tar.gz -C per-pages pacinotti-fighters-vXX`.
+6. Pubblicare nel repository `JurgenK3/deb-level-27` tramite un agente cloud che estrae la cartella **accanto** alle versioni precedenti senza modificarle, apre una **Pull Request** e la unisce su `main`. GitHub Pages serve la radice del repository.
+7. Verificare con `curl` che il link risponda **200** con il titolo giusto.
+8. Mandare al Founder il link e alcuni screenshot da telefono.
+9. **Aggiornare questo file** (storico in cima + sezioni interessate) e pubblicarlo in `progetto/PROGRESSI.md`.
+
+Nota: `LEGGIMI.md` dice «Nulla è stato pubblicato: la pubblicazione spetta al Founder». Nella pratica le versioni v0.1–v0.6 sono state pubblicate su richiesta del Founder («Usa git per hostarlo come con il progetto precedente»).
+
+---
+
+## 6. Storico versioni
+
+Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli di unione della PR, convertiti in ora di Santo Domingo (UTC-4).
+
+| Versione | Link | PR | Pubblicata (UTC-4) |
+|---|---|---|---|
+| v0.1 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v01/ | #11 | 09:30 |
+| v0.2 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v02/ | #12 | 10:06 |
+| v0.3 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v03/ | #13 | 11:11 |
+| v0.4 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v04/ | #14 | 11:38 |
+| v0.5 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v05/ | #15 | 12:25 |
+| v0.6 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v06/ | #16 | 13:13 |
+| v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ | #17 | 11/12/2026 |
+
+### v0.1 – prima versione giocabile («tappa 1»)
+- 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
+- Telefono in orizzontale: croce a sinistra, pulsanti ATTACCO / SPECIALE / SUPER a destra. PC con tastiera.
+- Sprite importati dai fogli su magenta. Nessun audio.
+- Super iniziali dal piano (es. Jurgi «Tutto a Canestro», Brollo «Lezioni del Vecchio», AB «Velocità e Potenza», Sponchia «Stoppata e Rimbalzo», Bozzo «Il Vecchio Leone»).
+
+### v0.2
+- **Pugno e calcio separati**, **guardia visibile**, **sgambetto**, **calcio in salto**.
+- **Audio sintetizzato** (WebAudio): effetti e musica, pulsanti musica/muto.
+- Nuove super: Jurgi «Spallata e Gancio», Brollo «Scatto e alle Spalle», AB «Schiacciata in Testa», Bozzo «Stoppata in Testa».
+- Numeri di maglia corretti quando il personaggio guarda a sinistra.
+- Bilanciamento rifatto (nella v0.1 Brollo vinceva il 74,9% e Sponchia il 18,9%).
+
+### v0.3
+- **Pose dedicate per le 5 super**, con sequenze temporizzate.
+- Brollo: **trasformazione «incazzato»** prima dello scatto alle spalle.
+- Sponchia: nuova super **«Bacio Volante»** con **cut-in a tutto schermo e gigantografia della faccia**.
+- Pulsanti rinominati **A e B** al posto di PUGNO/CALCIO.
+- **5 campi nuovi** (Isola tropicale, Vulcano, Luna, Ghiacciaio, Venezia) + schermata di scelta del campo con «Casuale».
+
+### v0.4
+- **Pallone grande unico** nelle super con palla (Jurgi, AB, Bozzo), ben visibile su telefono.
+- Jurgi: post basso con 2 palleggi, 2 spallate e gancio.
+- Brollo: dopo il teletrasporto riappare più distante e lancia il pallone come **onda energetica**.
+- Sponchia: super rinominata **«Sguardo Seducente»**.
+
+### v0.5
+- **[Richiesta del Founder]** «Il pallone è troppo grande deve essere proporzionato e i palleggi di Jurgi devono essere più chiari fatti dando la schiena all'avversario come un post basso vero, poi si gira e tira, fanne anche tre di palleggi».
+- **[Richiesta del Founder]** «E proporziona il pallone anche sugli altri, quando Sean attiva la super mossa, l'avversario tira e Sean la stoppa».
+- **Pallone proporzionato** ovunque: diametro 13 px invece di 24, circa la larghezza della testa.
+- Jurgi: di spalle, 3 palleggi, 2 spallate all'indietro, giro e gancio.
+- Bozzo «Stoppata»: l'avversario tira, Sean stoppa e il pallone gli torna addosso.
+- AB: salto più basso, niente doppio pallone.
+
+### v0.6
+- **[Richiesta del Founder]** «Ora aggiungi il fighter Manuel, la super mossa è il back dor si teletrasporta più volte davanti e dietro l'avversario, poi riceve palla da dietro e tira in testa all'avversario»; poi «Chiamalo melons».
+- **[Richiesta del Founder]** «Non assomiglia moltissimo a Manuel, fai in stile Sponchia la super mossa che si veda l'anteprima con scritto back door».
+- **[Richiesta del Founder]** Speciale che consuma la barra della super se va a vuoto e la genera se va a segno.
+- **Nuovo personaggio MELONS** (#5), speciale **Back-door** (8 danni, non parabile), super **BACK DOOR** con cut-in e 5 teletrasporti.
+- **Speciale ↔ barra super** per tutti: +22% a segno, −15% a vuoto o parata.
+- Selezione a 6 personaggi su telefono.
+- Ritocchi di bilanciamento: Back-door da 10 a 8 danni, bacio di Sponchia da 28 a 25.
+
+### v0.7 (in rifinitura, non pubblicata)
+- **[Richiesta del Founder]** Back-door di Melons troppo forte e impossibile da difendere: introdotti ricarica di 4 s, preavviso, ricomparsa vulnerabile e colpo parabile (sezione 4.5).
+- **[Richiesta del Founder]** «E Manuel assomiglia ancora poco»; poi «No la foto della super mossa con back door andava bene non cambiarla, è il personaggio piccolo che non va bene». Rifatti **solo gli sprite in campo** di Melons: più magro, carnagione chiara, viso lungo, capelli corti, barba corta con baffi, canotta bianca n. 5. Gigantografia del cut-in invariata.
+- Brollo: danni ×1,02.
+- Danni di Melons ritoccati per compensare la Back-door indebolita; super riportata a circa 25 danni. **Valori finali: super BACK DOOR 25 danni (esclusa dal moltiplicatore); colpi normali e Back-door ×2,2; Back-door danno base 14 = 30 danni a segno, parabile, ricarica 4 s.**
+- **[Richiesta del Founder]** «Poi quando finisci sta versione mi crei una cartella con un file MD con tutto quello che è stato fatto fin ora e che manterrai aggiornato ogni volta. Perché voglio lavorare anche con GPT su questo progetto…». Questo file nasce da quella richiesta.
+
+### Altre decisioni e richieste del Founder
+- Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
+- Consenso dei compagni confermato (11/12/2026).
+- Hosting su GitHub Pages con git, una cartella per versione, come per il progetto precedente.
+
+---
+
+## 7. Bilanciamento
+
+Percentuale di vittorie per personaggio in partite **CPU contro CPU a difficoltà MEDIA** (100 = vince sempre). Obiettivo: nessun personaggio oltre circa il 60%.
+
+| Versione | Partite | Jurgi | Brollo | AB | Sponchia | Bozzo | Melons |
+|---|---|---|---|---|---|---|---|
+| v0.1 | 800 | 46,0 | 74,9 | 48,4 | 18,9 | 61,9 | – |
+| v0.2 finale | 1600 | 48,8 | 48,7 | 57,3 | 50,1 | 45,1 | – |
+| v0.3 | – | 48,7 | 53,8 | 50,4 | 51,1 | 46,0 | – |
+| v0.4 | 2400 | 55,0 | 51,3 | 48,4 | 51,0 | 44,3 | – |
+| v0.5 | 2400 | 47,8 | 49,9 | 43,4 | 57,0 | 52,0 | – |
+| **v0.6** | 12000 | 52,5 | 37,1 | 46,2 | 57,4 | 54,1 | 52,6 |
+| v0.7 prima stesura | 12000 | 52,4 | 44,8 | 43,7 | 54,6 | 55,6 | 48,9 |
+| **v0.7 finale** | 12000 | 53,2 | 44,7 | 44,8 | 53,9 | 55,5 | 47,9 |
+
+Note:
+- Nella v0.6 Brollo era il più basso (37,1%): la sua speciale è un contrattacco e con il consumo di barra rende meno. Nella v0.7 ha ricevuto danni ×1,02.
+- Nella prima stesura della v0.7, con la sola Back-door rallentata e senza aumentare i danni, Melons scendeva sotto l'1%.
+- Le singole coppie non sono tutte 50/50 (normale in un picchiaduro): nella v0.6, per esempio, Brollo contro Melons faceva 331 vittorie su 2400.
+- Una simulazione intermedia della rifinitura v0.7 (moltiplicatore ×2,2 senza la super, 12000 partite) dava: Jurgi 53,2 · Brollo 44,7 · AB 44,8 · Sponchia 53,9 · Bozzo 55,5 · Melons 47,9. **Non è detto che sia quella finale.**
+
+**Difficoltà facile e difficile** (misurate solo su alcune versioni):
+
+| Versione | Livello | Jurgi | Brollo | AB | Sponchia | Bozzo |
+|---|---|---|---|---|---|---|
+| v0.2 finale | Facile | 48,4 | 19,2 | 55,1 | 64,8 | 62,5 |
+| v0.2 finale | Difficile | 35,5 | 79,2 | 51,9 | 51,3 | 32,1 |
+| v0.5 | Facile | 56,0 | 16,2 | 45,0 | 61,7 | 71,2 |
+| v0.5 | Difficile | 39,2 | 73,8 | 44,4 | 65,0 | 27,7 |
+
+A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a facile e molto forte a difficile). Per v0.6 e v0.7 questi livelli **non sono stati misurati**.
+
+---
+
+## 8. Limiti noti e cose da fare (TODO)
+
+### Limiti noti
+- **Mossa «Taglio»** (→ + SPECIALE di Melons, prevista dal piano) **non implementata**.
+- **Livelli facile e difficile non misurati** nelle versioni v0.6 e v0.7; dove misurati, sono sbilanciati.
+- **Sfondi dei campi schiacciati in verticale di circa il 16%**.
+- **Nessuna prova su un telefono reale**: i test usano un browser simulato a 844×390.
+- Jurgi «di spalle» nella super è lo sprite di profilo specchiato.
+- Somiglianza di Melons: il Founder ha approvato la gigantografia del cut-in; il giudizio del Founder sui nuovi sprite in campo della v0.7 è ancora da raccogliere *(non verificato)*.
+- Modalità previste dal piano ma non presenti: Arcade a 7 avversari, Allenamento, 1 contro 1. Oggi si gioca solo giocatore contro CPU *(verificato dal codice: schermate titolo, selezione, campo, presentazione, incontro, risultato)*.
+- Rosa: 6 personaggi su 21.
+- **Privacy**: il piano segnalava che pubblicare su un GitHub Pages pubblico rende visibili volti, nomi e soprannomi dei giocatori, e che il consenso riguardava l'uso dell'immagine nel gioco, non necessariamente la pubblicazione online. Le pagine hanno `noindex`, ma il repository è pubblico. Da chiarire con il Founder se serve.
+
+### TODO
+- [ ] Finire la rifinitura della v0.7, pubblicarla, completare i segnaposto (link, PR, danni finali, tabella di bilanciamento, esito dei test).
+- [ ] Raccogliere il parere del Founder sui nuovi sprite in campo di Melons e sulla Back-door con ricarica.
+- [ ] Pubblicare questo file in `progetto/PROGRESSI.md` nel repository e tenerlo aggiornato a ogni versione.
+- [ ] Valutare la mossa «Taglio» di Melons.
+- [ ] Misurare e correggere il bilanciamento a difficoltà facile e difficile.
+- [ ] Correggere lo schiacciamento verticale degli sfondi.
+- [ ] Provare il gioco su telefoni reali (Android e iPhone).
+- [ ] Eventuali altri personaggi della rosa (21 in totale), solo su decisione del Founder.
