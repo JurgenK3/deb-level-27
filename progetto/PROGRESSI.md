@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 17:22 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.9 online, con 7 personaggi giocabili; v0.8 e v0.7 ancora disponibili (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 17:40 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: rilascio v0.10, con 7 personaggi giocabili; v0.9, v0.8 e v0.7 ancora disponibili (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:40 | GPT | v0.10 | Esteso il raggio di Fisico in Area di Bozzo e aggiunti i ritratti introduttivi delle Super di Bozzo e AB; sequenze e danni invariati. |
 | 11/12/2026 17:22 | GPT | v0.9 | [Decisione del Founder] Pubblicata e verificata la v0.9 su link separato; v0.8 invariata. |
 | 11/12/2026 17:21 | GPT | v0.9 | Aggiunta alla Super di Jurgi la gigantografia e il nuovo nome «Gancio del Capitano»; sequenza e danni invariati. |
 | 11/12/2026 17:18 | GPT | v0.8 | [Decisione del Founder] Pubblicata e verificata la v0.8 su un link separato, lasciando intatta la v0.7. |
@@ -61,8 +62,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultima versione **online** | **v0.9** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/) (11/12/2026; vedi §6) |
-| Versioni precedenti | [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
+| Ultimo rilascio | **v0.10** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/) (11/12/2026; vedi §6) |
+| Versioni precedenti | [v0.9](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/), [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
 | Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -120,7 +121,7 @@ Note sui nomi:
 
 **BOZZO (#91, Sean)**
 - Attacco base: «Colpo Solido».
-- SPECIALE: **Fisico in Area** – zona attorno a sé che spinge via e colpisce chi si avvicina (8). → + SPECIALE: **Esperienza in Area** – colpo in avanzamento (13).
+- SPECIALE: **Fisico in Area** – zona attorno a sé che spinge via e colpisce chi si avvicina (8). In v0.10 il raggio orizzontale e la relativa aura visiva passano da 48 a 56 pixel logici (+17% circa); altezza, danno e durata invariati. → + SPECIALE: **Esperienza in Area** – colpo in avanzamento (13), invariato.
 - SUPER: **Stoppata** (v0.5) – **è l'avversario a tirare**; Sean salta e **stoppa** il tiro, poi il pallone viene **ricacciato addosso all'avversario** (24).
 
 **MELONS (#5, Manuel)**
@@ -370,6 +371,14 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 - **[Decisione del Founder]** La Super di Jurgi si chiama «Gancio del Capitano» e inizia con la sua gigantografia pixel art, in stile Pacinotti Fighters. Menu di selezione e titolo durante il combattimento usano il nuovo nome.
 - Nessun cambio a comandi, statistiche, risorse, tre palleggi, due spallate, giro o gancio. I ritratti di Sponchia, Melons e GU restano invariati.
 - **Verifica:** introduzione, ritratto e scritta controllati nel canvas a 844×390. Confrontata con la v0.8 la sequenza di pose e dei tre colpi a segno, in entrambe le direzioni: stessi danni e stesso esito dopo l'introduzione. Non testato su telefono reale.
+
+### v0.10 – Fisico in Area e introduzioni di Bozzo e AB
+
+**[Decisione del Founder]** Pubblicazione approvata l'11/12/2026 alle 17:40 UTC-4, con link separato e senza modificare la v0.9.
+
+- **[Decisione del Founder]** Aumentare moderatamente la portata della Speciale di Bozzo e aggiungere la sua gigantografia con «Ti inchiodo a terra!». La variante in avanzamento resta invariata; la Super si chiama ancora Stoppata.
+- **[Decisione del Founder]** La Super «Schiacciata in Testa» di AB mostra la sua gigantografia e «Ti schiaccio in testa!». Mosse, comandi e sprite in campo non cambiano.
+- **Verifica:** input touch simulato da entrambi i lati. Fisico in Area colpisce a 50 e 55 pixel, non a 56, produce un solo colpo e mostra un'aura coerente con il raggio. Esperienza in Area confrontata con v0.9. Controllati entrambi i ritratti con le frasi esatte, le pose e i danni delle due Super confrontati con v0.9. Prova su telefono reale ancora da fare.
 
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
