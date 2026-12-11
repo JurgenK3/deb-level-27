@@ -1,6 +1,6 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 17:05 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Ultimo aggiornamento: 11/12/2026, ore 17:11 (ora di Santo Domingo, UTC-4). Autore: GPT.*
 *Stato: v0.7 online, con 7 personaggi giocabili (11/12/2026).*
 
 ---
@@ -25,11 +25,13 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 6. **Aggiorna le sezioni interessate** (stato attuale, roster, meccaniche, storico versioni, bilanciamento, TODO) oltre ad aggiungere la voce nello storico.
 7. **Non inserire dati personali** oltre ai nomi e ai soprannomi dei giocatori già presenti nel gioco.
 8. Le versioni pubblicate precedenti **non si modificano**: ogni nuova versione va in una cartella nuova (vedi sezione 5).
+9. **[Decisione del Founder, 11/12/2026]** Ogni nuovo fighter va adeguato agli altri prima della consegna: verificare attacchi normali a terra (**A**, **B**, **↓ + A/B**) e in salto (**↑** poi **A/B**), guardia alta e bassa, pose distinte e leggibili in entrambe le direzioni. Provare sia l'input sia l'effetto del colpo, senza limitarsi a Speciale e Super.
 
 ### 1.1 Storico delle modifiche a questo file (la più recente in cima)
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 17:11 | GPT | v0.8 | Adeguato GU agli altri fighter: nuove pose difensive, sgambetto a terra e calcio volante separati, foglio sinistro e test di parità su tutto il roster. La v0.7 non è stata modificata. |
 | 11/12/2026 17:05 | GPT | v0.7 (aggiornamenti online) | Aggiornato il diario con il ritocco di Melons, GU #32, le due mosse, la ricarica e la Super con ritratto rivisto; aggiunti commit, verifiche e TODO. |
 | 11/12/2026 | CEO | v0.7 | [Decisione del Founder] rimosse dal sito le versioni v0.1-v0.6 (restano nella cronologia git); online solo la v0.7. |
 | 11/12/2026 16:10 | CEO/Grok | v0.7 (in rifinitura) | Prima stesura del diario: regole, stato, roster, meccaniche, struttura tecnica, storico v0.1–v0.7, bilanciamento, limiti e TODO. Valori finali della v0.7 e numero della PR lasciati come segnaposto. |
@@ -57,7 +59,7 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 | Voce | Stato |
 |---|---|
 | Ultima versione **online** | **v0.7** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut) (PR #17 e aggiornamenti del 11/12/2026; vedi §6) |
-| Versione **in lavorazione** | Nessuna. Prossimi passi nella sezione TODO. |
+| Versione successiva | **v0.8** (pacinotti-fighters-v08/): GU allineato agli attacchi base del roster. Vedi §6. |
 | Personaggi giocabili | 7: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -347,6 +349,12 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Gli orari sono quelli 
 | Ricarica e ritratto rivisto di GU | [100e442](https://github.com/JurgenK3/deb-level-27/commit/100e4427f0db6305c768f4bf31003acf2be2f3e1) | [Decisione del Founder] Ricarica come per Manuel; gigantografia ispirata allo stile di Manuel e Sponchia con «Adesso tiro da tre!». Ritratto rivisto sulla foto per sguardo, forma del viso e sorriso; il Founder ha approvato la pubblicazione. |
 
 **Verifiche GPT:** rendering su canvas a 844×390, selezione touch simulata e mosse di GU da entrambi i lati. Controllati i due tiri su bersaglio fermo, la caduta dei mattoni dopo il crollo, il singolo colpo della Super, parata e schivata. Sulla rifinitura: 240 frame di ricarica, nessun nuovo tiro o consumo di barra prima della scadenza, Super utilizzabile durante la ricarica, testo e ritratto caricati; controllata anche la regressione di Manuel. L'aggiunta iniziale di GU ha superato 12 partite simulate CPU contro CPU come controllo di funzionamento, **non** come misura del bilanciamento. Non testato su un iPhone o Android reale.
+
+### v0.8 – parità degli attacchi normali di GU
+
+- Nella v0.7 il motore comune già rispondeva ad A/B a terra e in salto, ma per GU guardia, accovacciata, sgambetto e colpo volante riusavano altre pose. Nella v0.8 ciascuna ha un fotogramma dedicato. Pugno A, calcio B e relative collisioni restano quelli standard del roster.
+- Aggiornato il foglio sprite di GU e aggiunto quello per il lato sinistro. Il ritratto della Super, la Doppia Mini-tripla, la ricarica a 4 secondi e la Tripla Catapulta sono invariati.
+- **Verifica:** 84 prove con input touch simulato: 7 fighter × 2 direzioni × 6 combinazioni (pugno, calcio, sgambetto con A/B e volante con A/B). Per ogni prova verificati posa, danno e altezza del colpo. Controllati i due fogli GU, le pose distinte e la regressione delle sue due mosse. Prova su dispositivo fisico ancora da fare.
 
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
