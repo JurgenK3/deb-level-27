@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 11:59 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.28, 21 combattenti. Super di Marcy, Speciale di Amos e ricariche di Amos e Nosky aggiornate.*
+*Ultimo aggiornamento: 12/12/2026, ore 12:12 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.29 con Sfida libera, Arcade e Bar dei cinesi da Paolo. Roster invariato: 21 combattenti.*
 
 ---
 
@@ -31,6 +31,9 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 12:12 | GPT | v0.29 | **[Decisione del Founder]** Approvata la pubblicazione della v0.29 in sostituzione della v0.28. |
+| 12/12/2026 12:04 | GPT | v0.29 | **[Richiesta del Founder]** Sfida libera con scelta del rivale e Arcade con 7 avversari diversi; al settimo successo, coppa Campionato CSI Silver. |
+| 12/12/2026 12:03 | GPT | v0.29 | **[Richiesta del Founder]** Arena Bar dei cinesi da Paolo: tabacchi a sinistra, Paolo con taglio a fungo al centro e slot scenografiche a destra. |
 | 12/12/2026 11:59 | GPT | v0.28 | **[Decisione del Founder]** Approvata la pubblicazione della v0.28 al posto della v0.27. |
 | 12/12/2026 11:58 | GPT | v0.28 | **[Richiesta del Founder]** Ripristinata la prima gigantografia da cowboy; cappello ridotto solo nello sprite di combattimento. |
 | 12/12/2026 11:55 | GPT | v0.28 | **[Richiesta del Founder]** Cappello più piccolo per Marcy, galli più realistici e gabbie sempre a sinistra: i galli corrono fino al rivale. |
@@ -100,8 +103,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.28** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v28/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24, la v0.24 con la v0.25, la v0.25 con la v0.26, la v0.26 con la v0.27 e la v0.27 con la v0.28. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Ultimo rilascio | **v0.29** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v29/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24, la v0.24 con la v0.25, la v0.25 con la v0.26, la v0.26 con la v0.27 la v0.27 con la v0.28 e la v0.28 con la v0.29. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 21: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo, DSCOVER, Simo, Paolo, Nosky, Carbonari |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -357,10 +360,12 @@ Note sui nomi:
 
 ### 4.6 Round, livelli CPU e campi
 
-- **Round al meglio di 3**, timer di **99 secondi** per round. A fine incontro: «RIVINCITA».
+- **Round al meglio di 3**, timer di **99 secondi** per round. In Sfida libera, a fine incontro puoi fare la rivincita, cambiare sfida o tornare al titolo.
 - **Livelli CPU**: FACILE, MEDIO, DIFFICILE (pulsante «CPU: …» nel titolo). Cambiano tempi di reazione, frequenza di parata, aggressività e uso di speciali e super. Il bilanciamento si misura a livello **MEDIO**.
-- **Campi** (dalla v0.3): dopo la scelta del personaggio si apre «Scegli il campo» con miniature: **Palazzetto** (originale, disegnato), **Isola tropicale**, **Vulcano**, **Luna**, **Ghiacciaio**, **Venezia**, più **Casuale**.
-- Parametri URL per i test: `index.html?auto=1&speed=20&p1=0&p2=5&cpu=1` (CPU contro CPU), `?field=N` (0 = Palazzetto … 5 = Venezia).
+- **Campi**: Palazzetto, Isola tropicale, Vulcano, Luna, Ghiacciaio, Venezia e, dalla v0.29, **Bar dei cinesi da Paolo**. Le miniature includono **Casuale**.
+- **Sfida libera** (v0.29): scegli il tuo lottatore, un avversario CPU dal roster e il campo.
+- **Arcade** (v0.29): scegli il tuo lottatore e affronti 7 avversari distinti, escluso il tuo, in 7 arene sorteggiate senza ripetizioni. Se perdi puoi riprovare lo stesso incontro; alla settima vittoria ottieni la coppa **Campionato CSI Silver**. Tornare al titolo interrompe il percorso. Il livello CPU si sceglie prima di iniziare.
+- Parametri URL per i test: `index.html?auto=1&speed=20&p1=0&p2=5&cpu=1` (CPU contro CPU), `?field=N` (0 = Palazzetto … 5 = Venezia, 6 = Bar da Paolo dalla v0.29).
 
 ---
 
@@ -484,7 +489,8 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 | v0.25 | Rimossa dal sito con la v0.26 | #29 | 12/12/2026 |
 | v0.26 | Rimossa dal sito con la v0.27 | #30 | 12/12/2026 |
 | v0.27 | Rimossa dal sito con la v0.28 | #31 | 12/12/2026 |
-| v0.28 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v28/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.28 | Rimossa dal sito con la v0.29 | #32 | 12/12/2026 |
+| v0.29 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v29/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -702,6 +708,12 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 - Nessun nuovo fighter: roster da 21. Gigantografia di Marcy aggiornata, Speciale di Amos rifatta, ricariche di Amos e Nosky.
 - Fumo 103/103, parità 715/715, regressione rapida 103/103. Esiti, tempi e mosse identici in 918 confronti tra i 18 fighter non modificati.
 - Nessuna telemetria, foto originale o test su telefono fisico.
+
+### v0.29 – Sfida libera, Arcade e Bar da Paolo
+- Sul titolo, due modalità. **Sfida libera** sceglie entrambi i lottatori e l'arena. **Arcade** propone sette incontri, con avanzamento dopo una vittoria e ripetizione dello stesso incontro in caso di sconfitta.
+- Nuovo campo scenografico con tabacchi, Paolo dietro il bancone e slot sul lato destro. Nessuna modifica agli sprite, alle mosse, alle statistiche o all'IA dei 21 combattenti.
+- Collaudo secondo TEST.md: 104/104 fumo, 715/715 parità dei lottatori, 103/103 regressioni, 50/50 verifiche mirate sui menu e sui risultati di Arcade. Percorso fino alla coppa simulato con esiti impostati nel motore, inclusa la ripetizione dopo una sconfitta; prova touch su schermi simulati 667×375 e 568×320, non su iPhone fisico.
+- Confronto con v0.28: **1.260 incontri CPU per versione**, tutte le coppie ordinate di combattenti a tutti e tre i livelli, con lo stesso seme. Esiti, round, durate e conteggi delle mosse identici.
 
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).

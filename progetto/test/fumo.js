@@ -68,6 +68,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // il ciclo precedente ha gia' selezionato l'ultimo personaggio: basta un secondo tocco per confermarlo
   if (await pg.evaluate(() => PF.game.sel) !== last) { await pg.touchscreen.tap(tiles[last].x, tiles[last].y); await pg.waitForTimeout(250); }
   await pg.touchscreen.tap(tiles[last].x, tiles[last].y); await pg.waitForTimeout(400);
+  if (await pg.evaluate(() => PF.game.screen) === 'opponent') {
+    const opp = await pg.evaluate(() => PF.menuButtons()[0]);
+    await pg.touchscreen.tap(opp.x, opp.y); await pg.waitForTimeout(150);
+    await pg.touchscreen.tap(opp.x, opp.y); await pg.waitForTimeout(300);
+    check('sfida libera: scelta del rivale con il tocco', await pg.evaluate(() => PF.game.p2) === 0);
+  }
   check('scelta campo dopo personaggio', await pg.evaluate(() => PF.game.screen) === 'field');
   await pg.waitForFunction(() => PF.FIELDS.slice(1).every(f => f.ready), null, { timeout: 10000 }).catch(() => check('campi caricati', false));
   await pg.screenshot({ path: SHOT + '/03-scelta-campo.png' });

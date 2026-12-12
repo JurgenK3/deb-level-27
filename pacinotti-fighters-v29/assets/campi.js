@@ -4,5 +4,6 @@ window.PF_CAMPI = {
  "vulcano": "assets/campi/vulcano.webp",
  "luna": "assets/campi/luna.webp",
  "ghiacciaio": "assets/campi/ghiacciaio.webp",
- "venezia": "assets/campi/venezia.webp"
+ "venezia": "assets/campi/venezia.webp",
+ "barPaolo": "assets/campi/bar-paolo.webp"
 };
