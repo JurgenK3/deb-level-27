@@ -67,7 +67,7 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.14** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/) (11/12/2026; PR_V14; vedi §6) |
+| Ultimo rilascio | **v0.14** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/) (11/12/2026; #19; vedi §6) |
 | Versioni precedenti | [v0.13](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/) ancora online al momento della stesura di questa riga. **[Decisione del Founder, 11/12/2026]** Le versioni v0.7–v0.12 sono state tolte dal sito su richiesta del Founder: restano nella cronologia git (commit citati in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 9: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine |
 | Campi | 6 + «Casuale» |
@@ -333,7 +333,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.11 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/ (rimossa dal sito) | [c826c6b](https://github.com/JurgenK3/deb-level-27/commit/c826c6b8d4d0e1c266657778824dba7011f002d2) | ~17:46 |
 | v0.12 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v12/ (rimossa dal sito) | [e95d18a](https://github.com/JurgenK3/deb-level-27/commit/e95d18ae939c5ccf0c977df68f30a04e791c2454) | ~18:00 |
 | v0.13 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/ | [bf587e7](https://github.com/JurgenK3/deb-level-27/commit/bf587e7) | ~18:09 |
-| v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | PR_V14 | 11/12/2026 *(da completare alla pubblicazione)* |
+| v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | #19 | 11/12/2026 *(da completare alla pubblicazione)* |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -440,7 +440,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 
 ### v0.14 – Riequilibrio di Chine, Marcy e Bozzo
 
-**[Richiesta del Founder]** «Ok vai» alla proposta del CEO dopo il collaudo della v0.13. Pubblicazione: PR_V14.
+**[Richiesta del Founder]** «Ok vai» alla proposta del CEO dopo il collaudo della v0.13. Pubblicazione: #19.
 
 - **Collaudo della v0.13** (CEO, 12.240 partite CPU contro CPU a livello medio): Chine 3,4%, Marcy 70,7%, Bozzo 63,8%; gli altri tra 49,8% e 55,2%. Nessun errore in console, nessun file mancante, 60 fps.
 - **Chine** (causa verificata): danni, hitbox e statistiche erano uguali agli altri, ma la Speciale partiva dopo 17 frame di corsa e la CPU la parava; senza Speciale scendeva allo 0,2%, quindi serviva renderla competitiva. Ora Palleggio e Spallata ha 8 frame di corsa (prima 17), durata 25 frame (prima 36), 15 danni (prima 13) e portata 52 (prima 44). Identità e Super «Pressing alto» (25 danni) invariate.
