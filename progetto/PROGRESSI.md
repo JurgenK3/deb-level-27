@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 20:20 (ora di Santo Domingo, UTC-4). Autore: CEO (Grok Bot).*
-*Stato: rilascio v0.15, con 9 personaggi giocabili; online solo l'ultima versione (le precedenti restano nella cronologia git) (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 20:58 (ora di Santo Domingo, UTC-4). Autore: CEO (Grok Bot).*
+*Stato: rilascio v0.16, con 11 personaggi giocabili; online solo l'ultima versione (le precedenti restano nella cronologia git) (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 20:58 | CEO (Grok Bot) | v0.16 | **[Richiesta del Founder]** Aggiunti due fighter: **MIHALICH #19** (Marco Mihalich; speciale «Lancio e Testata», super «RISSOSO» con raffica di pugni) e **GIAN #13** (Gianmario Iadicicco; speciale «Passaggio filtrante» con rimbalzo a terra, super «FACCIAMO UN CONTROLLINO» con la motovedetta della Guardia di Finanza), entrambi con gigantografia nel cut-in della Super. Selezione su due righe (6 + 5) per 11 giocatori. **[Richiesta del Founder]** Chine: pallone della speciale di nuovo ben visibile e pose riportate alla stessa scala e allo stesso volto dell'idle (prima alcune mosse lo facevano più piccolo). Gigantografie di Chine e Melons invariate. Roster a 11, bilanciamento a 11 in §7, collaudo con `progetto/test/tutto.sh`. Foto dei nuovi giocatori NON nel repository. |
 | 11/12/2026 20:20 | CEO (Grok Bot) | v0.15 | Chine ridisegnato sulla foto inviata dal Founder: fisico più asciutto (come Manuel/Melons), volto più somigliante nei 13 sprite in campo e nel foglio sinistro. **[Decisione del Founder]** la gigantografia della Super (Pressing alto) resta quella della v0.14, non va cambiata. Nessuna modifica a mosse, danni o hitbox; metadati di Chine aggiornati in assets/sprites.js. La foto originale NON è nel repository (privacy, repository pubblico). Tolto dal TODO il punto sull'arte di Chine. **[Richiesta del Founder]** Aggiunta la guida ai test `progetto/TEST.md` con gli script in `progetto/test/` (da usare anche da GPT: stesse prove, stessi criteri prima di ogni rilascio). **[Decisione del Founder]** online resta solo l'ultima versione. |
 | 11/12/2026 20:00 | CEO (Grok Bot) | v0.14 | Collaudo della v0.13 (9 personaggi, prima misura completa del bilanciamento) e rilascio v0.14: Chine non era giocabile (3,4% di vittorie) e Marcy troppo forte (70,7%), Bozzo oltre il 60%. Riequilibrati Chine, Marcy e Bozzo; nessun pulsante touch durante i cut-in di tutte le Super. Tabella di bilanciamento a 9 in §7. Corretto il diario (§2.1, §2.3, §3.1, §6, §7, §8). **[Decisione del Founder]** versioni v0.7–v0.12 tolte dal sito. Arte invariata (stessi file della v0.13). |
 | 11/12/2026 18:09 | GPT | v0.13 | Rifinite entrambe le mosse di Marcy e aggiunto Chine #23: Palleggio e Spallata e Pressing alto. Parità dei comandi verificata su tutto il roster. |
@@ -54,7 +55,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 **PACINOTTI FIGHTERS** è un picchiaduro **uno contro uno** in pixel art, nello stile dei cabinati dei primi anni '90, **pensato per il telefono tenuto in orizzontale** (il PC con la tastiera resta supportato). I lottatori sono **giocatori reali della squadra di basket Pacinotti Mestre**, ritratti con il loro consenso **[Decisione/conferma del Founder: l'11/12/2026 Jurgen ha scritto «Ps ho il consenso di tutti né lo hanno chiesto loro»]**. Il tono è goliardico e affettuoso: è un regalo per la squadra. Le mosse nascono dalle caratteristiche di gioco di ciascuno, trasformate in gesti del basket (tiro, schiacciata, passaggio, palleggio, taglio, stoppata, rimbalzo).
 
-La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **9** (Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine).
+La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **11** (Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian).
 
 ### 2.2 Tecnologia e hosting
 
@@ -68,9 +69,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.15** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/) (11/12/2026; #20; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 9: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine |
+| Ultimo rilascio | **v0.16** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/) (11/12/2026; #21; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 11: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -101,13 +102,15 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 32 | GU | **GU** | Tiratore tecnico | 3 | 3 | 5 | 4 | 140 |
 | 11 | MARCY | **MARCY** | Vice capitano, lettura di gioco (dalla v0.12) | 3 | 3 | 4 | 3 | 130 |
 | 23 | CHINE | **CHINE** | Pressione difensiva (dalla v0.13) | 4 | 3 | 3 | 3 | 130 |
+| 19 | Marco Mihalich | **MIHALICH** | Picchiatore, rissoso generoso (dalla v0.16) | 3 | 4 | 3 | 3 | 130 |
+| 13 | Gianmario Iadicicco | **GIAN** | Regista, passaggi filtranti (dalla v0.16) | 4 | 3 | 4 | 2 | 120 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
 - **MELONS**: nel piano era scritto «MELLONS»; **[Decisione del Founder]** «Chiamalo melons» (con una sola L).
 - Alcune statistiche nel gioco differiscono dal piano v0.2 (es. Jurgi Por 5 → 4 nel gioco, AB Por 2 → 3 nel gioco): valgono quelle del gioco.
 
-### 3.1 Mosse per personaggio (stato aggiornato alla v0.14)
+### 3.1 Mosse per personaggio (stato aggiornato alla v0.16)
 
 **JURGI (#8)**
 - Attacco base: «Braccio Lungo».
@@ -163,10 +166,28 @@ Note sui nomi:
 
 **CHINE (#23, dalla v0.13)**
 - v0.15: aspetto rifatto sulla foto inviata dal Founder (Andrea Chinellato): fisico più asciutto, simile a quello di Melons, capelli castano scuro mossi, barba corta, sorriso. La gigantografia della Super resta quella della v0.14 (decisione del Founder). Mosse e danni invariati rispetto alla v0.14.
+- v0.16: **[Richiesta del Founder]** «il pallone della sua special non si vede più e poi ogni tanto cambia faccia o diventa più piccolo su determinate mosse». Il pallone di Palleggio e Spallata è disegnato più avanti e rimbalza più in alto (prima restava sovrapposto alle gambe) e resta in mano durante la spallata. Calcio, accovacciato, sgambetto, calcio volante, corsa, guardia, colpito e K.O. riportati alla dimensione della testa dell'idle (prima erano dal 5% al 18% più piccoli). Gigantografia della Super invariata.
 - Attacchi normali e difese comuni: pugno, calcio, sgambetto, calcio volante e guardia alta/bassa, con pose distinte in entrambe le direzioni.
 - v0.14: **Palleggio e Spallata** molto più rapida: la corsa dura 8 frame invece di 17, mossa totale 25 frame invece di 36, spallata 15 danni invece di 13, portata 52 invece di 44. Causa del problema in v0.13: la mossa partiva troppo tardi, la CPU la parava (45% a livello medio) e Chine perdeva quasi ogni scontro. Super «Pressing alto» invariata (25 danni).
 - SPECIALE: **Palleggio e Spallata** – avanza con due palleggi rapidi e chiude con una spallata parabile. Si usa la barra comune delle Speciali.
 - SUPER: **Pressing alto** – ritratto a tutto schermo, poi due copie in posizione bassa di difesa ruotano attorno all'avversario; tre finestre di danno se resta a portata. La Super consuma la barra piena.
+
+---
+
+**MIHALICH (#19, Marco Mihalich, dalla v0.16)**
+- **[Richiesta del Founder]** «mihailich ha la super mossa è “rissoso” e tira raffica di pugni, la speciale è lancio della palla in testa e testata all'avversari».
+- Attacchi normali e difese comuni (A, B, ↓ + A/B, salto + A/B, guardia alta e bassa) con gli stessi tempi e danni base del roster.
+- SPECIALE: **Lancio e Testata** – lancia il pallone dritto alla testa (4 danni base; si evita abbassandosi), poi corre e chiude con una testata (6 base, parabile). Se il pallone viene parato o va a vuoto la carica non parte. Barra: +22% se il primo esito va a segno, −15% se parata o a vuoto.
+- SUPER: **RISSOSO** – gigantografia a tutto schermo con la scritta «RISSOSO», poi scatto verso l'avversario e raffica di 8 pugni alternati (7 × 3 + 4 che lo atterra): 25 danni in totale, non parabile. Se l'avversario è troppo lontano (oltre circa 160 px) lo scatto va a vuoto.
+
+---
+
+**GIAN (#13, Gianmario Iadicicco, dalla v0.16)**
+- **[Richiesta del Founder]** «Per Gian la super mossa è “facciamo un controllino” e investe l'avversario con una barca della guardia di finanza. La speciale è un passaggio filtrante con rimbalzo a terra e colpo sull'avversario».
+- Attacchi normali e difese comuni con gli stessi tempi e danni base del roster.
+- SPECIALE: **Passaggio filtrante** – passaggio a due mani che rimbalza una volta a terra e colpisce l'avversario (10 danni base, parabile). Barra comune +22% / −15%.
+- SUPER: **FACCIAMO UN CONTROLLINO** – gigantografia con «FACCIAMO UN CONTROLLINO», Gian indica l'avversario e una motovedetta grigio-verde con la scritta «GUARDIA DI FINANZA» e il lampeggiante blu attraversa il campo e lo investe (24 danni base, 25 effettivi, non parabile). Si evita solo saltando al momento giusto.
+- **[Richiesta del Founder]** gigantografia nella Super per entrambi.
 
 ---
 
@@ -337,6 +358,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.13 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/ | [bf587e7](https://github.com/JurgenK3/deb-level-27/commit/bf587e7) | ~18:09 |
 | v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | #19 | 11/12/2026 *(da completare alla pubblicazione)* |
 | v0.15 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/ | #20 | 11/12/2026 *(da completare alla pubblicazione)* |
+| v0.16 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/ | #21 | 11/12/2026 *(da completare alla pubblicazione)* |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -465,6 +487,19 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - **[Decisione del Founder]** Con la v0.15 vanno tolte dal sito le cartelle pacinotti-fighters-v13 e pacinotti-fighters-v14: resta online solo l'ultima versione.
 - **Verifica** (browser simulato 844×390, tocchi veri): 27 controlli su 28 (il controllo «schermata VS» fallisce solo per i tempi del test, come nella v0.14); 9 personaggi selezionabili, combattimento, Speciale e Super per tutti; 0 errori in console, 0 file mancanti, 60 fps. Test storico della v0.7: 100 superati, 3 falliti attesi (scritta «v0.7», 6 personaggi, larghezza tessere). Bilanciamento a livello medio (170 partite per coppia ordinata): Chine 49,1%, tutti tra 45,2% e 54,4%. Prova su telefono reale ancora da fare.
 
+### v0.16 – Mihalich e Gian; Chine sistemato
+
+**[Richiesta del Founder]** nuovi fighter Mihalich e Gian con le mosse descritte in §3.1 e «Per entrambi voglio la gigantografia per la super mossa»; **[Richiesta del Founder]** «Ricontrolla anche chine nella V.016 perché il pallone della sua special non si vede più e poi ogni tanto cambia faccia o diventa più piccolo su determinate mosse». Pubblicazione: #21.
+
+- **Nuovi fighter**: MIHALICH #19 e GIAN #13, ciascuno con le 10 pose comuni (idle, camminata, pugno, calcio, guardia, accovacciato, sgambetto, calcio volante, colpito, K.O.) più le pose delle mosse (Mihalich: lancio, testata, jab, gancio; Gian: passaggio, indicazione). Fogli su magenta, scontornati, foglio sinistro `_sx` con i numeri 19 e 13 nel verso giusto, stessa scala del roster (dimensione della testa e volto uguali in tutte le pose, controllati fotogramma per fotogramma; 5 pose di Mihalich rigenerate perché il volto aveva la barba). Gigantografie nuove 640×360: mihalich_faccia.png e gian_faccia.png.
+- **Regole del Founder**: attacchi normali, salto, guardia, accovacciato, sgambetto, calcio volante, colpito e K.O. con i tempi e i danni comuni; barra della speciale +22% / −15%; Super a circa 25 danni (misurato: 25 e 25).
+- **Codice**: nuove voci in `CHARS` e `SPECIALS`, motovedetta disegnata nel codice, IA della CPU per le due speciali e le due Super, selezione su due righe (6 + 5, anche frecce su/giù), titolo con 11 fighter.
+- **Chine**: pallone della speciale più visibile (più avanti, rimbalzo più alto, resta in mano nella spallata); pose ridimensionate sulla testa dell'idle. Altezze in px nel foglio, prima → dopo: calcio 154 → 180, guardia 158 → 167, accovacciato 126 → 142, sgambetto 94 → 110, calcio volante 121 → 142, colpito 155 → 163, K.O. 40 → 47, corsa 146 → 161 (idle, camminata, pugno e spallata invariati). chine_faccia.png identica (md5 243296835f4db7d5bb296ad578e50561). Hitbox e danni invariati (non dipendono dagli sprite).
+- **Bilanciamento**: 4 iterazioni (Mihalich 71,8% e Gian 60,4% alla prima misura). Ridotti i danni della speciale di Mihalich (pallone 6 → 4, testata 9 → 6, niente carica dopo un pallone parato) e del passaggio di Gian (12 → 10). Tabella in §7.
+- **Arte degli altri personaggi**: file identici alla v0.15 (verificato con `statico.py`: cambiano solo game.js, index.html, assets/sprites.js e i file di Chine, Mihalich e Gian), compresa la gigantografia di Melons.
+- **Privacy**: le foto di Mihalich e Gian restano solo sulla macchina degli agenti, **non** nel repository.
+- **Verifica**: `progetto/test/tutto.sh` sulla cartella da pubblicare (confronto con la v0.15): controlli statici 0 errori; arte: cambiano solo i file di Chine, nuovi quelli di Mihalich e Gian, tutto il resto UGUALE (gigantografia di Melons compresa); prova di fumo 63 controlli superati su 63 (browser simulato 844×390, tocchi veri, tutti gli 11 selezionabili, combattimento, Speciale, Super e cut-in, 0 errori in console, 0 file mancanti, 60 fps); parità per personaggio 375 su 375 (6 avvisi attesi: danni normali di Melons ×2,2, voluti dalla v0.7); regressione 103 su 103 (Melons, audio, barra +22% / −15%, Super a 25 su tutti). Bilanciamento: tutti dentro la fascia a livello medio. Prova su telefono reale ancora da fare.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -509,6 +544,17 @@ Note:
 - Nella v0.13 Chine perdeva quasi sempre (3,4% a medio, 0,3% a difficile) e Marcy era al 70,7%; la v0.14 porta tutti i personaggi tra 45,7% e 54,4% a livello medio.
 - A facile e difficile restano fuori fascia: Brollo (20,8% a facile, 68,1% a difficile), Melons (75% a facile, 87% a difficile), Marcy (25,1% a difficile), Sponchia (39,2% a difficile) e Chine (36,1% a facile). Non sono regressioni della v0.14 (Brollo e Melons erano già così); vedi TODO.
 
+**Bilanciamento a 11 personaggi (v0.16, misurato l'11/12/2026 dal CEO con `progetto/test/sim3.sh`, 170 partite per ogni coppia ordinata, CPU contro CPU).**
+
+| Versione | Partite | Jurgi | Brollo | AB | Sponchia | Bozzo | Melons | GU | Marcy | Chine | Mihalich | Gian |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v0.16 facile | 18700 | 55,6 | 21 | 43,5 | 47,9 | 55,1 | 73,4 | 59,2 | 56,1 | 35,1 | 60,2 | 42,9 |
+| v0.16 medio | 18700 | 51,2 | 51,8 | 44,7 | 47,3 | 47,7 | 49,9 | 48,3 | 52,9 | 47,6 | 53,3 | 55,3 |
+| v0.16 difficile | 18700 | 42,3 | 71,6 | 49,6 | 49,2 | 41,3 | 88,3 | 51,4 | 30,1 | 45,6 | 31,3 | 49,4 |
+
+- A livello medio tutti dentro la fascia 42–58%. Prima misura della v0.16 (prima della correzione): Mihalich 71,8%, Gian 60,4%.
+- A facile e difficile restano fuori fascia gli squilibri già noti (Brollo, Melons, Marcy, Chine) e Mihalich a difficile; vedi TODO.
+
 **Difficoltà facile e difficile** (misurate solo su alcune versioni; per v0.13 e v0.14 vedi la tabella a 9 sopra):
 
 | Versione | Livello | Jurgi | Brollo | AB | Sponchia | Bozzo |
@@ -532,7 +578,7 @@ A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a f
 - Jurgi «di spalle» nella super è lo sprite di profilo specchiato.
 - Somiglianza di Melons: il Founder ha approvato la gigantografia del cut-in; il giudizio del Founder sui nuovi sprite in campo della v0.7 è ancora da raccogliere *(non verificato)*.
 - Modalità previste dal piano ma non presenti: Arcade a 7 avversari, Allenamento, 1 contro 1. Oggi si gioca solo giocatore contro CPU *(verificato dal codice: schermate titolo, selezione, campo, presentazione, incontro, risultato)*.
-- Rosa: 9 personaggi su 21.
+- Rosa: 11 personaggi su 21.
 - **Privacy**: il piano segnalava che pubblicare su un GitHub Pages pubblico rende visibili volti, nomi e soprannomi dei giocatori, e che il consenso riguardava l'uso dell'immagine nel gioco, non necessariamente la pubblicazione online. Le pagine hanno `noindex`, ma il repository è pubblico. Da chiarire con il Founder se serve.
 
 ### TODO
@@ -544,5 +590,7 @@ A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a f
 - [ ] Correggere il bilanciamento a difficoltà facile e difficile (misurato nella v0.14: Brollo, Melons, Marcy e Chine fuori fascia).
 - [ ] Recuperare dal lavoro di GPT i fogli sprite originali (raw, raw2, raw3) di GU, Marcy e Chine: nel repository ci sono solo le versioni finali.
 - [ ] Correggere lo schiacciamento verticale degli sfondi.
+- [ ] Raccogliere il parere del Founder su somiglianza e mosse di Mihalich e Gian (v0.16) e sulle pose di Chine sistemate.
+- [ ] Mihalich a difficile sotto fascia (vedi §7): valutare l'IA della CPU a quel livello.
 - [ ] Provare il gioco su telefoni reali (Android e iPhone).
 - [ ] Eventuali altri personaggi della rosa (21 in totale), solo su decisione del Founder.

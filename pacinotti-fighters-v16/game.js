@@ -1,4 +1,6 @@
-/* PACINOTTI FIGHTERS - v0.15 (tappa 1)
+/* PACINOTTI FIGHTERS - v0.16 (tappa 1)
+   v0.16: due nuovi fighter, MIHALICH #19 (Lancio e Testata / super RISSOSO) e GIAN #13 (Passaggio filtrante / super FACCIAMO UN CONTROLLINO);
+          selezione su due righe per 11 giocatori.
    v0.15: Chine ridisegnato sulla foto (fisico piu' asciutto, volto, ritratto della Super).
    v0.14: riequilibrio di Chine, Marcy e Bozzo; nessun pulsante touch durante i cut-in delle super.
    v0.8: GU ha pose dedicate per guardia, accovacciata, sgambetto e calcio volante.
@@ -16,7 +18,7 @@
 'use strict';
 
 // ---------------------------------------------------------------- costanti
-var VERSION = 'v0.15';
+var VERSION = 'v0.16';
 var LW = 384, LH = 216;           // risoluzione logica minima
 var ARENA_W = 520;                // larghezza della palestra
 var STEP = 1000 / 60;             // passo fisso 60 fps
@@ -60,7 +62,13 @@ var CHARS = [
       supD: 'Disegna lo schema e lascia cadere la lavagna sulla testa' } },
   { id: 'chine', name: 'CHINE', num: 23, full: 'CHINE', tag: 'DIFENSORE', skill: 'Pressione difensiva',
     st: { vel: 4, pot: 3, por: 3, res: 3 }, jersey: '#f4f4f4', trim: '#2a4fbf', skin: '#c08760', hair: '#2e2119',
-    mv: { atk: 'Colpo Corto', spc: 'Palleggio e Spallata', sup: 'Pressing alto', supD: 'Si sdoppia in difesa e stringe il cerchio attorno all’avversario' } }
+    mv: { atk: 'Colpo Corto', spc: 'Palleggio e Spallata', sup: 'Pressing alto', supD: 'Si sdoppia in difesa e stringe il cerchio attorno all’avversario' } },
+  { id: 'mihalich', name: 'MIHALICH', num: 19, full: 'Marco Mihalich', tag: 'PICCHIATORE', skill: 'Rissoso generoso',
+    st: { vel: 3, pot: 4, por: 3, res: 3 }, jersey: '#f4f4f4', trim: '#2a4fbf', skin: '#e2a57c', hair: '#3a2618',
+    mv: { atk: 'Colpo Corto', spc: 'Lancio e Testata', sup: 'Rissoso', supD: 'Si butta nella mischia: raffica di pugni a ripetizione' } },
+  { id: 'gian', name: 'GIAN', num: 13, full: 'Gianmario Iadicicco', tag: 'REGISTA', skill: 'Passaggi filtranti',
+    st: { vel: 4, pot: 3, por: 4, res: 2 }, jersey: '#f4f4f4', trim: '#2a4fbf', skin: '#d39a70', hair: '#1a1410',
+    mv: { atk: 'Colpo Corto', spc: 'Passaggio filtrante', sup: 'Facciamo un controllino', supD: 'Chiama la Guardia di Finanza: la motovedetta investe l\'avversario' } }
 ];
 var MEL_K = 2.2;   // v0.7: moltiplicatore dei danni di Melons (colpi normali e Back-door; la super e' esclusa)
 var BRO_K = 1.02;   // v0.7: piccola spinta ai danni di Brollo
@@ -716,7 +724,90 @@ function chineOrbitPos(x, t, copy) {
   var depth = Math.sin(theta);
   return { x: clampN(x + Math.cos(theta) * 44, 16, ARENA_W - 16), depth: depth, dir: Math.cos(theta) < 0 ? 1 : -1 };
 }
+// v0.16 MIHALICH: lancio del pallone in testa e testata; super RISSOSO = raffica di pugni (8 colpi, ~25 danni)
+var MI_THROW = 8, MI_DUR = 46, MI_VX = 5.5, MI_BALL = 4, MI_HEAD = 6, RS_HITS = 8;
+// v0.16 GIAN: passaggio filtrante a rimbalzo; super = motovedetta della Guardia di Finanza (24 danni base, non parabile, si evita saltando)
+var GI_REL = 8, GI_DMG = 10, BOAT_V = 9, BOAT_LEN = 118, BOAT_DMG = 24, BOAT_DUR = 40;
+function updateGdfBoat(e) {
+  e.x += e.dir * BOAT_V;
+  if (e.x < -260 || e.x > ARENA_W + 260) { e.life = 0; return; }
+  if (e.struck || game.phase !== 'fight') return;
+  var f = game.fighters[e.owner], o = other(f), front = e.x + e.dir * BOAT_LEN / 2;
+  if (o.invul || o.state === 'ko' || o.state === 'down') return;
+  if ((e.dir > 0 ? front >= o.x - 8 : front <= o.x + 8) && Math.abs(e.x - o.x) < BOAT_LEN && o.y < 46) {
+    e.struck = true;
+    damage(f, o, { dmg: BOAT_DMG, stun: 30, kb: 5, kd: true, unblock: true, lvl: 'mid', onHit: function () {
+      game.shake = Math.max(game.shake, 12); vibe(60); sfx('ballHit'); spark(o.x, o.y + 40, '#bfe9ff');
+      game.fx.push({ k: 'flash', x: o.x, y: o.y + 40, life: 9, t: 0 }); } }, true);
+  }
+}
 var SPECIALS = {
+  mihalich: {
+    spc: function (f) {
+      if (f.y > 0) return null;
+      return { name: 'LANCIO E TESTATA', pose: 'mihThrow', stat: 'special', dur: MI_DUR, upd: function (f, t) {
+        var mv = f.mv, o = other(f);
+        if (t === 0) mv.driveDir = o.x >= f.x ? 1 : -1;
+        f.dir = mv.driveDir;
+        if (t < MI_THROW) { f.vx = 0; mv.pose = 'mihThrow'; mv.ball = function () { return [17, 76]; }; }
+        else if (t === MI_THROW) { f.vx = 0; mv.ball = null; sfx('swingP');
+          proj(f, { kind: 'ball', vx: 7.5, y: f.y + 76, dmg: MI_BALL, r: 6, life: 40, stun: 24, bounce: true, name: 'pallone in testa', radiusVisual: BIG_R }); }
+        else if (t < MI_THROW + 2) f.vx = 0;
+        else if (mv.spcTok && mv.spcTok.res === 'miss') { f.vx = 0; endMove(f, 6); }   // pallone parato o perso: niente carica a vuoto
+        else {   // corre dietro al pallone e chiude con la testata
+          mv.pose = 'mihHead';
+          f.vx = t < MI_THROW + 32 && !mv.hit && Math.abs(o.x - f.x) > 30 ? f.dir * MI_VX : 0;
+          if (t === MI_THROW + 3) sfx('swingK');
+          if (t >= MI_THROW + 3 && t <= MI_THROW + 34) hitbox(f, { x0: 4, x1: 40, y0: 50, y1: 92, dmg: MI_HEAD, stun: 20, kb: 3.4, lvl: 'mid',
+            onHit: function () { game.shake = Math.max(game.shake, 6); spark(o.x, o.y + 78, '#ffe070'); } });
+        }
+      } };
+    },
+    sup: function () {
+      return { name: 'RISSOSO', pose: 'mihHead', stat: 'super', dur: 76, armor: true, nopush: true, freeze: 0, upd: function (f, t) {
+        var mv = f.mv, o = other(f), dd = Math.abs(o.x - f.x);
+        if (t === 0) { game.cutin = { side: f.side, id: 'mihalich' }; game.superFreeze = CUTIN_N; game.superBy = f.side; sfx('cutin'); mv.k = 0; }
+        f.dir = o.x > f.x ? 1 : -1;
+        if (!mv.engaged) {
+          mv.pose = 'mihHead'; f.vx = dd > 32 ? f.dir * 6.5 : 0;
+          if (dd <= 38 && o.state !== 'down' && o.state !== 'ko') mv.engaged = t; else if (t > 26) endMove(f, 14);
+          return;
+        }
+        var u = t - mv.engaged; f.vx = 0;
+        mv.pose = Math.floor(u / 4) % 2 ? 'mihHook' : 'mihJab';
+        if (u % 5 === 2 && mv.k < RS_HITS) {
+          mv.k++; sfx('swingP');
+          var last = mv.k === RS_HITS;
+          if (!o.invul && o.state !== 'ko' && o.state !== 'down' && Math.abs(o.x - f.x) <= 50 && Math.abs(o.y - f.y) <= 43) {
+            damage(f, o, { dmg: last ? 4 : 3, stun: 16, kb: last ? 4 : 0.3, kd: last, unblock: true, lvl: 'mid', onHit: function () {
+              game.shake = Math.max(game.shake, last ? 9 : 3); spark(o.x - f.dir * 4, o.y + 56 + (mv.k % 3) * 9, '#fff2a0'); } }, false);
+          }
+        }
+        if (mv.k >= RS_HITS && u > RS_HITS * 5 + 6) endMove(f, 10);
+      } };
+    }
+  },
+  gian: {
+    spc: function (f) {
+      if (f.y > 0) return null;
+      return { name: 'PASSAGGIO FILTRANTE', pose: 'gianPass', stat: 'special', dur: 26, upd: function (f, t) {
+        var mv = f.mv, o = other(f);
+        if (t === 0) f.dir = o.x >= f.x ? 1 : -1;
+        f.vx = 0;
+        if (t < GI_REL) mv.ball = function () { return [20, 52]; };
+        if (t === GI_REL) { mv.ball = null; sfx('swingP');
+          var p = proj(f, { kind: 'ball', vx: 6.6, vy: -1.2, g: 0.22, y: f.y + 52, dmg: GI_DMG, r: 6, life: 70, stun: 20, name: 'passaggio filtrante', radiusVisual: BIG_R });
+          p.fb = 1; }
+      } };
+    },
+    sup: function () {
+      return { name: 'FACCIAMO UN CONTROLLINO', pose: 'gianPoint', stat: 'super', dur: BOAT_DUR, armor: true, nopush: true, freeze: 0, upd: function (f, t) {
+        var mv = f.mv, o = other(f); f.vx = 0; mv.pose = 'gianPoint';
+        if (t === 0) { game.cutin = { side: f.side, id: 'gian' }; game.superFreeze = CUTIN_N; game.superBy = f.side; sfx('cutin'); f.dir = o.x > f.x ? 1 : -1; }
+        if (t === 3) { game.fx.push({ k: 'gdfBoat', owner: f.side, x: f.x - f.dir * 170, dir: f.dir, life: 140, t: 0, struck: false }); sfx('swingP'); }
+      } };
+    }
+  },
   chine: {
     spc: function (f) {
       if (f.y > 0) return null;
@@ -726,10 +817,10 @@ var SPECIALS = {
         if (t < CH_RUN) {
           var phase = (t % 5) / 5;
           f.dir = mv.driveDir; f.vx = t > 1 && Math.abs(o.x - f.x) > 35 ? f.dir * CH_VX : 0;
-          mv.pose = 'chineRun'; mv.ball = function () { return [19, BIG_R + 34 * 4 * phase * (1 - phase)]; };
+          mv.pose = 'chineRun'; mv.ball = function () { return [25, BIG_R + 44 * 4 * phase * (1 - phase)]; };   // v0.16: pallone piu' avanti e piu' alto, ben staccato dal corpo
           if (t === 2 || t === 6) sfx('dribble');
         } else {
-          f.dir = mv.driveDir; mv.pose = 'chineShoulder'; mv.ball = null;
+          f.dir = mv.driveDir; mv.pose = 'chineShoulder'; mv.ball = function () { return [6, 40]; };   // v0.16: il pallone resta in mano durante la spallata
           f.vx = t < CH_RUN + 8 && !mv.hit ? f.dir * 4.8 : 0;
           if (t === CH_RUN) sfx('swingP');
           if (t >= CH_RUN + 1 && t <= CH_RUN + 9) hitbox(f, { x0: 5, x1: 52, y0: 23, y1: 76,
@@ -1284,6 +1375,9 @@ function updateProjectiles() {
       else { p.vx += Math.sign(tgt.x - p.x) * 0.02; var ty = tgt.y + 50; p.vy += (ty - p.y) * 0.004 * p.home * 10; p.vy *= 0.9; }
     }
     p.vy -= p.g; p.x += p.vx; p.y += p.vy;
+    if (p.fb && p.y < p.r && p.vy < 0) {   // v0.16: passaggio filtrante di Gian, un solo rimbalzo a terra
+      if (p.fb === 1) { p.fb = 2; p.y = p.r; p.vy = -p.vy * 0.82; spark(p.x, 3, '#ffd567'); sfx('dribble'); } else p.life = 0;
+    }
     if (p.y < 2 && p.arc) { p.life = 0; spark(p.x, 4, '#ffb070'); }
     // respinta (Muro Difensivo)
     var rf = tgt.state === 'move' && tgt.mv.reflect && tgt.t >= tgt.mv.reflect[0] && tgt.t <= tgt.mv.reflect[1];
@@ -1357,10 +1451,10 @@ function cpuThink(f, inp, lvl) {
   ai.thinkT = L.think + ((Math.random() * L.think) | 0);
   inp.left = inp.right = inp.up = inp.down = 0;
   var r = Math.random();
-  if (f.meter >= 100 && Math.random() < L.sup && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210 }[c.id])) { inp.sup = 1; return; }
+  if (f.meter >= 100 && Math.random() < L.sup && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210, mihalich: 150, gian: 380 }[c.id])) { inp.sup = 1; return; }
   if (dist > 150) {
     if ((c.id === 'jurgi' && r < L.spc * 1.3 || c.id === 'brollo' && r < L.spc * 0.5)) { inp.spc = 1; if (c.id === 'brollo') inp[fwd] = 1; return; }
-    if ((c.id === 'ab' || (c.id === 'gu' && specialCooldown(f) <= 0) || (c.id === 'chine' && dist < 173)) && r < L.spc) { inp.spc = 1; return; }
+    if ((c.id === 'ab' || (c.id === 'gu' && specialCooldown(f) <= 0) || (c.id === 'chine' && dist < 173) || (c.id === 'mihalich' && dist < 250) || (c.id === 'gian' && dist < 330)) && r < L.spc) { inp.spc = 1; return; }
     if (c.id === 'melons' && f.bdCd <= 0 && r < L.spc * 1.2) { inp.spc = 1; return; }          // Back-door: entra alle spalle anche da lontano
     inp[fwd] = 1; if (Math.random() < 0.08) inp.up = 1; return;
   }
@@ -1442,6 +1536,7 @@ function updateFight() {
   for (var i = game.fx.length - 1; i >= 0; i--) { var e = game.fx[i]; e.t++;
     if (e.k === 'guCatapult') updateGuCatapult(e);
     if (e.k === 'viceBoard') updateViceBoard(e);
+    if (e.k === 'gdfBoat') updateGdfBoat(e);
     if (e.k === 'spark') { e.x += e.vx; e.y += e.vy; e.vy -= 0.1; }
     if (e.k === 'bball' && !e.fixed) { e.vy -= 0.24; e.x += e.vx; e.y += e.vy; if (e.y < BIG_R && e.vy < 0) { e.y = BIG_R; e.vy = -e.vy * 0.55; e.vx *= 0.8; } }
     if (e.t >= e.life) game.fx.splice(i, 1); }
@@ -1487,6 +1582,8 @@ function handleMenuKeys() {
   } else if (game.screen === 'select') {
     if (k === 'ArrowLeft') game.sel = (game.sel + CHARS.length - 1) % CHARS.length;
     if (k === 'ArrowRight') game.sel = (game.sel + 1) % CHARS.length;
+    if (CHARS.length > 9 && k === 'ArrowDown' && game.sel < SEL_ROW) game.sel = Math.min(CHARS.length - 1, game.sel + SEL_ROW);
+    if (CHARS.length > 9 && k === 'ArrowUp' && game.sel >= SEL_ROW) game.sel -= SEL_ROW;
     if (ok) confirmSelect();
     if (k === 'Escape') game.screen = 'title';
   } else if (game.screen === 'field') {
@@ -1726,6 +1823,32 @@ function drawViceFlight(e, cam) {
   var p = viceBoardPos(e);
   drawViceBoard(p.x - cam, GROUND - p.y, e.dir * e.t * 0.17, 0.94, 1);
 }
+// v0.16: motovedetta della Guardia di Finanza (super di Gian), disegnata a mano: scafo grigio, fascia verde-gialla, cabina e lampeggiante
+function drawGdfBoat(e, cam) {
+  var x = Math.round(e.x - cam), y = GROUND, d = e.dir, t = e.t, L = BOAT_LEN, bob = Math.sin(t / 3) * 1.5;
+  ctx.save();
+  // scia d'acqua e spruzzi
+  ctx.fillStyle = 'rgba(70,150,230,0.55)'; ctx.beginPath(); ctx.ellipse(x - d * 20, y - 2, L * 0.75, 7, 0, 0, 6.28); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  for (var i = 0; i < 9; i++) { var sx = x - d * (L / 2 + 6 + ((t * 7 + i * 17) % 70)), sy = y - 4 - ((i * 13 + t * 3) % 16); ctx.fillRect(sx, sy, 3, 3); }
+  for (i = 0; i < 6; i++) { var px = x + d * (L / 2 - 4) + d * (i % 3) * 4, py = y - 6 - (i * 5 + t * 2) % 18; ctx.fillRect(px, py, 2, 2); }
+  ctx.translate(x, y - 4 + bob); ctx.scale(d, 1);
+  // scafo
+  ctx.fillStyle = '#2b3036'; ctx.beginPath(); ctx.moveTo(-L / 2, -26); ctx.lineTo(L / 2 + 10, -30); ctx.lineTo(L / 2 - 14, 0); ctx.lineTo(-L / 2 + 6, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#8c959c'; ctx.beginPath(); ctx.moveTo(-L / 2 + 2, -24); ctx.lineTo(L / 2 + 6, -28); ctx.lineTo(L / 2 - 15, -2); ctx.lineTo(-L / 2 + 7, -2); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#1f7a3c'; ctx.beginPath(); ctx.moveTo(-L / 2 + 4, -12); ctx.lineTo(L / 2 - 6, -14); ctx.lineTo(L / 2 - 9, -9); ctx.lineTo(-L / 2 + 5, -7); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f2c919'; ctx.fillRect(-L / 2 + 5, -15, L - 12, 2);
+  // cabina
+  ctx.fillStyle = '#d9dee2'; ctx.fillRect(-26, -50, 46, 24); ctx.fillStyle = '#2b3036'; ctx.fillRect(-26, -52, 48, 3);
+  ctx.fillStyle = '#7fc8ef'; ctx.fillRect(-20, -46, 11, 9); ctx.fillRect(-6, -46, 11, 9); ctx.beginPath(); ctx.moveTo(8, -46); ctx.lineTo(19, -46); ctx.lineTo(19, -37); ctx.lineTo(8, -37); ctx.fill();
+  ctx.fillStyle = '#2b3036'; ctx.fillRect(-2, -64, 2, 12);   // antenna
+  var blink = (t >> 2) % 2; ctx.fillStyle = blink ? '#3aa0ff' : '#0a3e9a'; ctx.fillRect(-14, -57, 8, 5);
+  if (blink) { ctx.fillStyle = 'rgba(80,170,255,0.35)'; ctx.beginPath(); ctx.arc(-10, -55, 11, 0, 6.28); ctx.fill(); }
+  ctx.fillStyle = '#c0242c'; ctx.fillRect(-L / 2 + 2, -34, 2, 10); ctx.fillStyle = '#1f7a3c'; ctx.fillRect(-L / 2 + 4, -34, 5, 3); ctx.fillStyle = '#fff'; ctx.fillRect(-L / 2 + 4, -31, 5, 3); ctx.fillStyle = '#c0242c'; ctx.fillRect(-L / 2 + 4, -28, 5, 3);
+  ctx.restore();
+  // scritta sul fianco, mai specchiata
+  txt('GUARDIA DI FINANZA', x - d * 4, y - 4 + bob - 19, 6.5, '#ffffff', 'center', '#14381f');
+}
 function drawGuBrick(x, y, w, h, shade) {
   ctx.fillStyle = '#4e2b29'; ctx.fillRect(x, y, w, h);
   ctx.fillStyle = ['#b85b42', '#ce7150', '#a84c3b'][shade]; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
@@ -1904,9 +2027,9 @@ function drawTitle() {
   txt('PALESTRA PACINOTTI MESTRE', VW / 2, y + 52, 8, '#9fd8ff');
   txt(VERSION, VW / 2 + 70, y + 31, 11, '#ffd23f', 'left', '#7a1010');
   var t = game.t;
-  // Nove fighter ai lati del menu, senza coprire GIOCA.
-  var TX = [-202, -168, -134, -100, 91, 117, 143, 169, 201];
-  for (var i = 0; i < CHARS.length; i++) drawSprite(CHARS[i].id, 'idle', VW / 2 + TX[i] * Math.min(1, (VW - 20) / 440), VH - 6 + Math.sin(t / 12 + i) * 0.6, i < 4 ? 1 : -1, { sc: 0.60, alpha: 0.95 });
+  // Undici fighter ai lati del menu (5 a sinistra, 6 a destra), senza coprire GIOCA.
+  var TX = [-212, -184, -156, -128, -100, 88, 111, 134, 157, 180, 205];
+  for (var i = 0; i < CHARS.length; i++) drawSprite(CHARS[i].id, 'idle', VW / 2 + TX[i] * Math.min(1, (VW - 20) / 440), VH - 6 + Math.sin(t / 12 + i) * 0.6, i < 5 ? 1 : -1, { sc: 0.60, alpha: 0.95 });
   BTN = [];
   var bw = 120, bx = VW / 2 - bw / 2, by = y + 66;
   button('GIOCA', bx, by, bw, 20, goSelect, t % 40 < 26);
@@ -1920,6 +2043,7 @@ function drawSelect() {
   BTN = [];
   txt('SCEGLI IL TUO GIOCATORE', VW / 2, 14, 12, '#ffd23f');
   var n = CHARS.length, gap = 5, cw = Math.min(88, (VW - 16 - gap * (n - 1)) / n), chh = Math.min(132, VH - 86), x0 = VW / 2 - (cw * n + gap * (n - 1)) / 2, y0 = 28;
+  if (n > 9) return drawSelect2(n);
   for (var i = 0; i < n; i++) (function (i) {
     var c = CHARS[i], x = x0 + i * (cw + gap), on = game.sel === i;
     BTN.push({ x: x, y: y0, w: cw, h: chh, fn: function () { if (game.sel === i && isTouch) confirmSelect(); game.sel = i; } });
@@ -1941,6 +2065,31 @@ function drawSelect() {
   txt('SPECIALE: ' + c.mv.spc, VW / 2, y0 + chh + 8, 7, '#fff');
   txt('SUPER: ' + c.mv.sup.toUpperCase(), VW / 2, y0 + chh + 17, 7, '#38d0ff');
   txt(c.mv.supD, VW / 2, y0 + chh + 25, 6, '#ccc', 'center', false);
+  button('SCEGLI ' + c.name, VW / 2 - 60, VH - 22, 120, 17, confirmSelect, true);
+}
+// v0.16: 11 giocatori su due righe (6 + 5): riquadri leggibili, statistiche del giocatore scelto in basso
+var SEL_ROW = 6;
+function drawSelect2(n) {
+  var gap = 5, rows = Math.ceil(n / SEL_ROW), y0 = 24, botH = 58;
+  var cw = Math.min(84, (VW - 16 - gap * (SEL_ROW - 1)) / SEL_ROW), chh = Math.min(96, (VH - y0 - botH - gap * (rows - 1)) / rows);
+  for (var i = 0; i < n; i++) (function (i) {
+    var row = (i / SEL_ROW) | 0, inRow = Math.min(SEL_ROW, n - row * SEL_ROW), col = i - row * SEL_ROW;
+    var x = VW / 2 - (inRow * cw + (inRow - 1) * gap) / 2 + col * (cw + gap), y = y0 + row * (chh + gap), c = CHARS[i], on = game.sel === i;
+    BTN.push({ x: x, y: y, w: cw, h: chh, fn: function () { if (game.sel === i && isTouch) confirmSelect(); game.sel = i; } });
+    ctx.fillStyle = on ? '#2a3f9a' : '#161d44'; ctx.fillRect(x, y, cw, chh);
+    ctx.strokeStyle = on ? (game.t % 20 < 12 ? '#ffd23f' : '#fff') : '#3a4580'; ctx.lineWidth = on ? 2 : 1; ctx.strokeRect(x + 0.5, y + 0.5, cw - 1, chh - 1);
+    var ph = chh - 23; ctx.fillStyle = '#0c1130'; ctx.fillRect(x + 3, y + 3, cw - 6, ph);
+    drawPortrait(c.id, x + 3, y + 3, cw - 6, ph);
+    txt(c.name, x + cw / 2, y + ph + 10, Math.min(c.name.length > 6 ? 9 : 10, (cw - 4) / (c.name.length * 0.62)), on ? '#ffd23f' : '#fff');
+    txt('#' + c.num + (c.tag === 'CAPITANO' ? ' · C' : c.tag === 'VICE CAPITANO' ? ' · V' : ''), x + cw / 2, y + ph + 18, 6.5, '#9fd8ff', 'center', false);
+  })(i);
+  var c = CHARS[game.sel], yb = y0 + rows * chh + (rows - 1) * gap + 7;
+  var st = [['VEL', c.st.vel], ['POT', c.st.pot], ['POR', c.st.por], ['RES', c.st.res]], sx0 = VW / 2 - 118;
+  txt(c.skill, sx0 - 6, yb, 6.5, '#ccc', 'right', false);
+  st.forEach(function (s, j) { var xx = sx0 + j * 60; txt(s[0], xx, yb, 6, '#aaa', 'left', false);
+    for (var q = 0; q < 5; q++) { ctx.fillStyle = q < s[1] ? '#ffd23f' : '#333a60'; ctx.fillRect(xx + 15 + q * 7, yb - 2, 5.5, 4); } });
+  txt('SPECIALE: ' + c.mv.spc + '   ·   SUPER: ' + c.mv.sup.toUpperCase(), VW / 2, yb + 10, 7, '#38d0ff');
+  txt(c.mv.supD, VW / 2, yb + 19, 6, '#ccc', 'center', false);
   button('SCEGLI ' + c.name, VW / 2 - 60, VH - 22, 120, 17, confirmSelect, true);
 }
 function drawFieldSelect() {
@@ -2020,7 +2169,7 @@ function drawFight() {
     if (p.kind !== 'kiss') { drawProjTrail(p, cam); drawBigBall(p.x - cam, GROUND - p.y, p.radiusVisual || BIG_R, p.flash > 0, p.kind === 'wave'); }
     else drawBall(p.x - cam, GROUND - p.y, p.r, p.kind); });
   game.fx.forEach(function (e) { if (e.k === 'sline') { ctx.strokeStyle = 'rgba(255,200,120,' + 0.7 * (1 - e.t / e.life) + ')'; ctx.lineWidth = 5 * (1 - e.t / e.life) + 1; ctx.beginPath(); ctx.moveTo(e.x0 - cam, GROUND - e.y0); ctx.lineTo(e.x1 - cam, GROUND - e.y1); ctx.stroke(); } });
-  game.fx.forEach(function (e) { if (e.k === 'guCatapult') drawGuCatapult(e, cam); if (e.k === 'viceBoard') drawViceFlight(e, cam); });
+  game.fx.forEach(function (e) { if (e.k === 'guCatapult') drawGuCatapult(e, cam); if (e.k === 'viceBoard') drawViceFlight(e, cam); if (e.k === 'gdfBoat') drawGdfBoat(e, cam); });
   game.fx.forEach(function (e) { if (e.k === 'bball') drawBigBall(e.x - cam, GROUND - e.y, BIG_R, false); });
   game.fx.forEach(function (e) { if (e.k === 'flash') { var fr = (e.small ? 4 : 10) + e.t * (e.small ? 1.4 : 2.2); ctx.globalAlpha = 1 - e.t / e.life; ctx.fillStyle = e.red ? '#ffb070' : '#fffbe0';
     ctx.beginPath(); ctx.arc(e.x - cam, GROUND - e.y, fr * 0.6, 0, 6.28); ctx.fill(); ctx.strokeStyle = e.red ? '#ff3a10' : '#fff'; ctx.lineWidth = 2;
@@ -2044,6 +2193,8 @@ function drawFight() {
 }
 // cut-in a tutto schermo della super di Sponchia: banda stile arcade con la gigantografia della faccia
 var CUTIN_THEME = {
+  mihalich: { g: ['#c0392b', '#7a1f2b', '#1d1430'], shade: 'rgba(30,6,10,', stroke: '#3a0d14', title: 'MIHALICH #19', sub: 'RAFFICA DI PUGNI' },
+  gian: { g: ['#2f7a45', '#4b5a63', '#141c2a'], shade: 'rgba(6,16,12,', stroke: '#0e1d16', title: 'GIAN #13', sub: 'GUARDIA DI FINANZA' },
   chine: { g: ['#006f87', '#13536c', '#16263d'], shade: 'rgba(7,21,28,', stroke: '#0b2730', title: 'CHINE #23', sub: 'PRESSING ALTO' },
   marcy: { g: ['#237950', '#16415a', '#121d37'], shade: 'rgba(5,23,27,', stroke: '#102738', title: 'MARCY #11', sub: 'SCHEMA DEL VICE' },
   brollo: { g: ['#2c4f8b', '#472a66', '#19162d'], shade: 'rgba(13,12,30,', stroke: '#151432', title: 'BROLLO #30', sub: 'COLPO VISIONARIO' },
@@ -2067,7 +2218,7 @@ function drawCutin() {
   for (var i = 0; i < 10; i++) { var lx = ((t * 14 + i * 71) % (VW + 80)) - 40; ctx.fillRect(VW - lx, y0 + 8 + i * ((y1 - y0 - 16) / 10), 50 + (i % 3) * 20, 2); }
   ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, VH / 2 - bh / 2, VW, 2); ctx.fillRect(0, VH / 2 + bh / 2 - 2, VW, 2);
   if (FACE) {
-    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine';
+    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine' || cid === 'mihalich' || cid === 'gian';
     var dh = cutBusto ? VH * 0.96 * (1 + 0.025 * p) : VH * 1.06 * (1 + 0.07 * p), dw = dh * FACE.width / FACE.height;
     var fx = VW * (cutBusto ? 0.73 : 0.64) - dw * 0.5 + (1 - e) * dw * 0.5, fy = VH - dh + 6;
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -2080,7 +2231,19 @@ function drawCutin() {
   }
   ctx.globalAlpha = fade;
   var tx = VW * 0.05 - (1 - e) * 60;
-  if (cid === 'chine') {
+  if (cid === 'mihalich') {
+    var rs = Math.min(40, VW / 10.5);
+    txt(TH.title, tx, VH * 0.27, Math.min(15, VW / 28), '#ffd0c4', 'left', TH.stroke);
+    txt('RISSOSO', tx, VH * 0.27 + rs * 1.05, rs, '#fff', 'left', TH.stroke);
+    txt(TH.sub, tx, VH * 0.27 + rs * 1.85, Math.min(12, VW / 34), '#ffd23f', 'left', TH.stroke);
+    for (i = 0; i < 4; i++) { var px2 = VW * 0.07 + ((t * 6 + i * 33) % 120), py2 = VH * 0.76 + (i % 2) * 6; ctx.fillStyle = '#ffd23f'; ctx.fillRect(px2, py2, 6, 6); ctx.fillStyle = '#fff'; ctx.fillRect(px2 + 6, py2 + 2, 10 - i, 2); }
+  } else if (cid === 'gian') {
+    var cs = Math.min(27, VW / 16);
+    txt(TH.title, tx, VH * 0.25, Math.min(15, VW / 28), '#d8ffd8', 'left', TH.stroke);
+    txt('FACCIAMO UN', tx, VH * 0.42, cs, '#fff', 'left', TH.stroke);
+    txt('CONTROLLINO', tx, VH * 0.42 + cs * 1.1, cs, '#ffd23f', 'left', TH.stroke);
+    txt(TH.sub, tx, VH * 0.42 + cs * 1.95, Math.min(11, VW / 38), '#bfe9ff', 'left', TH.stroke);
+  } else if (cid === 'chine') {
     var ps = Math.min(36, VW / 11.5);
     txt(TH.title, tx, VH * 0.25, Math.min(15, VW / 28), '#bdf9f1', 'left', TH.stroke);
     txt('PRESSING', tx, VH * 0.45, ps, '#fff', 'left', TH.stroke);
