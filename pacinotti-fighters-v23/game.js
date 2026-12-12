@@ -18,7 +18,7 @@
 'use strict';
 
 // ---------------------------------------------------------------- costanti
-var VERSION = 'v0.22';
+var VERSION = 'v0.23';
 var LW = 384, LH = 216;           // risoluzione logica minima
 var ARENA_W = 520;                // larghezza della palestra
 var STEP = 1000 / 60;             // passo fisso 60 fps
@@ -84,7 +84,11 @@ var CHARS = [
   { id: 'edo1', name: 'EDO BA', num: 1, full: 'EDO BA', tag:'TIRATORE', skill:'Tecnica e leggerezza',
     st:{vel:4,pot:3,por:3,res:3}, jersey:'#f4f4f4', trim:'#2a4fbf', skin:'#d29a74', hair:'#282020',
     mv:{atk:'Colpo Corto', spc:'Doppia Sospensione', sup:'Big labbroni',
-      supD:'Soffia un bacio gigante che attraversa il campo'} }
+      supD:'Soffia un bacio gigante che attraversa il campo'} },
+  { id: 'lollo', name: 'LOLLO', num: 20, full: 'Lorenzo Grava', tag:'REGISTA', skill:'Regia e palleggio',
+    st:{vel:4,pot:3,por:3,res:3}, jersey:'#f4f4f4', trim:'#2a4fbf', skin:'#c58d66', hair:'#25201e',
+    mv:{atk:'Colpo Corto',spc:'Penetrazione Lampo',sup:'Dribbling da Papere',
+      supD:'Crossover davanti al rivale: danni, stordimento e paperelle in testa'} }
 ];
 var MEL_K = 2.2;   // v0.7: moltiplicatore dei danni di Melons (colpi normali e Back-door; la super e' esclusa)
 var BRO_K = 1.02;   // v0.7: piccola spinta ai danni di Brollo
@@ -897,7 +901,55 @@ function ebBasket(f) {
     life:T+13,dmg:6,r:6,stun:11,radiusVisual:5.8,name:'doppio tiro in sospensione'});
   p.x=x;sfx('swingP');spark(x,y,'#d1ecff');
 }
+// Lollo resta sul lato di partenza: niente teletrasporto o attraversamento.
+function lolloAdvance(f, o, gap, speed) {
+  f.dir = o.x >= f.x ? 1 : -1;
+  f.vx = f.dir * clampN(Math.abs(o.x - f.x) - gap, 0, speed);
+}
+function lolloDribble(f, t, fast) {
+  var mv = f.mv, period = fast ? 5 : 6, beat = Math.floor(t / period), phase = (t % period) / period;
+  var lane = beat % 2 ? -1 : 1;
+  mv.pose = beat % 2 ? 'lolloCross' : 'lolloDrive';
+  mv.ball = function () { return [24 + lane * 13 * Math.cos(Math.PI * phase), BIG_R + 34 * 4 * phase * (1 - phase), fast]; };
+  if (t % period === 0) {
+    sfx('dribble');
+    game.fx.push({k:'lolloBounce',x:f.x + f.dir * (24 + lane * 13),y:f.y+2,t:0,life:11});
+  }
+}
 var SPECIALS = {
+  lollo: {
+    spc:function(){
+      return { name:'PENETRAZIONE LAMPO',pose:'lolloDrive',stat:'special',dur:38,upd:function(f,t){
+        var m=f.mv,o=other(f); f.vx=0;
+        if(t<29){
+          lolloAdvance(f,o,36,t<3?0:6.4);
+          lolloDribble(f,t,true);
+          if(t===13||t===21||t===28)m.hit=false;
+          if(t>=13&&t<29)hitbox(f,{x0:12,x1:44,y0:8,y1:66,dmg:t>=28?6:4,
+            stun:13,kb:.65,lvl:'mid'});
+        } else {m.pose='guard';m.ball=null;}
+      }};
+    },
+    sup:function(){
+      return {name:'DRIBBLING DA PAPERE',pose:'lolloCross',stat:'super',dur:62,freeze:0,upd:function(f,t){
+        var m=f.mv,o=other(f);f.vx=0;
+        if(t===0){game.cutin={side:f.side,id:'lollo'};game.superFreeze=CUTIN_N;game.superBy=f.side;sfx('cutin');}
+        if(t<44){
+          lolloAdvance(f,o,39,t<4||t>=28?0:6.5);
+          lolloDribble(f,t,false);
+          if(t===24||t===32||t===41)m.hit=false;
+          if(t>=24&&t<=43){
+            var end=t>=41;
+            hitbox(f,{x0:13,x1:47,y0:18,y1:77,dmg:end?13:6,stun:end?37:13,kb:end?2.2:.55,
+              lvl:'mid',chip:true,onHit:end?function(){
+                o.ducks=43;game.shake=Math.max(5,game.shake);
+                spark(o.x,o.y+88,'#ffe76a');
+              }:null});
+          }
+        } else {m.pose='guard';m.ball=null;}
+      }};
+    }
+  },
   edo1:{
     spc:function(){
       return {name:'DOPPIA SOSPENSIONE',pose:'edo1Shot',stat:'special',dur:56,nopush:true,
@@ -1594,6 +1646,7 @@ function updateFighter(f, inp) {
   if (f.flash > 0) f.flash--;
   if (f.invul > 0) f.invul--;
   if (f.hearts > 0) f.hearts--;
+  if (f.ducks > 0) f.ducks--;
   var canAct = (f.state === 'idle' || f.state === 'walk' || f.state === 'crouch') && game.phase === 'fight';
   var airAct = f.state === 'jump' && game.phase === 'fight';
   var hasAtk = f.buf.pun || f.buf.kck, kind = f.buf.kck > f.buf.pun ? 'kck' : 'pun';
@@ -1730,12 +1783,14 @@ function cpuThink(f, inp, lvl) {
   var o = other(f), ai = f.ai, L = LEVELS[lvl], dist = Math.abs(o.x - f.x), c = f.c;
   inp.pun = inp.kck = inp.spc = inp.sup = 0;
   if (ai.clearDown) { inp.down = 0; ai.clearDown = false; }
+  // Taratura solo di Lollo: meno penetrazioni a vuoto, più decisioni ravvicinate.
+  var lol = c.id === 'lollo', react = lol ? Math.max(3, Math.round(L.react * [.82,.75,.65][lvl])) : L.react;
   // memoria con ritardo di reazione
   var tk = threatOf(o);
   if (!tk && game.projs.some(function (p) { return p.owner === o.side && Math.abs(p.x - f.x) < 90; })) tk = 1;
   ai.hist.push(tk);
-  if (ai.hist.length > L.react) ai.hist.shift();
-  var threat = ai.hist.length >= L.react ? ai.hist[0] : 0;
+  if (ai.hist.length > react) ai.hist.shift();
+  var threat = ai.hist.length >= react ? ai.hist[0] : 0;
   var back = f.dir > 0 ? 'left' : 'right', fwd = f.dir > 0 ? 'right' : 'left';
   if (game.phase !== 'fight') { inp.left = inp.right = inp.up = inp.down = 0; return; }
   if (ai.blockT > 0) { ai.blockT--; inp[back] = 1; inp[fwd] = 0; inp.up = 0; inp.down = ai.blockLow ? 1 : 0; return; }
@@ -1754,16 +1809,17 @@ function cpuThink(f, inp, lvl) {
   // Edo a Difficile spreca meno cariche leggibili e decide prima nelle finestre utili.
   var edoHard = c.id === 'edo' && lvl === 2;
   var edoBPrep = c.id==='edo1' && lvl < 2;
-  var pace = edoBPrep ? Math.round(L.think * (lvl===0 ? .87 : .75)) : edoHard ? Math.round(L.think * .375) : c.id === 'cippo' ? Math.round(L.think * (lvl === 0 ? 1.05 : 0.88)) : L.think;
+  var pace = lol ? Math.max(2,Math.round(L.think*[.70,.625,.64][lvl])) : edoBPrep ? Math.round(L.think * (lvl===0 ? .87 : .75)) : edoHard ? Math.round(L.think * .375) : c.id === 'cippo' ? Math.round(L.think * (lvl === 0 ? 1.05 : 0.88)) : L.think;
   ai.thinkT = pace + ((Math.random() * pace) | 0);
   inp.left = inp.right = inp.up = inp.down = 0;
   var r = Math.random();
-  if (f.meter >= 100 && Math.random() < L.sup * (c.id === 'cippo' && lvl === 0 ? 0.75 : 1) && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210, mihalich: 150, gian: 380, phil: 255, cippo: 245, edo: 280, edo1: 255 }[c.id])) { inp.sup = 1; return; }
+  if (f.meter >= 100 && Math.random() < L.sup * (c.id === 'cippo' && lvl === 0 ? 0.75 : 1) && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210, mihalich: 150, gian: 380, phil: 255, cippo: 245, edo: 280, edo1: 255, lollo: 180 }[c.id])) { inp.sup = 1; return; }
   // Phil usa la doppia tripla prima di entrare in mischia, quando ha spazio per i due tiri.
   if (c.id === 'phil' && dist > 57 && dist < 255 && f.philCd <= 0 && r < L.spc * 3) { inp.spc = 1; return; }
   if (c.id === 'cippo' && dist >= 50 && dist < 200 && r < L.spc * (lvl === 0 ? 0.5 : 1.25)) { inp.spc = 1; return; }
   if (c.id === 'edo' && dist >= 59 && dist < 125 && r < L.spc * (edoHard ? .45 : 1)) { inp.spc = 1; return; }
   if (c.id === 'edo1' && dist >= (edoBPrep?90:66) && dist <= 240 && r < L.spc * (edoBPrep&&lvl===0?1.35:1.3)) { inp.spc = 1; return; }
+  if (lol && dist >= 54 && dist < 143 && !o.guard && o.y < 10 && r < L.spc * [1.09,1.17,1.20][lvl]) { inp.spc = 1; return; }
   if (dist > 150) {
     if ((c.id === 'jurgi' && r < L.spc * 1.3 || c.id === 'brollo' && r < L.spc * 0.5)) { inp.spc = 1; if (c.id === 'brollo') inp[fwd] = 1; return; }
     if ((c.id === 'ab' || (c.id === 'gu' && specialCooldown(f) <= 0) || (c.id === 'chine' && dist < 173) || (c.id === 'mihalich' && dist < 250) || (c.id === 'gian' && dist < 330) || (c.id === 'phil' && dist < 220 && specialCooldown(f) <= 0)) && r < L.spc) { inp.spc = 1; return; }
@@ -1771,17 +1827,17 @@ function cpuThink(f, inp, lvl) {
     inp[fwd] = 1; if (Math.random() < 0.08) inp.up = 1; return;
   }
   if (dist > c.reach + 8) {
-    if (r < L.spc * (c.id === 'brollo' ? 0.4 : 1) && specialCooldown(f) <= 0 && (c.id !== 'marcy' || dist < 63)) { inp.spc = 1; if (c.id === 'jurgi' && dist < 120) inp[fwd] = 1; return; }
+    if (r < L.spc * (c.id === 'brollo' ? 0.4 : 1) && specialCooldown(f) <= 0 && (c.id !== 'marcy' || dist < 63) && !lol) { inp.spc = 1; if (c.id === 'jurgi' && dist < 120) inp[fwd] = 1; return; }
     if (r < L.spc + 0.12) { inp.up = 1; inp[fwd] = 1; return; }
     inp[fwd] = 1; return;
   }
-  if (r < L.aggr * (edoHard ? 1.05 : 1)) {
+  if (r < L.aggr * (lol ? [1.12,1.15,1.15][lvl] : edoHard ? 1.05 : 1)) {
     var q = Math.random();
     if (q < 0.28) { inp.down = 1; ai.clearDown = true; if (Math.random() < 0.5) inp.pun = 1; else inp.kck = 1; }   // sgambetto
     else if (q < 0.62) inp.kck = 1; else inp.pun = 1;
     return;
   }
-  if (r < L.aggr + L.spc && specialCooldown(f) <= 0 && (c.id !== 'phil' || dist >= 52) && !edoBPrep) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
+  if (r < L.aggr + L.spc && specialCooldown(f) <= 0 && (c.id !== 'phil' || dist >= 52) && !edoBPrep && !lol) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
   if (r < 0.9) { inp[back] = 1; return; }
 }
 
@@ -2012,6 +2068,7 @@ function drawFighter(f, cam) {
   }
   if (raging && t % 6 < 2) { var o2 = { sx: 1, sy: 1, rot: 0, white: true, alpha: 0.4 + 0.3 * rageProg(f) }; drawSprite(f.c.id, pose, x, base, f.dir, o2); }
   if (f.hearts > 0) drawHearts(x, base - 96, t);
+  if (f.ducks > 0 && f.state !== 'ko') drawLolloDucks(x, base - 104, f.ducks);
   if (f.state === 'move' && f.mv.ball) { var bp = f.mv.ball(f); if (bp) drawBigBall(x + f.dir * bp[0], base - bp[1], BIG_R, f.mv.flash > 0, !!bp[2]); }
   if (f.flash > 0) { o.white = true; o.alpha = 0.75; drawSprite(f.c.id, pose, x, base, f.dir, o); }
   // scudo parata / muro / esperienza
@@ -2039,6 +2096,23 @@ function drawRageAura(f, x, base) {
     var fx = x + (i - 4) * 5.5, ph = (t * 2.6 + i * 13) % 46, fh = 10 + (i % 3) * 5;
     ctx.fillStyle = 'rgba(255,' + (70 + ((i * 37) % 120)) + ',20,' + (0.75 * (1 - ph / 46)) + ')';
     ctx.fillRect(Math.round(fx), Math.round(base - 6 - ph - fh * 0.4), 3, fh);
+  }
+}
+function drawLolloDuck(x,y,sc) {
+  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.lineJoin='round';ctx.lineWidth=1.25;
+  ctx.strokeStyle='#71411b';ctx.fillStyle='#ffdb44';
+  ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(-10,-3);ctx.quadraticCurveTo(-9,6,-2,6);
+  ctx.quadraticCurveTo(6,6,6,0);ctx.bezierCurveTo(10,-8,0,-10,0,-2);
+  ctx.quadraticCurveTo(-5,-3,-7,0);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#ff8b36';ctx.beginPath();ctx.moveTo(6,-5);ctx.lineTo(11,-3);ctx.lineTo(6,-2);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#392713';ctx.fillRect(4,-6,1.6,1.6);
+  ctx.strokeStyle='#edac30';ctx.beginPath();ctx.arc(-2,0,3,.3,2.6);ctx.stroke();ctx.restore();
+}
+function drawLolloDucks(x,y,left) {
+  var age=43-left;
+  for(var j=0;j<3;j++){
+    var a=age*.18+j*2.0944;
+    drawLolloDuck(x+23*Math.cos(a),y+6*Math.sin(a),.67+.19*(1+Math.sin(a)));
   }
 }
 function drawHeart(x, y, w, alpha) {
@@ -2373,9 +2447,14 @@ function drawTitle() {
   txt('PALESTRA PACINOTTI MESTRE', VW / 2, y + 52, 8, '#9fd8ff');
   txt(VERSION, VW / 2 + 70, y + 31, 11, '#ffd23f', 'left', '#7a1010');
   var t = game.t;
-  // I quindici fighter non coprono i pulsanti del titolo.
-  var TX = [-220,-201,-182,-163,-144,-125,-106,-87,87,109,131,153,175,197,219];
-  for (var i = 0; i < CHARS.length; i++) drawSprite(CHARS[i].id, 'idle', VW / 2 + TX[i] * Math.min(1, (VW - 20) / 440), VH - 6 + Math.sin(t / 12 + i) * 0.6, TX[i] < 0 ? 1 : -1, { sc: 0.58, alpha: 0.95 });
+  // Due ali dimensionate dal roster; il centro resta libero per i pulsanti.
+  var leftCount = Math.ceil(CHARS.length / 2), rightCount = CHARS.length - leftCount;
+  var titleOuter = Math.min(220,(VW-24)/2), titleInner = Math.min(87,titleOuter);
+  for (var i = 0; i < CHARS.length; i++) {
+    var isLeft = i < leftCount, j = isLeft ? leftCount-1-i : i-leftCount;
+    var lane = titleInner + (titleOuter-titleInner)*j/Math.max(1,(isLeft?leftCount:rightCount)-1);
+    drawSprite(CHARS[i].id,'idle',VW/2+(isLeft?-lane:lane),VH-6+Math.sin(t/12+i)*.6,isLeft?1:-1,{sc:.58,alpha:.95});
+  }
   BTN = [];
   var bw = 120, bx = VW / 2 - bw / 2, by = y + 66;
   button('GIOCA', bx, by, bw, 20, goSelect, t % 40 < 26);
@@ -2576,6 +2655,10 @@ function drawFight() {
   drawBG(cam);
   game.fx.forEach(function (e) {
     if (e.k === 'smoke') { var sk = e.t / e.life; ctx.globalAlpha = 0.75 * (1 - sk); ctx.fillStyle = sk < 0.4 ? '#e8ecf4' : '#aab2c4'; ctx.beginPath(); ctx.arc(e.x + e.vx * e.t - cam, GROUND - (e.y + e.vy * e.t), e.r * (0.6 + sk), 0, 6.28); ctx.fill(); ctx.globalAlpha = 1; }
+    else if (e.k === 'lolloBounce') {
+      var b=e.t/e.life;ctx.strokeStyle='rgba(255,218,108,'+(0.73*(1-b))+')';ctx.lineWidth=1.7;
+      ctx.beginPath();ctx.ellipse(e.x-cam,GROUND-e.y,3+13*b,1+3*b,0,0,6.283);ctx.stroke();
+    }
     else if (e.k === 'tell') { var tx = e.x - cam, ty = GROUND - e.y, ts = 1.5; ctx.save(); ctx.translate(tx, ty); ctx.scale(ts, ts); ctx.fillStyle = '#ffe14a'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(-5, -12); ctx.lineTo(5, -12); ctx.lineTo(0, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillRect(-1.5, -22, 3, 8); ctx.restore(); }
@@ -2619,6 +2702,7 @@ function drawFight() {
 }
 // cut-in a tutto schermo della super di Sponchia: banda stile arcade con la gigantografia della faccia
 var CUTIN_THEME = {
+  lollo:{g:['#a43c23','#8b2939','#241f50'],shade:'rgba(28,12,29,',stroke:'#421c32',title:'LOLLO #20',sub:'DRIBBLING DA PAPERE'},
   edo1: {g:['#a92f62','#6b295f','#2b174c'],shade:'rgba(35,10,31,',stroke:'#481d40',title:'EDO BA #1',sub:'BACIO GIGANTE'},
   edo: { g: ['#b76723','#4f286a','#18234d'], shade:'rgba(30,11,23,',stroke:'#422335',title:'EDO AR #2',sub:'TRIPLA SENZA PARABOLA' },
   cippo: { g: ['#883e4f','#543783','#191c3c'], shade: 'rgba(22,7,29,', stroke: '#311534', title: 'CIPPO #24', sub: 'DI SPALLE' },
@@ -2648,7 +2732,7 @@ function drawCutin() {
   for (var i = 0; i < 10; i++) { var lx = ((t * 14 + i * 71) % (VW + 80)) - 40; ctx.fillRect(VW - lx, y0 + 8 + i * ((y1 - y0 - 16) / 10), 50 + (i % 3) * 20, 2); }
   ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, VH / 2 - bh / 2, VW, 2); ctx.fillRect(0, VH / 2 + bh / 2 - 2, VW, 2);
   if (FACE) {
-    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine' || cid === 'mihalich' || cid === 'gian' || cid === 'phil' || cid === 'cippo' || cid === 'edo' || cid === 'edo1';
+    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine' || cid === 'mihalich' || cid === 'gian' || cid === 'phil' || cid === 'cippo' || cid === 'edo' || cid === 'edo1' || cid === 'lollo';
     var dh = cutBusto ? VH * 0.96 * (1 + 0.025 * p) : VH * 1.06 * (1 + 0.07 * p), dw = dh * FACE.width / FACE.height;
     var fx = VW * (cutBusto ? 0.73 : 0.64) - dw * 0.5 + (1 - e) * dw * 0.5, fy = VH - dh + 6;
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -2661,7 +2745,14 @@ function drawCutin() {
   }
   ctx.globalAlpha = fade;
   var tx = VW * 0.05 - (1 - e) * 60;
-  if (cid === 'edo1') {
+  if (cid === 'lollo') {
+    var ld=Math.min(32,VW/14);
+    txt(TH.title,tx,VH*.23,Math.min(16,VW/27),'#ffe2a4','left',TH.stroke);
+    txt('DRIBBLING',tx,VH*.42,ld,'#fff7ec','left',TH.stroke);
+    txt('DA PAPERE!',tx,VH*.60,ld,'#ffe272','left',TH.stroke);
+    drawLolloDuck(tx+29,VH*.72+2*Math.sin(t*.18),.95);
+    drawLolloDuck(tx+56,VH*.73+2*Math.sin(t*.18+1),.77);
+  } else if (cid === 'edo1') {
     var ll = Math.min(36,VW/13);
     txt(TH.title,tx,VH*.24,Math.min(16,VW/27),'#ffd8e3','left',TH.stroke);
     txt('BIG',tx,VH*.44,ll,'#fff','left',TH.stroke);

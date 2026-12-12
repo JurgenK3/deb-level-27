@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 09:28 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.22 (15 combattenti), con Edo Ba #1 ed Edo Ar #2.*
+*Ultimo aggiornamento: 12/12/2026, ore 10:17 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.23, 16 combattenti, con Lollo #20.*
 
 ---
 
@@ -31,6 +31,8 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 10:17 | GPT | v0.23 | **[Decisione del Founder]** Approvata la pubblicazione della v0.23 al posto della v0.22. |
+| 12/12/2026 09:56 | GPT | v0.23 | **[Richiesta del Founder]** Lollo #20: penetrazione in palleggio, Super con gigantografia, crossover e paperelle. |
 | 12/12/2026 09:28 | GPT | v0.22 | **[Decisione del Founder]** Approvata la pubblicazione della v0.22 al posto della v0.21. |
 | 12/12/2026 09:15 | GPT | v0.22 | **[Richiesta del Founder]** Edo Ba #1: Doppia Sospensione e Big Labbroni con gigantografia. Il #2 si chiama Edo Ar; mosse, statistiche e IA invariate. |
 | 12/12/2026 07:05 | GPT | v0.21 | **[Decisione del Founder]** Approvato il rilascio di Edo con torri gemelle immaginarie in pietra e testa da toro durante la Speciale. Sostituisce la v0.20. |
@@ -80,9 +82,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.22** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v22/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20 la v0.20 con la v0.21 e la v0.21 con la v0.22. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 15: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba |
+| Ultimo rilascio | **v0.23** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v23/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20 la v0.20 con la v0.21 la v0.21 con la v0.22 e la v0.22 con la v0.23. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 16: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -119,6 +121,7 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 24 | CIPPO | **CIPPO** | Ninja, inventiva (dalla v0.19) | 4 | 3 | 4 | 4 | 140 |
 | 2 | EDO | **EDO AR** | Toro, fisico imponente (dalla v0.21) | 3 | 3 | 3 | 4 | 140 |
 | 1 | EDO BA | **EDO BA** | Tiratore, tecnica e leggerezza (dalla v0.22) | 4 | 3 | 3 | 3 | 130 |
+| 20 | LOLLO | **Lorenzo Grava** | Regista, regia e palleggio (dalla v0.23) | 4 | 3 | 3 | 3 | 130 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
@@ -233,6 +236,12 @@ Note sui nomi:
 - SUPER: **Big Labbroni**. Gigantografia con labbra caricaturali, poi un bacio gigante a proiettile. Consuma barra piena, 25 danni in prova.
 
 ---
+
+**LOLLO (#20, dalla v0.23)**
+
+- **Speciale: Penetrazione Lampo.** Sei palleggi rapidi con alternanza di mano e accelerazione in avanti. Fino a tre impatti da 4 + 4 + 6; la guardia può fermarli.
+- **Super: Dribbling da Papere.** Gigantografia di Lollo e crossover davanti al rivale. Sequenza ravvicinata da 6 + 6 + 13: se il finale entra, il rivale è stordito e tre paperelle gli girano sopra la testa. Se para, niente stordimento.
+- Pose dedicate in entrambi i versi, attacchi normali a terra e in salto, guardia alta e bassa.
 
 ## 4. Controlli e meccaniche
 
@@ -407,7 +416,8 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 | v0.19 | Rimossa dal sito con la v0.20 | #23 | 12/12/2026 |
 | v0.20 | Rimossa dal sito con la v0.21 | #24 | 12/12/2026 |
 | v0.21 | Rimossa dal sito con la v0.22 | #25 | 12/12/2026 |
-| v0.22 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v22/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.22 | Rimossa dal sito con la v0.23 | #26 | 12/12/2026 |
+| v0.23 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v23/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -589,6 +599,12 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 - Collaudo: fumo 79/79, parità 511/511, regressione rapida 103/103, sprite e mosse mirate nei due versi. 35.700 incontri CPU per livello; Edo Ba al 54,4% a Medio.
 - Foto originale non inclusa; telefono fisico non verificato.
 
+### v0.23 – Lollo #20
+
+- Roster di 16 lottatori, otto per fila. La schermata del titolo distribuisce dinamicamente il roster sui due lati.
+- Fumo 83/83, parità 545/545, regressione completa 103/103. Collaudo mirato passato nei due versi; 630 incontri precedenti identici. Lollo: 49,1% a Facile, 52,9% a Medio, 56% a Difficile.
+- Solo gli asset derivati di Lollo entrano nel gioco: niente foto originale e nessuna raccolta dati. Telefono fisico non verificato.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -694,6 +710,10 @@ Livello medio, fascia 42-58%: FUORI FASCIA: gian 58.4
 Livello facile, fuori 42-58%: brollo 19.9, melons 73.3, gu 59.3, chine 35.8, mihalich 60.4
 Livello difficile, fuori 42-58%: jurgi 41, brollo 72.2, bozzo 33.6, melons 87, marcy 26.5, mihalich 38
 Errori/timeout: 0
+
+---
+
+**Bilanciamento v0.23, 16 combattenti:** 40.800 partite per difficoltà, di cui 5.100 con Lollo per livello ripetute dopo la taratura della sua sola CPU. Nessun errore o timeout. Lollo: 49,1% a Facile, 52,9% a Medio, 56,0% a Difficile. Nessun intervento sugli altri fighter.
 
 ---
 
