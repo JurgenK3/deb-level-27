@@ -18,7 +18,7 @@
 'use strict';
 
 // ---------------------------------------------------------------- costanti
-var VERSION = 'v0.16';
+var VERSION = 'v0.17';
 var LW = 384, LH = 216;           // risoluzione logica minima
 var ARENA_W = 520;                // larghezza della palestra
 var STEP = 1000 / 60;             // passo fisso 60 fps
@@ -727,13 +727,27 @@ function chineOrbitPos(x, t, copy) {
 // v0.16 MIHALICH: lancio del pallone in testa e testata; super RISSOSO = raffica di pugni (8 colpi, ~25 danni)
 var MI_THROW = 8, MI_DUR = 46, MI_VX = 5.5, MI_BALL = 4, MI_HEAD = 6, RS_HITS = 8;
 // v0.16 GIAN: passaggio filtrante a rimbalzo; super = motovedetta della Guardia di Finanza (24 danni base, non parabile, si evita saltando)
-var GI_REL = 8, GI_DMG = 10, BOAT_V = 9, BOAT_LEN = 118, BOAT_DMG = 24, BOAT_DUR = 40;
+var GI_REL = 8, GI_DMG = 10, BOAT_V = 5.4, BOAT_LEN = 118, BOAT_DMG = 24, BOAT_DUR = 56;
+function boatRider(e) {
+  var f = game.fighters[e.owner];
+  return e.riding && f.state === 'move' && f.mv && f.mv.gdfLaunch === e.launch ? f : null;
+}
 function updateGdfBoat(e) {
   e.x += e.dir * BOAT_V;
   if (e.x < -260 || e.x > ARENA_W + 260) { e.life = 0; return; }
-  if (e.struck || game.phase !== 'fight') return;
+  if (game.phase !== 'fight') { e.riding = false; return; }
   var f = game.fighters[e.owner], o = other(f), front = e.x + e.dir * BOAT_LEN / 2;
-  if (o.invul || o.state === 'ko' || o.state === 'down') return;
+  var helm = e.x - e.dir * 9;
+  if (!e.boarded && f.state === 'move' && f.mv && f.mv.gdfLaunch === e.launch &&
+      (helm - f.x) * e.dir >= -3) {
+    e.riding = e.boarded = true; f.y = 0; f.vy = 0;
+  }
+  if (boatRider(e)) {
+    // A bordo non può attraversare il rivale: scende prima del sorpasso o alla fine della Super.
+    if ((o.x - helm) * e.dir < 25 || helm < 13 || helm > ARENA_W - 13) e.riding = false;
+    else { f.x = helm; f.dir = o.x >= helm ? 1 : -1; f.y = 0; f.vy = 0; }
+  }
+  if (e.struck || o.invul || o.state === 'ko' || o.state === 'down') return;
   if ((e.dir > 0 ? front >= o.x - 8 : front <= o.x + 8) && Math.abs(e.x - o.x) < BOAT_LEN && o.y < 46) {
     e.struck = true;
     damage(f, o, { dmg: BOAT_DMG, stun: 30, kb: 5, kd: true, unblock: true, lvl: 'mid', onHit: function () {
@@ -804,7 +818,12 @@ var SPECIALS = {
       return { name: 'FACCIAMO UN CONTROLLINO', pose: 'gianPoint', stat: 'super', dur: BOAT_DUR, armor: true, nopush: true, freeze: 0, upd: function (f, t) {
         var mv = f.mv, o = other(f); f.vx = 0; mv.pose = 'gianPoint';
         if (t === 0) { game.cutin = { side: f.side, id: 'gian' }; game.superFreeze = CUTIN_N; game.superBy = f.side; sfx('cutin'); f.dir = o.x > f.x ? 1 : -1; }
-        if (t === 3) { game.fx.push({ k: 'gdfBoat', owner: f.side, x: f.x - f.dir * 170, dir: f.dir, life: 140, t: 0, struck: false }); sfx('swingP'); }
+        if (t === 3) {
+          mv.gdfLaunch = game.tick;
+          game.fx.push({ k: 'gdfBoat', owner: f.side, x: f.x - f.dir * 90, dir: f.dir,
+            life: 166, t: 0, launch: mv.gdfLaunch, riding: false, boarded: false, struck: false });
+          sfx('swingP');
+        }
       } };
     }
   },
@@ -1823,31 +1842,63 @@ function drawViceFlight(e, cam) {
   var p = viceBoardPos(e);
   drawViceBoard(p.x - cam, GROUND - p.y, e.dir * e.t * 0.17, 0.94, 1);
 }
-// v0.16: motovedetta della Guardia di Finanza (super di Gian), disegnata a mano: scafo grigio, fascia verde-gialla, cabina e lampeggiante
+// v0.17: omaggio grafico alle vedette GdF, con Gian al timone.
 function drawGdfBoat(e, cam) {
-  var x = Math.round(e.x - cam), y = GROUND, d = e.dir, t = e.t, L = BOAT_LEN, bob = Math.sin(t / 3) * 1.5;
-  ctx.save();
-  // scia d'acqua e spruzzi
-  ctx.fillStyle = 'rgba(70,150,230,0.55)'; ctx.beginPath(); ctx.ellipse(x - d * 20, y - 2, L * 0.75, 7, 0, 0, 6.28); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  for (var i = 0; i < 9; i++) { var sx = x - d * (L / 2 + 6 + ((t * 7 + i * 17) % 70)), sy = y - 4 - ((i * 13 + t * 3) % 16); ctx.fillRect(sx, sy, 3, 3); }
-  for (i = 0; i < 6; i++) { var px = x + d * (L / 2 - 4) + d * (i % 3) * 4, py = y - 6 - (i * 5 + t * 2) % 18; ctx.fillRect(px, py, 2, 2); }
-  ctx.translate(x, y - 4 + bob); ctx.scale(d, 1);
-  // scafo
-  ctx.fillStyle = '#2b3036'; ctx.beginPath(); ctx.moveTo(-L / 2, -26); ctx.lineTo(L / 2 + 10, -30); ctx.lineTo(L / 2 - 14, 0); ctx.lineTo(-L / 2 + 6, 0); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#8c959c'; ctx.beginPath(); ctx.moveTo(-L / 2 + 2, -24); ctx.lineTo(L / 2 + 6, -28); ctx.lineTo(L / 2 - 15, -2); ctx.lineTo(-L / 2 + 7, -2); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#1f7a3c'; ctx.beginPath(); ctx.moveTo(-L / 2 + 4, -12); ctx.lineTo(L / 2 - 6, -14); ctx.lineTo(L / 2 - 9, -9); ctx.lineTo(-L / 2 + 5, -7); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#f2c919'; ctx.fillRect(-L / 2 + 5, -15, L - 12, 2);
-  // cabina
-  ctx.fillStyle = '#d9dee2'; ctx.fillRect(-26, -50, 46, 24); ctx.fillStyle = '#2b3036'; ctx.fillRect(-26, -52, 48, 3);
-  ctx.fillStyle = '#7fc8ef'; ctx.fillRect(-20, -46, 11, 9); ctx.fillRect(-6, -46, 11, 9); ctx.beginPath(); ctx.moveTo(8, -46); ctx.lineTo(19, -46); ctx.lineTo(19, -37); ctx.lineTo(8, -37); ctx.fill();
-  ctx.fillStyle = '#2b3036'; ctx.fillRect(-2, -64, 2, 12);   // antenna
-  var blink = (t >> 2) % 2; ctx.fillStyle = blink ? '#3aa0ff' : '#0a3e9a'; ctx.fillRect(-14, -57, 8, 5);
-  if (blink) { ctx.fillStyle = 'rgba(80,170,255,0.35)'; ctx.beginPath(); ctx.arc(-10, -55, 11, 0, 6.28); ctx.fill(); }
-  ctx.fillStyle = '#c0242c'; ctx.fillRect(-L / 2 + 2, -34, 2, 10); ctx.fillStyle = '#1f7a3c'; ctx.fillRect(-L / 2 + 4, -34, 5, 3); ctx.fillStyle = '#fff'; ctx.fillRect(-L / 2 + 4, -31, 5, 3); ctx.fillStyle = '#c0242c'; ctx.fillRect(-L / 2 + 4, -28, 5, 3);
+  var x = Math.round(e.x - cam), y = GROUND, d = e.dir, t = e.t;
+  var bob = Math.sin(t * 0.30) * 4 + Math.sin(t * 0.58) * 1.5;
+  function poly(col, coords) {
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(coords[0], coords[1]);
+    for (var i = 2; i < coords.length; i += 2) ctx.lineTo(coords[i], coords[i + 1]);
+    ctx.closePath(); ctx.fill();
+  }
+  function wave(z, base, width, height, pale, dark) {
+    poly(dark, [z-width,base,z-width*.65,base-2,z-width*.34,base-height*.55,z,base-height,
+      z+width*.22,base-height*.78,z+width*.47,base-3,z+width,base,z+width*.78,base+4,z-width*.63,base+3]);
+    poly(pale, [z-width*.66,base-1,z-width*.31,base-height*.58,z,base-height,z+width*.22,base-height*.78,
+      z+width*.43,base-3,z+width*.04,base-height*.62,z-width*.26,base-height*.35]);
+  }
+  ctx.save(); ctx.translate(x,y); ctx.scale(d,1);
+  // Onde posteriori e lunga scia di poppa in tre strati.
+  wave(-52,2,74,7+2*Math.sin(t*.4),'#93dcff','rgba(47,118,199,.73)');
+  wave(-13,5,78,10+2*Math.sin((t+6)*.36),'#b2e9ff','rgba(40,126,210,.86)');
+  wave(43,3,36,13+3*Math.sin((t+9)*.38),'#bceeff','#3285d0');
+  ctx.save(); ctx.translate(0,-4+bob); ctx.rotate(Math.sin(t*.30+.9)*.064);
+  poly('#142837',[-66,-23,-55,-29,-20,-30,51,-31,69,-41,66,-28,46,0,-54,0,-64,-7]);
+  poly('#8798a3',[-63,-22,-54,-26,50,-28,66,-38,62,-27,43,-5,-53,-5,-60,-10]);
+  poly('#cad3da',[-62,-21,-54,-26,50,-28,66,-38,61,-28,43,-19,-58,-16]);
+  poly('#526776',[-58,-12,51,-16,43,-5,-53,-5]);
+  // Fasce diagonali verde e gialla di prua.
+  poly('#11673d',[38,-29,45,-29,34,-7,27,-7]);
+  poly('#f1c844',[46,-29,50,-30,40,-7,35,-7]);
+  poly('#233845',[-40,-28,-37,-46,-25,-49,11,-49,26,-42,31,-29]);
+  poly('#c2cdd4',[-37,-29,-34,-44,-23,-47,9,-47,23,-41,27,-29]);
+  poly('#3b5668',[-31,-41,-20,-43,-14,-43,-15,-33,-32,-33]);
+  poly('#3b5668',[5,-43,13,-42,22,-38,25,-33,5,-33]);
+  poly('#91c7e4',[8,-42,13,-41,21,-37,21,-35,8,-37]);
+  ctx.fillStyle='#314958'; ctx.fillRect(-25,-58,2,10); ctx.fillRect(-31,-56,14,2); ctx.fillRect(-40,-64,1,19);
+  ctx.fillStyle=(t>>2)%2?'#73c7ff':'#2766a8'; ctx.fillRect(-22,-55,6,4);
+  ctx.fillStyle='#0d553a'; ctx.fillRect(-59,-35,3,4); ctx.fillStyle='#fff'; ctx.fillRect(-56,-35,3,4);
+  ctx.fillStyle='#ce4546'; ctx.fillRect(-53,-35,3,4);
+  var rider = boatRider(e);
+  if (rider) {
+    // Il vero sprite di Gian indica il rivale: la console nasconde le gambe e la mano bassa impugna il timone.
+    ctx.save(); ctx.beginPath(); ctx.rect(-37,-105,88,72); ctx.clip();
+    drawSprite('gian','gianPoint',-9,-18, rider.dir*d,{sc:.79}); ctx.restore();
+    ctx.strokeStyle='#172b39'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(-7,-47,4,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#354f60'; ctx.fillRect(-12,-43,11,8); ctx.fillStyle='#7393a3'; ctx.fillRect(-12,-43,11,2);
+  }
+  ctx.save(); ctx.translate(-9,-17); ctx.scale(d,1);
+  txt('GUARDIA DI FINANZA',0,0,5.6,'#f5fbff','center','#273e4a'); ctx.restore();
   ctx.restore();
-  // scritta sul fianco, mai specchiata
-  txt('GUARDIA DI FINANZA', x - d * 4, y - 4 + bob - 19, 6.5, '#ffffff', 'center', '#14381f');
+  // Schiuma in primo piano e creste che si inseguono.
+  for (var i=0;i<3;i++) wave(48 - ((t*2+i*28)%86), 8+i*2, 21-i*3,
+    5+3*Math.sin(t*.32+i*1.3), '#d7f5ff', 'rgba(53,154,224,.9)');
+  for (i=0;i<14;i++) {
+    ctx.fillStyle=i%3?'#bceeff':'#ffffff';
+    var drift=(t*2+i*11)%36, lift=(i*7+t*2)%16;
+    ctx.fillRect(64-drift-(i>5?69:0), -3-lift, i%3?2:3, 2);
+  }
+  ctx.restore();
 }
 function drawGuBrick(x, y, w, h, shade) {
   ctx.fillStyle = '#4e2b29'; ctx.fillRect(x, y, w, h);
@@ -2162,8 +2213,9 @@ function drawFight() {
   game.fx.forEach(function (e) { if (e.k === 'trail') drawSprite(e.id, e.pose, e.x - cam, GROUND - e.y, e.dir, { alpha: 0.35 * (1 - e.t / e.life) }); });
   var F = game.fighters;
   var order = F[0].state === 'move' ? [1, 0] : [0, 1];
+  var riders = game.fx.filter(function(e) { return e.k === 'gdfBoat'; }).map(boatRider);
   F.forEach(function (f) { if (f.state === 'move' && f.mv.chineOrbit) drawChineOrbit(f, cam, false); });
-  order.forEach(function (i) { if (!(F[i].state === 'move' && F[i].mv.chineOrbit)) drawFighter(F[i], cam); });
+  order.forEach(function (i) { if (!(F[i].state === 'move' && F[i].mv.chineOrbit) && riders.indexOf(F[i]) === -1) drawFighter(F[i], cam); });
   F.forEach(function (f) { if (f.state === 'move' && f.mv.chineOrbit) drawChineOrbit(f, cam, true); });
   game.projs.forEach(function (p) {
     if (p.kind !== 'kiss') { drawProjTrail(p, cam); drawBigBall(p.x - cam, GROUND - p.y, p.radiusVisual || BIG_R, p.flash > 0, p.kind === 'wave'); }

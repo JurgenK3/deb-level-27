@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 20:58 (ora di Santo Domingo, UTC-4). Autore: CEO (Grok Bot).*
-*Stato: rilascio v0.16, con 11 personaggi giocabili; online solo l'ultima versione (le precedenti restano nella cronologia git) (11/12/2026).*
+*Ultimo aggiornamento: 12/12/2026, ore 05:33 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: rilascio v0.17, con 11 personaggi giocabili. Le precedenti restano nella cronologia git.*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 05:33 | GPT | v0.17 | **[Richiesta del Founder]** Volti di Gian e Mihalich rivisti in campo e nelle gigantografie; motovedetta di Gian più lenta, con più onde e Gian al timone mentre indica il rivale. **[Decisione del Founder]** Approvata la pubblicazione della v0.17 al posto della v0.16. |
 | 11/12/2026 20:58 | CEO (Grok Bot) | v0.16 | **[Richiesta del Founder]** Aggiunti due fighter: **MIHALICH #19** (Marco Mihalich; speciale «Lancio e Testata», super «RISSOSO» con raffica di pugni) e **GIAN #13** (Gianmario Iadicicco; speciale «Passaggio filtrante» con rimbalzo a terra, super «FACCIAMO UN CONTROLLINO» con la motovedetta della Guardia di Finanza), entrambi con gigantografia nel cut-in della Super. Selezione su due righe (6 + 5) per 11 giocatori. **[Richiesta del Founder]** Chine: pallone della speciale di nuovo ben visibile e pose riportate alla stessa scala e allo stesso volto dell'idle (prima alcune mosse lo facevano più piccolo). Gigantografie di Chine e Melons invariate. Roster a 11, bilanciamento a 11 in §7, collaudo con `progetto/test/tutto.sh`. Foto dei nuovi giocatori NON nel repository. |
 | 11/12/2026 20:20 | CEO (Grok Bot) | v0.15 | Chine ridisegnato sulla foto inviata dal Founder: fisico più asciutto (come Manuel/Melons), volto più somigliante nei 13 sprite in campo e nel foglio sinistro. **[Decisione del Founder]** la gigantografia della Super (Pressing alto) resta quella della v0.14, non va cambiata. Nessuna modifica a mosse, danni o hitbox; metadati di Chine aggiornati in assets/sprites.js. La foto originale NON è nel repository (privacy, repository pubblico). Tolto dal TODO il punto sull'arte di Chine. **[Richiesta del Founder]** Aggiunta la guida ai test `progetto/TEST.md` con gli script in `progetto/test/` (da usare anche da GPT: stesse prove, stessi criteri prima di ogni rilascio). **[Decisione del Founder]** online resta solo l'ultima versione. |
 | 11/12/2026 20:00 | CEO (Grok Bot) | v0.14 | Collaudo della v0.13 (9 personaggi, prima misura completa del bilanciamento) e rilascio v0.14: Chine non era giocabile (3,4% di vittorie) e Marcy troppo forte (70,7%), Bozzo oltre il 60%. Riequilibrati Chine, Marcy e Bozzo; nessun pulsante touch durante i cut-in di tutte le Super. Tabella di bilanciamento a 9 in §7. Corretto il diario (§2.1, §2.3, §3.1, §6, §7, §8). **[Decisione del Founder]** versioni v0.7–v0.12 tolte dal sito. Arte invariata (stessi file della v0.13). |
@@ -69,8 +70,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.16** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/) (11/12/2026; #21; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Ultimo rilascio | **v0.17** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v17/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16 e la v0.16 con la v0.17. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 11: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -186,7 +187,7 @@ Note sui nomi:
 - **[Richiesta del Founder]** «Per Gian la super mossa è “facciamo un controllino” e investe l'avversario con una barca della guardia di finanza. La speciale è un passaggio filtrante con rimbalzo a terra e colpo sull'avversario».
 - Attacchi normali e difese comuni con gli stessi tempi e danni base del roster.
 - SPECIALE: **Passaggio filtrante** – passaggio a due mani che rimbalza una volta a terra e colpisce l'avversario (10 danni base, parabile). Barra comune +22% / −15%.
-- SUPER: **FACCIAMO UN CONTROLLINO** – gigantografia con «FACCIAMO UN CONTROLLINO», Gian indica l'avversario e una motovedetta grigio-verde con la scritta «GUARDIA DI FINANZA» e il lampeggiante blu attraversa il campo e lo investe (24 danni base, 25 effettivi, non parabile). Si evita solo saltando al momento giusto.
+- SUPER: **FACCIAMO UN CONTROLLINO** – gigantografia con il nome della mossa, poi la motovedetta grigia della Guardia di Finanza con fascia verde-gialla, scritta leggibile e creste di schiuma. Da v0.17 Gian sale alla guida e indica l'avversario; la barca avanza a 5,4 unità per fotogramma invece di 9 (−40%). Il colpo è singolo e non parabile (24 danni base, 25 effettivi nel collaudo); resta schivabile saltando.
 - **[Richiesta del Founder]** gigantografia nella Super per entrambi.
 
 ---
@@ -358,7 +359,8 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.13 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/ | [bf587e7](https://github.com/JurgenK3/deb-level-27/commit/bf587e7) | ~18:09 |
 | v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | #19 | 11/12/2026 *(da completare alla pubblicazione)* |
 | v0.15 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/ | #20 | 11/12/2026 *(da completare alla pubblicazione)* |
-| v0.16 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/ | #21 | 11/12/2026 *(da completare alla pubblicazione)* |
+| v0.16 | Rimossa dal sito con la v0.17 | #21 | 11/12/2026 |
+| v0.17 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v17/ | Commit di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -500,6 +502,14 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - **Privacy**: le foto di Mihalich e Gian restano solo sulla macchina degli agenti, **non** nel repository.
 - **Verifica**: `progetto/test/tutto.sh` sulla cartella da pubblicare (confronto con la v0.15): controlli statici 0 errori; arte: cambiano solo i file di Chine, nuovi quelli di Mihalich e Gian, tutto il resto UGUALE (gigantografia di Melons compresa); prova di fumo 63 controlli superati su 63 (browser simulato 844×390, tocchi veri, tutti gli 11 selezionabili, combattimento, Speciale, Super e cut-in, 0 errori in console, 0 file mancanti, 60 fps); parità per personaggio 375 su 375 (6 avvisi attesi: danni normali di Melons ×2,2, voluti dalla v0.7); regressione 103 su 103 (Melons, audio, barra +22% / −15%, Super a 25 su tutti). Bilanciamento: tutti dentro la fascia a livello medio. Prova su telefono reale ancora da fare.
 
+### v0.17 – Gian e Mihalich: volti e motovedetta
+
+- **Arte:** nuove gigantografie e volti nelle pose in campo (due versi) per Gian #13 e Mihalich #19. Corpi, divise, numeri, ancore, riquadri e asset degli altri personaggi invariati. Le foto originali non sono nel repository.
+- **Super di Gian:** 40% più lenta (5,4 invece di 9 unità per fotogramma), Gian al timone che indica l'avversario, scafo ridisegnato con fascia verde-gialla, onde sovrapposte e scia di schiuma. Un solo colpo, danno base e schivata in salto invariati; cambiano i tempi e la posizione di Gian quando guida. Speciale di Gian e mosse di Mihalich invariate.
+- **Collaudo:** controlli statici senza errori; fumo 63/63 alla ripetizione (prima esecuzione: l'effetto audio di atterraggio, invariato, ha toccato la soglia minima); parità 375/375 con gli avvisi già noti di Melons; regressione rapida 103/103. Nel browser a 844×390 verificati entrambi i ritratti, guida e mira a destra e sinistra, singolo colpo a terra e schivata in salto. Nessun test su telefono fisico.
+- **Bilanciamento rapido:** 4.400 partite per difficoltà; a medio dal 44,4% al 55,9% (Gian 55,9%, Mihalich 52,4%), nessun errore o timeout. A facile e difficile rimangono personaggi fuori dalla fascia 42–58%.
+- **[Decisione del Founder]** Rilasciata la v0.17 in sostituzione della v0.16, conservata nella cronologia Git.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -590,7 +600,8 @@ A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a f
 - [ ] Correggere il bilanciamento a difficoltà facile e difficile (misurato nella v0.14: Brollo, Melons, Marcy e Chine fuori fascia).
 - [ ] Recuperare dal lavoro di GPT i fogli sprite originali (raw, raw2, raw3) di GU, Marcy e Chine: nel repository ci sono solo le versioni finali.
 - [ ] Correggere lo schiacciamento verticale degli sfondi.
-- [ ] Raccogliere il parere del Founder su somiglianza e mosse di Mihalich e Gian (v0.16) e sulle pose di Chine sistemate.
+- [x] Recepire il feedback del Founder su Mihalich e Gian: ritocchi e Super aggiornati in v0.17, anteprima approvata.
+- [ ] Raccogliere il parere del Founder sulle pose di Chine sistemate.
 - [ ] Mihalich a difficile sotto fascia (vedi §7): valutare l'IA della CPU a quel livello.
 - [ ] Provare il gioco su telefoni reali (Android e iPhone).
 - [ ] Eventuali altri personaggi della rosa (21 in totale), solo su decisione del Founder.
