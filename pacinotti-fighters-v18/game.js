@@ -18,7 +18,7 @@
 'use strict';
 
 // ---------------------------------------------------------------- costanti
-var VERSION = 'v0.17';
+var VERSION = 'v0.18';
 var LW = 384, LH = 216;           // risoluzione logica minima
 var ARENA_W = 520;                // larghezza della palestra
 var STEP = 1000 / 60;             // passo fisso 60 fps
@@ -68,7 +68,11 @@ var CHARS = [
     mv: { atk: 'Colpo Corto', spc: 'Lancio e Testata', sup: 'Rissoso', supD: 'Si butta nella mischia: raffica di pugni a ripetizione' } },
   { id: 'gian', name: 'GIAN', num: 13, full: 'Gianmario Iadicicco', tag: 'REGISTA', skill: 'Passaggi filtranti',
     st: { vel: 4, pot: 3, por: 4, res: 2 }, jersey: '#f4f4f4', trim: '#2a4fbf', skin: '#d39a70', hair: '#1a1410',
-    mv: { atk: 'Colpo Corto', spc: 'Passaggio filtrante', sup: 'Facciamo un controllino', supD: 'Chiama la Guardia di Finanza: la motovedetta investe l\'avversario' } }
+    mv: { atk: 'Colpo Corto', spc: 'Passaggio filtrante', sup: 'Facciamo un controllino', supD: 'Chiama la Guardia di Finanza: la motovedetta investe l\'avversario' } },
+  { id: 'phil', name: 'PHIL', num: 22, full: 'PHIL', tag: 'TIRATORE', skill: 'Tiro da 3 infallibile',
+    st: { vel: 4, pot: 3, por: 4, res: 3 }, jersey: '#f4f4f4', trim: '#2a4fbf', skin: '#e5a582', hair: '#342421',
+    mv: { atk: 'Colpo Corto', spc: 'Doppia Tripla a Sorpresa', sup: 'Fadeaway da Tre',
+      supD: 'Salta all’indietro: la tripla entra nel canestro apparso sopra il rivale e gli piomba in testa' } }
 ];
 var MEL_K = 2.2;   // v0.7: moltiplicatore dei danni di Melons (colpi normali e Back-door; la super e' esclusa)
 var BRO_K = 1.02;   // v0.7: piccola spinta ai danni di Brollo
@@ -518,7 +522,7 @@ function makeFighter(ci, side) {
   var c = CHARS[ci];
   return { c: c, side: side, x: side === 0 ? ARENA_W / 2 - 70 : ARENA_W / 2 + 70, y: 0, vx: 0, vy: 0,
     dir: side === 0 ? 1 : -1, hp: c.hp, meter: 0, state: 'idle', t: 0, mv: null, stun: 0, kb: 0,
-    bdCd: 0, guCd: 0, flash: 0, invul: 0, buf: { pun: 0, kck: 0, spc: 0, sup: 0 }, prev: { pun: 0, kck: 0, spc: 0, sup: 0 }, crouch: false, guard: false, blockLow: false,
+    bdCd: 0, guCd: 0, philCd: 0, flash: 0, invul: 0, buf: { pun: 0, kck: 0, spc: 0, sup: 0 }, prev: { pun: 0, kck: 0, spc: 0, sup: 0 }, crouch: false, guard: false, blockLow: false,
     lastHitT: 0, hitsTaken: 0, hearts: 0, landPose: null, ai: { hold: newInput(), holdT: 0, thinkT: 0, blockT: 0, hist: [] } };
 }
 
@@ -755,7 +759,102 @@ function updateGdfBoat(e) {
       game.fx.push({ k: 'flash', x: o.x, y: o.y + 40, life: 9, t: 0 }); } }, true);
   }
 }
+// Phil: mini triple parabili, poi un fadeaway con canestro visibile e schiacciata verticale del pallone.
+var PHIL_GAP = 71, PHIL_FLY = 29, PHIL_DROP = 28;
+function philBehind(f, o) {
+  var side = o.x >= f.x ? 1 : -1;
+  var room = side > 0 ? ARENA_W - 16 - o.x : o.x - 16;
+  if (room < 34) side = -side;     // quando il muro non lascia spazio, mantiene la distanza dall'altro lato
+  return clampN(o.x + side * PHIL_GAP, 16, ARENA_W - 16);
+}
+function philMini(f) {
+  var o = other(f), x = f.x + f.dir * 16, y = f.y + 84, T = 16, g = 0.38;
+  var aim = clampN(o.x + (o.vx + o.kb) * 5, 16, ARENA_W - 16);
+  var p = proj(f, { kind: 'philMini', vx: (aim - x) * f.dir / T, y: y, g: g,
+    vy: (o.y + 73 - y) / T + g * (T + 1) / 2, arc: true, highArc: true,
+    radiusVisual: 4.9, dmg: 5, r: 5, life: 32, stun: 9, name: 'mini-tripla di Phil' });
+  p.x = x; sfx('swingP');
+}
+function philHoopStart(f, o) {
+  var h = { k: 'philHoop', owner: f.side, x: o.x, rim: 124, fromX: f.x, fromY: 78,
+    ballX: f.x, ballY: 78, state: 'appear', t: 0, life: 108, shotT: 0, prevY: 78, path: [] };
+  game.fx.push(h); return h;
+}
+function updatePhilHoop(e) {
+  if (game.phase !== 'fight') { e.life = 0; return; }
+  var f = game.fighters[e.owner], o = other(f);
+  if (e.state === 'appear' || e.state === 'arc') {
+    e.x = o.x;
+    e.rim = Math.min(Math.max(136, o.y + 111), GROUND - 37);
+  }
+  if (e.state === 'appear') {
+    if (!f.mv || f.mv.philHoop !== e || f.state !== 'move') e.life = 0;
+    return;
+  }
+  if (e.state === 'arc') {
+    var p = Math.min(1, ++e.shotT / PHIL_FLY);
+    e.path.push([e.ballX,e.ballY]);
+    if (e.path.length > 8) e.path.shift();
+    e.ballX = e.fromX + (e.x - e.fromX) * p;
+    e.ballY = e.fromY + (e.rim - e.fromY) * p + Math.sin(Math.PI * p) * Math.min(39, Math.max(23, GROUND - e.rim - 12));
+    if (p >= 1) { e.state = 'net'; e.dropT = 0; e.prevY = e.rim; e.path.length = 0; sfx('dribble'); spark(e.x, e.rim, '#fbcd69'); }
+    return;
+  }
+  if (e.state === 'net') {
+    e.dropT++;
+    e.ballY = e.rim - e.dropT * 4;
+    if (e.dropT === 3) { e.state = 'drop'; e.prevY = e.ballY; }
+    return;
+  }
+  if (e.state === 'drop') {
+    var oldY = e.ballY; e.ballY -= PHIL_DROP; e.prevY = oldY;
+    var head = hurt(o).y1 - 3;
+    if (!o.invul && o.state !== 'ko' && o.state !== 'down' && Math.abs(o.x - e.x) < 19 &&
+        e.ballY <= head + BIG_R && oldY >= head - BIG_R) {
+      e.state = 'rebound'; e.ballY = head; e.rv = 3.8; e.rx = f.dir * 1.9;
+      damage(f, o, { dmg: 24, stun: 29, kb: 3.9, kd: true, unblock: true, lvl: 'high', onHit: function () {
+        spark(e.x, head, '#fff08c'); game.fx.push({ k: 'flash', x: e.x, y: head, life: 9, t: 0 });
+        game.shake = Math.max(game.shake, 10); sfx('ballHit');
+      } }, true);
+    } else if (e.ballY < BIG_R) {
+      e.state = 'rebound'; e.ballY = BIG_R; e.rv = 2.6; e.rx = f.dir; spark(e.x, 3, '#ffd878');
+    }
+    return;
+  }
+  if (e.state === 'rebound') { e.ballX += e.rx; e.rv -= 0.31; e.ballY += e.rv; if (e.ballY < BIG_R) { e.state = 'done'; e.life = Math.min(e.life, e.t + 8); } }
+}
 var SPECIALS = {
+  phil: {
+    spc: function () {
+      return { name: 'DOPPIA TRIPLA A SORPRESA', pose: 'guard', stat: 'special', dur: 36, upd: function (f, t) {
+        var o = other(f), mv = f.mv; f.vx = 0;
+        if (t === 0) game.fx.push({ k: 'tell', x: f.x, y: 103, life: 8, t: 0 });
+        if (t === 7) { bdJump(f, o, philBehind(f, o), 'guard'); f.invul = 3; }
+        if (t >= 7) f.dir = o.x >= f.x ? 1 : -1;
+        mv.pose = t < 9 ? 'guard' : 'philShot';
+        mv.ball = ((t >= 9 && t < 13) || (t >= 22 && t < 27)) ? function () { return [16,84]; } : null;
+        if (t === 13 || t === 27) philMini(f);
+      } };
+    },
+    sup: function () {
+      return { name: 'FADEAWAY DA TRE', pose: 'philShot', stat: 'super', dur: 56, freeze: 0, armor: true, upd: function (f, t) {
+        var o = other(f), mv = f.mv;
+        f.vx = 0;
+        if (t === 0) { game.cutin = { side: f.side, id: 'phil' }; game.superFreeze = CUTIN_N; game.superBy = f.side; sfx('cutin'); }
+        if (t <= 14) f.dir = o.x >= f.x ? 1 : -1;
+        if (t === 5) mv.philHoop = philHoopStart(f, o);
+        if (t === 10) { f.vy = 4.4; f.y = 0.1; sfx('jump'); }
+        if (t >= 10 && t < 31) { mv.pose = 'philFade'; f.vx = -f.dir * 1.4; }
+        else mv.pose = t < 10 ? 'philShot' : 'guard';
+        mv.ball = t < 14 ? function () { return [t < 10 ? 16 : 9, t < 10 ? 84 : 85]; } : null;
+        if (t === 14) {
+          var h = mv.philHoop;
+          h.state = 'arc'; h.fromX = h.ballX = f.x + f.dir * 9; h.fromY = h.ballY = f.y + 85; h.shotT = 0;
+          sfx('swingP');
+        }
+      } };
+    }
+  },
   mihalich: {
     spc: function (f) {
       if (f.y > 0) return null;
@@ -1187,7 +1286,8 @@ var SPC_GAIN = 22, SPC_COST = 15;
 // v0.7: Back-door di Melons con tempo di ricarica, preavviso, vulnerabilita' alla ricomparsa e colpo parabile
 var BD_CD = 240;            // ricarica di Manuel: 240 frame attivi = 4 s
 var GU_CD = BD_CD;           // stessa durata per la Doppia Mini-tripla
-function specialCooldown(f) { return f.c.id === 'gu' ? f.guCd : f.c.id === 'melons' ? f.bdCd : 0; }
+var PHIL_CD = BD_CD;         // 4 secondi di combattimento, come la ricarica di GU
+function specialCooldown(f) { return f.c.id === 'phil' ? f.philCd : f.c.id === 'gu' ? f.guCd : f.c.id === 'melons' ? f.bdCd : 0; }
 var BD_TELL = 21;           // preavviso prima di sparire: 21 frame = 0,35 s
 var BD_VULN = 15;           // ricomparsa: 15 frame = 0,25 s prima del colpo
 var BD_DMG = 14;            // danno del colpo (ora parabile)
@@ -1307,6 +1407,7 @@ function updateFighter(f, inp) {
   if (f.mflash) { f.mflash.t++; if (f.mflash.t > 30) f.mflash = null; }
   if (f.bdCd > 0) f.bdCd--;
   if (f.guCd > 0) { f.guCd--; if (f.guCd > 0) f.buf.spc = 0; }
+  if (f.philCd > 0) { f.philCd--; if (f.philCd > 0) f.buf.spc = 0; }
   if (f.flash > 0) f.flash--;
   if (f.invul > 0) f.invul--;
   if (f.hearts > 0) f.hearts--;
@@ -1325,7 +1426,7 @@ function updateFighter(f, inp) {
       f.buf.spc = 0;
       if (specialCooldown(f) > 0) { /* In ricarica: non parte e non consuma barra. */ }
       else { var sm = SPECIALS[c.id].spc(f, inp);
-        if (sm) { doMove(f, sm); spcStart(f, sm); if (c.id === 'melons') f.bdCd = BD_CD; else if (c.id === 'gu') f.guCd = GU_CD; showName(f, sm.name); sfx('special'); } }
+        if (sm) { doMove(f, sm); spcStart(f, sm); if (c.id === 'melons') f.bdCd = BD_CD; else if (c.id === 'gu') f.guCd = GU_CD; else if (c.id === 'phil') f.philCd = PHIL_CD; showName(f, sm.name); sfx('special'); } }
     } else if (hasAtk) {
       f.buf.pun = f.buf.kck = 0; doMove(f, normalMove(f, kind, !!inp.down, false));   // giu' + pugno/calcio = sgambetto basso
     } else if (inp.up) {
@@ -1470,10 +1571,12 @@ function cpuThink(f, inp, lvl) {
   ai.thinkT = L.think + ((Math.random() * L.think) | 0);
   inp.left = inp.right = inp.up = inp.down = 0;
   var r = Math.random();
-  if (f.meter >= 100 && Math.random() < L.sup && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210, mihalich: 150, gian: 380 }[c.id])) { inp.sup = 1; return; }
+  if (f.meter >= 100 && Math.random() < L.sup && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210, mihalich: 150, gian: 380, phil: 255 }[c.id])) { inp.sup = 1; return; }
+  // Phil usa la doppia tripla prima di entrare in mischia, quando ha spazio per i due tiri.
+  if (c.id === 'phil' && dist > 57 && dist < 255 && f.philCd <= 0 && r < L.spc * 3) { inp.spc = 1; return; }
   if (dist > 150) {
     if ((c.id === 'jurgi' && r < L.spc * 1.3 || c.id === 'brollo' && r < L.spc * 0.5)) { inp.spc = 1; if (c.id === 'brollo') inp[fwd] = 1; return; }
-    if ((c.id === 'ab' || (c.id === 'gu' && specialCooldown(f) <= 0) || (c.id === 'chine' && dist < 173) || (c.id === 'mihalich' && dist < 250) || (c.id === 'gian' && dist < 330)) && r < L.spc) { inp.spc = 1; return; }
+    if ((c.id === 'ab' || (c.id === 'gu' && specialCooldown(f) <= 0) || (c.id === 'chine' && dist < 173) || (c.id === 'mihalich' && dist < 250) || (c.id === 'gian' && dist < 330) || (c.id === 'phil' && dist < 220 && specialCooldown(f) <= 0)) && r < L.spc) { inp.spc = 1; return; }
     if (c.id === 'melons' && f.bdCd <= 0 && r < L.spc * 1.2) { inp.spc = 1; return; }          // Back-door: entra alle spalle anche da lontano
     inp[fwd] = 1; if (Math.random() < 0.08) inp.up = 1; return;
   }
@@ -1488,7 +1591,7 @@ function cpuThink(f, inp, lvl) {
     else if (q < 0.62) inp.kck = 1; else inp.pun = 1;
     return;
   }
-  if (r < L.aggr + L.spc && specialCooldown(f) <= 0) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
+  if (r < L.aggr + L.spc && specialCooldown(f) <= 0 && (c.id !== 'phil' || dist >= 52)) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
   if (r < 0.9) { inp[back] = 1; return; }
 }
 
@@ -1556,6 +1659,7 @@ function updateFight() {
     if (e.k === 'guCatapult') updateGuCatapult(e);
     if (e.k === 'viceBoard') updateViceBoard(e);
     if (e.k === 'gdfBoat') updateGdfBoat(e);
+    if (e.k === 'philHoop') updatePhilHoop(e);
     if (e.k === 'spark') { e.x += e.vx; e.y += e.vy; e.vy -= 0.1; }
     if (e.k === 'bball' && !e.fixed) { e.vy -= 0.24; e.x += e.vx; e.y += e.vy; if (e.y < BIG_R && e.vy < 0) { e.y = BIG_R; e.vy = -e.vy * 0.55; e.vx *= 0.8; } }
     if (e.t >= e.life) game.fx.splice(i, 1); }
@@ -2003,7 +2107,7 @@ function drawTouchControls() {
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ctx.stroke();
     var cd = b.id === 'spc' && f ? specialCooldown(f) : 0;
     if (cd) {   // v0.7: SPECIALE in ricarica: pulsante oscurato, riempimento circolare che avanza e secondi rimanenti
-      var prog = 1 - cd / (f.c.id === 'gu' ? GU_CD : BD_CD);
+      var prog = 1 - cd / (f.c.id === 'phil' ? PHIL_CD : f.c.id === 'gu' ? GU_CD : BD_CD);
       ctx.globalAlpha = 0.55; ctx.fillStyle = 'rgba(10,12,24,0.75)'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r - 1, 0, 6.28); ctx.fill();
       ctx.globalAlpha = 0.85; ctx.fillStyle = hexA(b.col, 0.55); ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.arc(b.x, b.y, b.r - 2, -Math.PI / 2, -Math.PI / 2 + prog * 6.2832); ctx.closePath(); ctx.fill();
       ctx.globalAlpha = 1; ctx.strokeStyle = '#ffe14a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x, b.y, b.r - 1, -Math.PI / 2, -Math.PI / 2 + prog * 6.2832); ctx.stroke();
@@ -2196,6 +2300,33 @@ function drawChineOrbit(f, cam, front) {
       { sc: 0.91 + p.depth * 0.10, alpha: front ? 1 : 0.78 });
   }
 }
+function drawPhilHoop(e, cam) {
+  var x = e.x - cam, y = GROUND - e.rim, a = Math.min(1, (e.t + 1)/6);
+  if (e.state === 'done') a *= Math.max(0, (e.life - e.t)/8);
+  ctx.save(); ctx.globalAlpha = a;
+  // Tabellone e retina in due piani: palla dietro al bordo frontale quando entra.
+  ctx.fillStyle = 'rgba(183,229,255,.78)'; ctx.fillRect(x-18,y-24,36,20);
+  ctx.strokeStyle = '#3e3575'; ctx.lineWidth = 2; ctx.strokeRect(x-18,y-24,36,20);
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.1; ctx.strokeRect(x-7,y-15,14,10);
+  ctx.fillStyle = 'rgba(201,156,255,.25)'; ctx.fillRect(x-22,y-28,44,28);
+  var sway = e.state === 'net' ? Math.sin(e.dropT * 1.3) * 2.2 : 0;
+  ctx.strokeStyle='#e7ecff';
+  ctx.beginPath();
+  for(var i=-2;i<=2;i++) { ctx.moveTo(x+i*6,y); ctx.lineTo(x+i*3.3+sway,y+14); }
+  ctx.moveTo(x-10,y+5); ctx.lineTo(x+11,y+5); ctx.moveTo(x-8,y+9); ctx.lineTo(x+9,y+9); ctx.stroke();
+  if (e.state === 'arc' || e.state === 'net' || e.state === 'drop' || e.state === 'rebound') {
+    if (e.state === 'arc') for (i=0;i<e.path.length;i++) {
+      ctx.fillStyle='rgba(255,205,107,'+(0.05+i*0.032)+')';
+      ctx.beginPath(); ctx.arc(e.path[i][0]-cam,GROUND-e.path[i][1],3.2,0,6.28);ctx.fill();
+    }
+    if (e.state === 'drop') { ctx.strokeStyle='#ffe188';ctx.lineWidth=2.5;ctx.beginPath();
+      ctx.moveTo(e.ballX-cam,GROUND-e.prevY-8);ctx.lineTo(e.ballX-cam,GROUND-e.ballY+3);ctx.stroke(); }
+    drawBigBall(e.ballX-cam,GROUND-e.ballY,BIG_R,e.state==='drop',false);
+  }
+  ctx.strokeStyle='#ff7839'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.ellipse(x,y,13,3,0,0,6.28); ctx.stroke();
+  ctx.strokeStyle='#ffc58c'; ctx.lineWidth=.8; ctx.beginPath(); ctx.ellipse(x,y-1,12,2.7,0,0,6.28); ctx.stroke();
+  ctx.restore();
+}
 function drawFight() {
   var shx = game.shake ? (Math.random() - 0.5) * game.shake : 0, shy = game.shake ? (Math.random() - 0.5) * game.shake * 0.6 : 0;
   ctx.save(); ctx.translate(shx, shy);
@@ -2221,7 +2352,7 @@ function drawFight() {
     if (p.kind !== 'kiss') { drawProjTrail(p, cam); drawBigBall(p.x - cam, GROUND - p.y, p.radiusVisual || BIG_R, p.flash > 0, p.kind === 'wave'); }
     else drawBall(p.x - cam, GROUND - p.y, p.r, p.kind); });
   game.fx.forEach(function (e) { if (e.k === 'sline') { ctx.strokeStyle = 'rgba(255,200,120,' + 0.7 * (1 - e.t / e.life) + ')'; ctx.lineWidth = 5 * (1 - e.t / e.life) + 1; ctx.beginPath(); ctx.moveTo(e.x0 - cam, GROUND - e.y0); ctx.lineTo(e.x1 - cam, GROUND - e.y1); ctx.stroke(); } });
-  game.fx.forEach(function (e) { if (e.k === 'guCatapult') drawGuCatapult(e, cam); if (e.k === 'viceBoard') drawViceFlight(e, cam); if (e.k === 'gdfBoat') drawGdfBoat(e, cam); });
+  game.fx.forEach(function (e) { if (e.k === 'guCatapult') drawGuCatapult(e, cam); if (e.k === 'viceBoard') drawViceFlight(e, cam); if (e.k === 'gdfBoat') drawGdfBoat(e, cam); if (e.k === 'philHoop') drawPhilHoop(e, cam); });
   game.fx.forEach(function (e) { if (e.k === 'bball') drawBigBall(e.x - cam, GROUND - e.y, BIG_R, false); });
   game.fx.forEach(function (e) { if (e.k === 'flash') { var fr = (e.small ? 4 : 10) + e.t * (e.small ? 1.4 : 2.2); ctx.globalAlpha = 1 - e.t / e.life; ctx.fillStyle = e.red ? '#ffb070' : '#fffbe0';
     ctx.beginPath(); ctx.arc(e.x - cam, GROUND - e.y, fr * 0.6, 0, 6.28); ctx.fill(); ctx.strokeStyle = e.red ? '#ff3a10' : '#fff'; ctx.lineWidth = 2;
@@ -2245,6 +2376,7 @@ function drawFight() {
 }
 // cut-in a tutto schermo della super di Sponchia: banda stile arcade con la gigantografia della faccia
 var CUTIN_THEME = {
+  phil: { g: ['#7a3f86','#263584','#101836'], shade: 'rgba(14,8,35,', stroke: '#1b1240', title: 'PHIL #22', sub: 'TIRO DA TRE' },
   mihalich: { g: ['#c0392b', '#7a1f2b', '#1d1430'], shade: 'rgba(30,6,10,', stroke: '#3a0d14', title: 'MIHALICH #19', sub: 'RAFFICA DI PUGNI' },
   gian: { g: ['#2f7a45', '#4b5a63', '#141c2a'], shade: 'rgba(6,16,12,', stroke: '#0e1d16', title: 'GIAN #13', sub: 'GUARDIA DI FINANZA' },
   chine: { g: ['#006f87', '#13536c', '#16263d'], shade: 'rgba(7,21,28,', stroke: '#0b2730', title: 'CHINE #23', sub: 'PRESSING ALTO' },
@@ -2270,7 +2402,7 @@ function drawCutin() {
   for (var i = 0; i < 10; i++) { var lx = ((t * 14 + i * 71) % (VW + 80)) - 40; ctx.fillRect(VW - lx, y0 + 8 + i * ((y1 - y0 - 16) / 10), 50 + (i % 3) * 20, 2); }
   ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, VH / 2 - bh / 2, VW, 2); ctx.fillRect(0, VH / 2 + bh / 2 - 2, VW, 2);
   if (FACE) {
-    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine' || cid === 'mihalich' || cid === 'gian';
+    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine' || cid === 'mihalich' || cid === 'gian' || cid === 'phil';
     var dh = cutBusto ? VH * 0.96 * (1 + 0.025 * p) : VH * 1.06 * (1 + 0.07 * p), dw = dh * FACE.width / FACE.height;
     var fx = VW * (cutBusto ? 0.73 : 0.64) - dw * 0.5 + (1 - e) * dw * 0.5, fy = VH - dh + 6;
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -2283,7 +2415,12 @@ function drawCutin() {
   }
   ctx.globalAlpha = fade;
   var tx = VW * 0.05 - (1 - e) * 60;
-  if (cid === 'mihalich') {
+  if (cid === 'phil') {
+    var ps0 = Math.min(38, VW / 12);
+    txt(TH.title, tx, VH * 0.25, Math.min(16, VW / 28), '#efc7ff', 'left', TH.stroke);
+    txt('FADEAWAY', tx, VH * 0.46, ps0, '#ffffff', 'left', TH.stroke);
+    txt('DA TRE', tx, VH * 0.65, ps0, '#ffdf75', 'left', TH.stroke);
+  } else if (cid === 'mihalich') {
     var rs = Math.min(40, VW / 10.5);
     txt(TH.title, tx, VH * 0.27, Math.min(15, VW / 28), '#ffd0c4', 'left', TH.stroke);
     txt('RISSOSO', tx, VH * 0.27 + rs * 1.05, rs, '#fff', 'left', TH.stroke);

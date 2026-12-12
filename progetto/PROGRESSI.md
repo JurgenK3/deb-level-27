@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 05:33 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: rilascio v0.17, con 11 personaggi giocabili. Le precedenti restano nella cronologia git.*
+*Ultimo aggiornamento: 12/12/2026, ore 06:20 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: rilascio v0.18 con Phil #22 e 12 personaggi giocabili. Online resta solo l’ultima versione.*
 
 ---
 
@@ -31,6 +31,8 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 06:20 | GPT | v0.18 | **[Decisione del Founder]** Approvata la pubblicazione della v0.18 al posto della v0.17. Collaudo completo; nessuna modifica a statistiche, mosse o IA degli altri personaggi. |
+| 12/12/2026 06:13 | GPT | v0.18 | **[Richiesta del Founder]** Aggiunto Phil #22: Doppia Tripla a Sorpresa con teletrasporto e 4 secondi di ricarica; Fadeaway da Tre con gigantografia, canestro e caduta accelerata del pallone. Collaudo secondo TEST.md. |
 | 12/12/2026 05:33 | GPT | v0.17 | **[Richiesta del Founder]** Volti di Gian e Mihalich rivisti in campo e nelle gigantografie; motovedetta di Gian più lenta, con più onde e Gian al timone mentre indica il rivale. **[Decisione del Founder]** Approvata la pubblicazione della v0.17 al posto della v0.16. |
 | 11/12/2026 20:58 | CEO (Grok Bot) | v0.16 | **[Richiesta del Founder]** Aggiunti due fighter: **MIHALICH #19** (Marco Mihalich; speciale «Lancio e Testata», super «RISSOSO» con raffica di pugni) e **GIAN #13** (Gianmario Iadicicco; speciale «Passaggio filtrante» con rimbalzo a terra, super «FACCIAMO UN CONTROLLINO» con la motovedetta della Guardia di Finanza), entrambi con gigantografia nel cut-in della Super. Selezione su due righe (6 + 5) per 11 giocatori. **[Richiesta del Founder]** Chine: pallone della speciale di nuovo ben visibile e pose riportate alla stessa scala e allo stesso volto dell'idle (prima alcune mosse lo facevano più piccolo). Gigantografie di Chine e Melons invariate. Roster a 11, bilanciamento a 11 in §7, collaudo con `progetto/test/tutto.sh`. Foto dei nuovi giocatori NON nel repository. |
 | 11/12/2026 20:20 | CEO (Grok Bot) | v0.15 | Chine ridisegnato sulla foto inviata dal Founder: fisico più asciutto (come Manuel/Melons), volto più somigliante nei 13 sprite in campo e nel foglio sinistro. **[Decisione del Founder]** la gigantografia della Super (Pressing alto) resta quella della v0.14, non va cambiata. Nessuna modifica a mosse, danni o hitbox; metadati di Chine aggiornati in assets/sprites.js. La foto originale NON è nel repository (privacy, repository pubblico). Tolto dal TODO il punto sull'arte di Chine. **[Richiesta del Founder]** Aggiunta la guida ai test `progetto/TEST.md` con gli script in `progetto/test/` (da usare anche da GPT: stesse prove, stessi criteri prima di ogni rilascio). **[Decisione del Founder]** online resta solo l'ultima versione. |
@@ -56,7 +58,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 **PACINOTTI FIGHTERS** è un picchiaduro **uno contro uno** in pixel art, nello stile dei cabinati dei primi anni '90, **pensato per il telefono tenuto in orizzontale** (il PC con la tastiera resta supportato). I lottatori sono **giocatori reali della squadra di basket Pacinotti Mestre**, ritratti con il loro consenso **[Decisione/conferma del Founder: l'11/12/2026 Jurgen ha scritto «Ps ho il consenso di tutti né lo hanno chiesto loro»]**. Il tono è goliardico e affettuoso: è un regalo per la squadra. Le mosse nascono dalle caratteristiche di gioco di ciascuno, trasformate in gesti del basket (tiro, schiacciata, passaggio, palleggio, taglio, stoppata, rimbalzo).
 
-La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **11** (Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian).
+La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **12** (Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil).
 
 ### 2.2 Tecnologia e hosting
 
@@ -70,9 +72,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.17** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v17/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16 e la v0.16 con la v0.17. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 11: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian |
+| Ultimo rilascio | **v0.18** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v18/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17 e la v0.17 con la v0.18. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 12: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -105,13 +107,14 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 23 | CHINE | **CHINE** | Pressione difensiva (dalla v0.13) | 4 | 3 | 3 | 3 | 130 |
 | 19 | Marco Mihalich | **MIHALICH** | Picchiatore, rissoso generoso (dalla v0.16) | 3 | 4 | 3 | 3 | 130 |
 | 13 | Gianmario Iadicicco | **GIAN** | Regista, passaggi filtranti (dalla v0.16) | 4 | 3 | 4 | 2 | 120 |
+| 22 | PHIL | **PHIL** | Tiratore (dalla v0.18) | 4 | 3 | 4 | 3 | 130 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
 - **MELONS**: nel piano era scritto «MELLONS»; **[Decisione del Founder]** «Chiamalo melons» (con una sola L).
 - Alcune statistiche nel gioco differiscono dal piano v0.2 (es. Jurgi Por 5 → 4 nel gioco, AB Por 2 → 3 nel gioco): valgono quelle del gioco.
 
-### 3.1 Mosse per personaggio (stato aggiornato alla v0.16)
+### 3.1 Mosse per personaggio (v0.18)
 
 **JURGI (#8)**
 - Attacco base: «Braccio Lungo».
@@ -189,6 +192,13 @@ Note sui nomi:
 - SPECIALE: **Passaggio filtrante** – passaggio a due mani che rimbalza una volta a terra e colpisce l'avversario (10 danni base, parabile). Barra comune +22% / −15%.
 - SUPER: **FACCIAMO UN CONTROLLINO** – gigantografia con il nome della mossa, poi la motovedetta grigia della Guardia di Finanza con fascia verde-gialla, scritta leggibile e creste di schiuma. Da v0.17 Gian sale alla guida e indica l'avversario; la barca avanza a 5,4 unità per fotogramma invece di 9 (−40%). Il colpo è singolo e non parabile (24 danni base, 25 effettivi nel collaudo); resta schivabile saltando.
 - **[Richiesta del Founder]** gigantografia nella Super per entrambi.
+
+---
+
+**PHIL (#22, dalla v0.18)**
+- Attacchi normali, salto, parate e guardie come nel resto del roster, con pose dedicate.
+- SPECIALE: **Doppia Tripla a Sorpresa**. Teletrasporto dietro al rivale, a 71 unità se c'è spazio, con arrivo più vicino o dall'altro lato in un angolo stretto per non uscire dal campo. Due mini-triple parabili da 5 danni base. Cooldown 4 secondi di azione (240 fotogrammi), con conto alla rovescia sul pulsante touch; barra comune +22/−15.
+- SUPER: **Fadeaway da Tre**. Gigantografia di Phil, salto con tiro all'indietro, canestro che si materializza sopra il rivale, parabola e passaggio nella retina, poi il pallone scende in verticale a 28 unità per fotogramma. Un solo colpo (24 danni base; 25 misurati in prova), consuma barra piena.
 
 ---
 
@@ -360,7 +370,8 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | #19 | 11/12/2026 *(da completare alla pubblicazione)* |
 | v0.15 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/ | #20 | 11/12/2026 *(da completare alla pubblicazione)* |
 | v0.16 | Rimossa dal sito con la v0.17 | #21 | 11/12/2026 |
-| v0.17 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v17/ | Commit di pubblicazione con questo diario | 12/12/2026 |
+| v0.17 | Rimossa dal sito con la v0.18 | `9bb537b` | 12/12/2026 |
+| v0.18 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v18/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -510,6 +521,13 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - **Bilanciamento rapido:** 4.400 partite per difficoltà; a medio dal 44,4% al 55,9% (Gian 55,9%, Mihalich 52,4%), nessun errore o timeout. A facile e difficile rimangono personaggi fuori dalla fascia 42–58%.
 - **[Decisione del Founder]** Rilasciata la v0.17 in sostituzione della v0.16, conservata nella cronologia Git.
 
+### v0.18 – Phil #22
+
+- **Arte:** due fogli di gioco per le direzioni, dieci pose standard e due pose di tiro, ritratto 640×360. Foto di riferimento non inclusa. Sprite degli altri invariati.
+- **Mosse:** vedi §3.1. Scheda #22 nella seconda riga del roster; i controlli restano quelli comuni.
+- **Collaudo:** statico e arte senza errori; fumo 67/67, parità 409/409, regressione completa 103/103. Verificati teletrasporto nelle due direzioni, entrambe le mini-triple (parabili), ricarica 240 fotogrammi, cut-in, tabellone, passaggio nella retina e caduta accelerata con un solo impatto (25 danni in prova). Bilanciamento: 22.440 incontri per livello, Phil 49,6% a medio; tutti tra 45,5% e 55,7%; nessun errore o timeout.
+- **Non verificato:** telefono fisico.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -575,6 +593,21 @@ Note:
 | v0.5 | Difficile | 39,2 | 73,8 | 44,4 | 65,0 | 27,7 |
 
 A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a facile e molto forte a difficile). Per v0.6 e v0.7 questi livelli **non sono stati misurati**.
+
+---
+
+**Bilanciamento a 12, v0.18** (22.440 incontri CPU per livello, 170 per coppia ordinata):
+
+| Versione | Partite | Jurgi | Brollo | AB | Sponchia | Bozzo | Melons | GU | Marcy | Chine | Mihalich | Gian | Phil |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v0.18 facile | 22440 | 56,3 | 22,7 | 43,6 | 49,2 | 55,5 | 74,1 | 58,8 | 55,2 | 36 | 60,3 | 45,8 | 42,6 |
+| v0.18 medio | 22440 | 50,8 | 50,8 | 48 | 45,7 | 45,5 | 49,4 | 49 | 53,2 | 49,6 | 52,6 | 55,7 | 49,6 |
+| v0.18 difficile | 22440 | 40,9 | 70,7 | 50,2 | 45,7 | 41,7 | 88 | 50,5 | 27,4 | 45,6 | 33,4 | 47,6 | 58,5 |
+
+Livello medio, fascia 42-58%: tutti dentro
+Livello facile, fuori 42-58%: brollo 22.7, melons 74.1, gu 58.8, chine 36, mihalich 60.3
+Livello difficile, fuori 42-58%: jurgi 40.9, brollo 70.7, bozzo 41.7, melons 88, marcy 27.4, mihalich 33.4, phil 58.5
+Errori/timeout: 0
 
 ---
 
