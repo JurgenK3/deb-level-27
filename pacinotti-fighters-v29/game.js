@@ -18,7 +18,7 @@
 'use strict';
 
 // ---------------------------------------------------------------- costanti
-var VERSION = 'v0.28';
+var VERSION = 'v0.29';
 var LW = 384, LH = 216;           // risoluzione logica minima
 var ARENA_W = 520;                // larghezza della palestra
 var STEP = 1000 / 60;             // passo fisso 60 fps
@@ -217,11 +217,12 @@ var BG = null, BGH = 260;
 var FIELDS = [
   { id: 'palazzetto', name: 'PALAZZETTO' },
   { id: 'isola', name: 'ISOLA TROPICALE' }, { id: 'vulcano', name: 'VULCANO' }, { id: 'luna', name: 'LUNA' },
-  { id: 'ghiacciaio', name: 'GHIACCIAIO' }, { id: 'venezia', name: 'VENEZIA' }
+  { id: 'ghiacciaio', name: 'GHIACCIAIO' }, { id: 'venezia', name: 'VENEZIA' },
+  { id: 'barPaolo', name: 'BAR DEI CINESI DA PAOLO' }
 ];
 function loadField(i) {
-  var F = FIELDS[i], src = (window.PF_CAMPI || {})[F.id];
-  if (i === 0 || F.img || !src) return;
+  var F=FIELDS[i];if(i===0||!F||F.img)return;
+  var src=(window.PF_CAMPI||{})[F.id];if(!src)return;
   F.img = new Image();
   F.img.onload = function () { F.ready = true; };
   F.img.onerror = function () { F.failed = true; console.warn('Sfondo campo mancante: ' + F.id); };
@@ -232,6 +233,7 @@ function fieldOk(i) { return i === 0 || !!(FIELDS[i] && FIELDS[i].ready); }
 // sfondo a tutta altezza: i piedi (GROUND) cadono nel parquet dell'immagine (circa a meta' della fascia del parquet, che occupa il 26% in basso)
 function drawFieldBG(F, cam) {
   var Hd = 236, Wd = Math.max(500, VW + 8), top = GROUND + 22 - Hd, im = F.img;
+  if(F.id==='barPaolo'){Hd=218;Wd=VW;top=GROUND+22-Hd;}
   var off = VW >= ARENA_W ? -(Wd - VW) / 2 : -(Wd - VW) * (cam / (ARENA_W - VW));
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   if (top > 0) ctx.drawImage(im, 0, 0, im.width, 3, 0, 0, VW, top + 1);   // sopra l'immagine: prolunga la prima riga (cielo)
@@ -575,6 +577,7 @@ function vibe(ms) { if (isTouch && tapped && !AUTO && navigator.vibrate) try { n
 // ---------------------------------------------------------------- stato di gioco
 var game = {
   screen: 'title', level: 1, sel: 0, p1: 0, p2: 1, t: 0,
+  mode:'free', titleMode:0, arcade:null,
   fighters: [], projs: [], fx: [], round: 1, wins: [0, 0], timer: 99, phase: 'intro', phaseT: 0,
   hitstop: 0, shake: 0, cam: 0, banner: null, superFreeze: 0, result: null, menuSel: 0, matches: 0,
   field: 0, fieldSel: 0, cutin: null, flash: 0,
@@ -2392,7 +2395,8 @@ function updateFight() {
       if (game.wins[0] >= 2 || game.wins[1] >= 2 || game.round >= 5) {
         var p1won = game.wins[0] > game.wins[1];
         game.result = { win: p1won, winner: p1won ? game.p1 : game.p2, loser: p1won ? game.p2 : game.p1 };
-        game.screen = 'result'; game.menuSel = 0; game.t = 0; sfx(p1won ? 'win' : 'ko');
+        game.screen = 'result'; game.menuSel = 0; game.t = 0;
+        recordArcadeResult(p1won); sfx(p1won ? 'win' : 'ko');
         if (!game.quiet) console.log('PF_MATCH_END ' + JSON.stringify({ wins: game.wins, p1: CHARS[game.p1].id, p2: CHARS[game.p2].id }));
         return;
       }
@@ -2429,18 +2433,74 @@ function updateFight() {
 }
 
 // ---------------------------------------------------------------- menu
-var BTN = []; // pulsanti menu correnti in coordinate logiche
+var BTN = [], buttonScreen = null; // pulsanti menu correnti in coordinate logiche
 function menuTap(lx, ly) {
+  if (buttonScreen !== game.screen) return;
   for (var i = 0; i < BTN.length; i++) { var b = BTN[i];
     if (lx >= b.x && lx <= b.x + b.w && ly >= b.y && ly <= b.y + b.h) { b.fn(); return; } }
   if (game.screen === 'vs') game.vsT = 999;
 }
-function goSelect() { game.screen = 'select'; game.t = 0; loadFields(); }
-function confirmSelect() {
-  game.p1 = game.sel;
-  var opts = CHARS.map(function (c, i) { return i; }).filter(function (i) { return i !== game.sel; });
-  game.p2 = opts[(Math.random() * opts.length) | 0];
-  game.screen = 'field'; game.t = 0; loadFields();          // v0.3: dopo il personaggio si sceglie il campo
+var ARCADE_N=7;
+function shuffled(list){
+  for(var i=list.length-1;i>0;i--){
+    var j=(Math.random()*(i+1))|0,t=list[i];list[i]=list[j];list[j]=t;
+  }
+  return list;
+}
+function showModeSelect(mode){
+  game.mode=mode;game.arcade=null;game.titleMode=mode==='arcade'?1:0;
+  game.screen='select';game.result=null;game.t=0;loadFields();
+}
+function goSelect(){showModeSelect('free');}
+function startArcadeSelect(){showModeSelect('arcade');}
+function titleMenu(){
+  game.screen='title';game.arcade=null;game.mode='free';game.result=null;game.t=0;game.menuSel=0;
+}
+function confirmSelect(){
+  if(game.screen!=='select')return;
+  game.p1=game.sel;
+  if(game.mode==='arcade'){
+    var others=CHARS.map(function(c,i){return i;}).filter(function(i){return i!==game.p1;});
+    var floors=FIELDS.map(function(f,i){return i;});
+    game.arcade={player:game.p1,opponents:shuffled(others).slice(0,ARCADE_N),stages:shuffled(floors).slice(0,ARCADE_N),
+      step:0,cleared:0,retries:0,level:game.level};
+    queueArcadeFight();return;
+  }
+  game.sel=game.p2===game.p1?(game.p1+1)%CHARS.length:game.p2;
+  game.screen='opponent';game.t=0;
+}
+function confirmOpponent(){
+  if(game.screen!=='opponent')return;
+  game.p2=game.sel;game.screen='field';game.t=0;loadFields();
+}
+function chooseCurrent(){
+  if(game.screen==='opponent')confirmOpponent();else if(game.screen==='select')confirmSelect();
+}
+function selectTile(i){
+  if(game.sel===i&&isTouch){chooseCurrent();return;}
+  game.sel=i;
+}
+function backFromRoster(){
+  if(game.screen==='opponent'){game.screen='select';game.sel=game.p1;game.t=0;}
+  else titleMenu();
+}
+function queueArcadeFight(){
+  var a=game.arcade;
+  if(!a||a.step<0||a.step>=a.opponents.length)return;
+  game.p1=a.player;game.p2=a.opponents[a.step];game.field=a.stages[a.step];game.level=a.level;
+  game.result=null;game.screen='vs';game.vsT=0;game.t=0;loadField(game.field);
+}
+function recordArcadeResult(won){
+  var a=game.arcade;
+  if(AUTO||game.mode!=='arcade'||!a||!won)return;
+  a.cleared=Math.max(a.cleared,a.step+1);
+  if(a.cleared===ARCADE_N){game.screen='cup';game.t=0;}
+}
+function arcadeNext(){
+  if(game.screen!=='result'||!game.arcade||!game.result)return;
+  if(game.result.win)game.arcade.step++;
+  else game.arcade.retries++;
+  queueArcadeFight();
 }
 function confirmField() {
   var n = FIELDS.length;
@@ -2459,14 +2519,15 @@ function handleMenuKeys() {
   var ok = k === 'Enter' || k === 'Space' || k === 'KeyA' || k === 'KeyJ';
   if (game.screen === 'title') {
     if (k === 'ArrowLeft' || k === 'ArrowRight') game.level = (game.level + (k === 'ArrowRight' ? 1 : 2)) % 3;
-    if (ok) goSelect();
-  } else if (game.screen === 'select') {
+    if(k==='ArrowUp'||k==='ArrowDown')game.titleMode=1-game.titleMode;
+    if(ok){if(game.titleMode===1)startArcadeSelect();else goSelect();}
+  } else if (game.screen === 'select'||game.screen==='opponent') {
     if (k === 'ArrowLeft') game.sel = (game.sel + CHARS.length - 1) % CHARS.length;
     if (k === 'ArrowRight') game.sel = (game.sel + 1) % CHARS.length;
     if (CHARS.length > 9 && k === 'ArrowDown' && game.sel < SEL_ROW) game.sel = Math.min(CHARS.length - 1, game.sel + SEL_ROW);
     if (CHARS.length > 9 && k === 'ArrowUp' && game.sel >= SEL_ROW) game.sel -= SEL_ROW;
-    if (ok) confirmSelect();
-    if (k === 'Escape') game.screen = 'title';
+    if (ok) chooseCurrent();
+    if (k === 'Escape') backFromRoster();
   } else if (game.screen === 'field') {
     var nn = FIELDS.length + 1;
     if (k === 'ArrowLeft') game.fieldSel = (game.fieldSel + nn - 1) % nn;
@@ -2474,13 +2535,15 @@ function handleMenuKeys() {
     if (k === 'ArrowDown') game.fieldSel = Math.min(nn - 1, game.fieldSel + 4);
     if (k === 'ArrowUp') game.fieldSel = Math.max(0, game.fieldSel - 4);
     if (ok) confirmField();
-    if (k === 'Escape') game.screen = 'select';
+    if (k === 'Escape') {game.screen='opponent';game.sel=game.p2;game.t=0;}
   } else if (game.screen === 'vs') { if (ok) game.vsT = 999; }
   else if (game.screen === 'result') {
-    if (k === 'ArrowLeft' || k === 'ArrowUp') game.menuSel = (game.menuSel + 2) % 3;
-    if (k === 'ArrowRight' || k === 'ArrowDown') game.menuSel = (game.menuSel + 1) % 3;
-    if (ok) [startMatch, goSelect, function () { game.screen = 'title'; }][game.menuSel]();
-  }
+    var arc=game.mode==='arcade'&&game.arcade,acts=arc?[arcadeNext,titleMenu]:[startMatch,goSelect,titleMenu];
+    if(k==='ArrowLeft'||k==='ArrowUp')game.menuSel=(game.menuSel+acts.length-1)%acts.length;
+    if(k==='ArrowRight'||k==='ArrowDown')game.menuSel=(game.menuSel+1)%acts.length;
+    if(ok)acts[game.menuSel]();
+    if(k==='Escape')titleMenu();
+  } else if(game.screen==='cup'&&(ok||k==='Escape'))titleMenu();
 }
 
 function update() {
@@ -3029,7 +3092,7 @@ function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.a
 function hexA(h, a) { var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
 
 function button(label, x, y, w, h, fn, hot) {
-  BTN.push({ x: x, y: y, w: w, h: h, fn: fn });
+  BTN.push({ x: x, y: y, w: w, h: h, fn: fn, label:label });
   ctx.fillStyle = hot ? '#ffd23f' : 'rgba(20,28,70,0.92)'; ctx.fillRect(x, y, w, h);
   ctx.strokeStyle = hot ? '#fff' : '#ffd23f'; ctx.lineWidth = 1.5; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   txt(label, x + w / 2, y + h / 2 + 0.5, Math.min(11, h * 0.5), hot ? '#111' : '#fff', 'center', false);
@@ -3098,21 +3161,22 @@ function drawTitle() {
   }
   BTN = [];
   var bw = 120, bx = VW / 2 - bw / 2, by = y + 66;
-  button('GIOCA', bx, by, bw, 20, goSelect, t % 40 < 26);
-  button('CPU: ' + LEVELS[game.level].name, bx, by + 25, bw, 17, function () { game.level = (game.level + 1) % 3; });
-  if (document.documentElement.requestFullscreen) button(document.fullscreenElement ? 'ESCI DA SCHERMO INTERO' : 'SCHERMO INTERO', bx, by + 46, bw, 15, toggleFull);
+  button('SFIDA LIBERA',bx,by,bw,20,goSelect,game.titleMode===0);
+  button('ARCADE',bx,by+23,bw,19,startArcadeSelect,game.titleMode===1);
+  button('CPU: '+LEVELS[game.level].name,bx,by+45,bw,15,function(){game.level=(game.level+1)%3;});
+  if(document.documentElement.requestFullscreen)button(document.fullscreenElement?'ESCI SCHERMO INTERO':'SCHERMO INTERO',bx,by+63,bw,15,toggleFull);
   if (!isTouch) txt('Frecce muovi (indietro = guardia, giù = abbassati) · A = A · S = B · D speciale · F super · M musica · N muto', VW / 2, VH - 8, 6, '#ccc');
 }
 function drawSelect() {
   drawBG((ARENA_W - VW) / 2, true);
   ctx.fillStyle = 'rgba(8,10,30,0.75)'; ctx.fillRect(0, 0, VW, VH);
   BTN = [];
-  txt('SCEGLI IL TUO GIOCATORE', VW / 2, 14, 12, '#ffd23f');
+  txt(game.screen==='opponent'?'SCEGLI L’AVVERSARIO':game.mode==='arcade'?'ARCADE · SCEGLI IL TUO GIOCATORE':'SCEGLI IL TUO GIOCATORE',VW/2,13,11,'#ffd23f');
   var n = CHARS.length, gap = 5, cw = Math.min(88, (VW - 16 - gap * (n - 1)) / n), chh = Math.min(132, VH - 86), x0 = VW / 2 - (cw * n + gap * (n - 1)) / 2, y0 = 28;
   if (n > 9) return drawSelect2(n);
   for (var i = 0; i < n; i++) (function (i) {
     var c = CHARS[i], x = x0 + i * (cw + gap), on = game.sel === i;
-    BTN.push({ x: x, y: y0, w: cw, h: chh, fn: function () { if (game.sel === i && isTouch) confirmSelect(); game.sel = i; } });
+    BTN.push({ x: x, y: y0, w: cw, h: chh, fn: function () {selectTile(i);} });
     ctx.fillStyle = on ? '#2a3f9a' : '#161d44'; ctx.fillRect(x, y0, cw, chh);
     ctx.strokeStyle = on ? (game.t % 20 < 12 ? '#ffd23f' : '#fff') : '#3a4580'; ctx.lineWidth = on ? 2 : 1; ctx.strokeRect(x + 0.5, y0 + 0.5, cw - 1, chh - 1);
     var ph = chh * 0.42; ctx.fillStyle = '#0c1130'; ctx.fillRect(x + 3, y0 + 3, cw - 6, ph);
@@ -3131,7 +3195,7 @@ function drawSelect() {
   txt('SPECIALE: ' + c.mv.spc, VW / 2, y0 + chh + 8, 7, '#fff');
   txt('SUPER: ' + c.mv.sup.toUpperCase(), VW / 2, y0 + chh + 17, 7, '#38d0ff');
   txt(c.mv.supD, VW / 2, y0 + chh + 25, 6, '#ccc', 'center', false);
-  button('SCEGLI ' + c.name, VW / 2 - 60, VH - 22, 120, 17, confirmSelect, true);
+  button('SCEGLI ' + c.name, VW / 2 - 60, VH - 22, 120, 17, chooseCurrent, true);
 }
 // Due righe bilanciate per conservare tessere grandi anche con tredici fighter.
 var SEL_ROW = Math.ceil(CHARS.length / 2);
@@ -3141,7 +3205,7 @@ function drawSelect2(n) {
   for (var i = 0; i < n; i++) (function (i) {
     var row = (i / SEL_ROW) | 0, inRow = Math.min(SEL_ROW, n - row * SEL_ROW), col = i - row * SEL_ROW;
     var x = VW / 2 - (inRow * cw + (inRow - 1) * gap) / 2 + col * (cw + gap), y = y0 + row * (chh + gap), c = CHARS[i], on = game.sel === i;
-    BTN.push({ x: x, y: y, w: cw, h: chh, fn: function () { if (game.sel === i && isTouch) confirmSelect(); game.sel = i; } });
+    BTN.push({ x: x, y: y, w: cw, h: chh, fn: function () {selectTile(i);} });
     ctx.fillStyle = on ? '#2a3f9a' : '#161d44'; ctx.fillRect(x, y, cw, chh);
     ctx.strokeStyle = on ? (game.t % 20 < 12 ? '#ffd23f' : '#fff') : '#3a4580'; ctx.lineWidth = on ? 2 : 1; ctx.strokeRect(x + 0.5, y + 0.5, cw - 1, chh - 1);
     var ph = chh - 23; ctx.fillStyle = '#0c1130'; ctx.fillRect(x + 3, y + 3, cw - 6, ph);
@@ -3156,7 +3220,8 @@ function drawSelect2(n) {
     for (var q = 0; q < 5; q++) { ctx.fillStyle = q < s[1] ? '#ffd23f' : '#333a60'; ctx.fillRect(xx + 15 + q * 7, yb - 2, 5.5, 4); } });
   txt('SPECIALE: ' + c.mv.spc + '   ·   SUPER: ' + c.mv.sup.toUpperCase(), VW / 2, yb + 10, 7, '#38d0ff');
   txt(c.mv.supD, VW / 2, yb + 19, 6, '#ccc', 'center', false);
-  button('SCEGLI ' + c.name, VW / 2 - 60, VH - 22, 120, 17, confirmSelect, true);
+  button('SCEGLI ' + c.name, VW / 2 - 60, VH - 22, 120, 17, chooseCurrent, true);
+  button('INDIETRO',6,VH-21,60,15,backFromRoster,false);
 }
 function drawFieldSelect() {
   drawBG((ARENA_W - VW) / 2, true);
@@ -3177,9 +3242,10 @@ function drawFieldSelect() {
     }
     ctx.strokeStyle = on ? (game.t % 20 < 12 ? '#ffd23f' : '#fff') : '#3a4580'; ctx.lineWidth = on ? 2.5 : 1; ctx.strokeRect(x + 0.5, y + 0.5, tw - 1, th - 1);
     var nm = i < FIELDS.length ? FIELDS[i].name : 'CASUALE';
-    txt(nm, x + tw / 2, y + th + 8, nm.length > 12 ? 6 : 7.5, on ? '#ffd23f' : '#cfd6ff', 'center', false);
+    txt(nm,x+tw/2,y+th+8,Math.min(nm.length>12?6.7:7.5,(tw-4)/(nm.length*.61)), on ? '#ffd23f' : '#cfd6ff', 'center', false);
   })(i);
-  button(game.fieldSel >= FIELDS.length ? 'GIOCA (CAMPO A SORTE)' : 'GIOCA SU ' + FIELDS[game.fieldSel].name, VW / 2 - 80, VH - 22, 160, 17, confirmField, true);
+  button(game.fieldSel>=FIELDS.length?'GIOCA (CAMPO A SORTE)':'GIOCA SU '+FIELDS[game.fieldSel].name,VW/2-108,VH-22,216,17,confirmField,true);
+  button('INDIETRO',6,VH-21,60,15,function(){game.screen='opponent';game.sel=game.p2;game.t=0;},false);
 }
 function drawVS() {
   drawBG((ARENA_W - VW) / 2);
@@ -3188,6 +3254,7 @@ function drawVS() {
   drawSprite(a.id, 'idle', VW / 2 - 90 * t - 10, VH - 30, 1, { sc: 1.1 });
   drawSprite(b.id, 'idle', VW / 2 + 90 * t + 10, VH - 30, -1, { sc: 1.1 });
   txt('VS', VW / 2, VH / 2 - 10, 34, '#ff5a3a', 'center', '#fff');
+  if(game.mode==='arcade'&&game.arcade)txt('ARCADE · INCONTRO '+(game.arcade.step+1)+' / '+ARCADE_N,VW/2,54,10,'#ffd23f');
   txt(a.name, VW / 2 - 90, 22, 14, '#ffd23f'); txt(b.name, VW / 2 + 90, 22, 14, '#ffd23f');
   txt('CPU ' + LEVELS[game.level].name, VW / 2 + 90, 36, 8, '#9fd8ff');
   txt('CAMPO: ' + FIELDS[game.field].name, VW / 2, VH - 6, 8, '#9fd8ff');
@@ -3706,6 +3773,40 @@ function drawCutin() {
   }
   ctx.restore();
 }
+function drawArcadeMarkers(y){
+  var a=game.arcade;
+  for(var i=0;i<ARCADE_N;i++){
+    var x=VW/2+(i-(ARCADE_N-1)/2)*23;
+    ctx.fillStyle=i<a.cleared?'#ffd953':i===a.step?'#406fd1':'#2e3659';
+    ctx.strokeStyle=i===a.step?'#fff2bc':'#7581a5';ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.arc(x,y,8,0,6.283);ctx.fill();ctx.stroke();
+    txt(String(i+1),x,y+.2,8,i<a.cleared?'#3e2830':'#fff','center',false);
+  }
+}
+function drawSilverCup(){
+  var a=game.arcade;
+  drawBG((ARENA_W-VW)/2);ctx.fillStyle='rgba(9,14,35,.88)';ctx.fillRect(0,0,VW,VH);BTN=[];
+  var now=game.t;
+  for(var i=0;i<38;i++){
+    var x=(i*83+Math.sin(i*.48)*20+VW)%VW,y=(i*37+now*(.35+i%4*.18))%VH;
+    ctx.globalAlpha=.57;ctx.fillStyle=['#ffd956','#4bd5ea','#ff736c','#eef5ff'][i%4];ctx.fillRect(x,y,2.5+(i%3),3+(i%4));
+  }
+  ctx.globalAlpha=1;ctx.save();ctx.translate(VW/2,VH*.45);
+  var glow=ctx.createRadialGradient(0,-5,7,0,-5,81);glow.addColorStop(0,'rgba(120,200,247,.35)');glow.addColorStop(1,'rgba(30,63,104,0)');
+  ctx.fillStyle=glow;ctx.fillRect(-81,-87,162,162);
+  var g=ctx.createLinearGradient(-30,0,29,3);g.addColorStop(0,'#819eb4');g.addColorStop(.38,'#f5fbff');g.addColorStop(.76,'#a3c0d5');g.addColorStop(1,'#e7eff8');
+  ctx.strokeStyle='#7c93ae';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-22,-15);ctx.lineTo(-40,-15);ctx.quadraticCurveTo(-42,5,-18,9);
+  ctx.moveTo(22,-15);ctx.lineTo(40,-15);ctx.quadraticCurveTo(42,5,18,9);ctx.stroke();
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-28,-22);ctx.lineTo(28,-22);ctx.quadraticCurveTo(25,12,5,16);
+  ctx.lineTo(5,29);ctx.lineTo(20,29);ctx.lineTo(20,36);ctx.lineTo(-20,36);ctx.lineTo(-20,29);ctx.lineTo(-5,29);ctx.lineTo(-5,16);ctx.quadraticCurveTo(-25,12,-28,-22);ctx.fill();ctx.stroke();
+  txt('CSI',0,-6,12,'#233859','center',false);ctx.restore();
+  txt('HAI VINTO LA COPPA!',VW/2,24,17,'#ffdf76');
+  txt('CAMPIONATO CSI SILVER',VW/2,VH*.69,13,'#ddf0ff');
+  txt(CHARS[a.player].name+' · 7 SU 7',VW/2,VH*.77,9,'#ffd23f');
+  drawSprite(CHARS[a.player].id,'idle',VW/2-115,VH-25,1,{sc:.93});
+  drawArcadeMarkers(VH*.84);
+  button('TORNA AL TITOLO',VW/2-70,VH-22,140,17,titleMenu,true);
+}
 function drawResult() {
   drawBG((ARENA_W - VW) / 2);
   ctx.fillStyle = 'rgba(8,10,30,0.6)'; ctx.fillRect(0, 0, VW, VH); BTN = [];
@@ -3714,24 +3815,33 @@ function drawResult() {
   txt(w.name + ' VINCE ' + Math.max(game.wins[0], game.wins[1]) + '-' + Math.min(game.wins[0], game.wins[1]), VW / 2, 54, 10, '#fff');
   drawSprite(w.id, (Math.floor(game.t / 20) % 2) ? 'special' : 'idle', VW / 2 - 90, VH - 24, 1, { sc: 1 });
   drawSprite(l.id, 'ko', VW / 2 + 100, VH - 24, -1, { sc: 1 });
-  var bw = 110, bx = VW / 2 - bw / 2, by = 72;
-  button('RIVINCITA', bx, by, bw, 20, startMatch, game.menuSel === 0);
-  button('CAMBIA GIOCATORE', bx, by + 25, bw, 17, goSelect, game.menuSel === 1);
-  button('TITOLO', bx, by + 47, bw, 15, function () { game.screen = 'title'; }, game.menuSel === 2);
+  if(game.mode==='arcade'&&game.arcade){
+    var a=game.arcade;txt('ARCADE · '+a.cleared+' / '+ARCADE_N+' VINTI',VW/2,75,11,'#ffd23f');
+    drawArcadeMarkers(93);
+    button(r.win?'PROSSIMO AVVERSARIO':'RIPROVA QUESTO INCONTRO',VW/2-93,108,186,20,arcadeNext,game.menuSel===0);
+    button('TITOLO',VW/2-54,134,108,15,titleMenu,game.menuSel===1);
+  }else{
+    var bw=128,bx=VW/2-bw/2,by=72;
+    button('RIVINCITA',bx,by,bw,20,startMatch,game.menuSel===0);
+    button('CAMBIA SFIDA',bx,by+25,bw,17,goSelect,game.menuSel===1);
+    button('TITOLO',bx,by+47,bw,15,titleMenu,game.menuSel===2);
+  }
 }
 
 function render() {
+  buttonScreen = game.screen;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = '#0b0f24'; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(S, 0, 0, S, 0, 0);
   ctx.imageSmoothingEnabled = false;
   if (game.screen === 'title') drawTitle();
-  else if (game.screen === 'select') drawSelect();
+  else if (game.screen === 'select'||game.screen==='opponent') drawSelect();
   else if (game.screen === 'field') drawFieldSelect();
   else if (game.screen === 'vs') drawVS();
   else if (game.screen === 'fight') { BTN = []; drawFight(); }
   else if (game.screen === 'result') drawResult();
+  else if (game.screen === 'cup') drawSilverCup();
   drawAudioButtons();
   if (!game.cutin) drawTouchControls();   // v0.14: nessun pulsante touch durante i cut-in delle super (tutti e 9)
 }
@@ -3751,7 +3861,7 @@ window.addEventListener('error', function (e) { PF.errors.push(String(e.message)
 // ---- ganci per i test automatici (non usati nel gioco)
 PF.BIG_R = BIG_R; PF.FACES = FACES; PF.frameOf = frameOf; PF.CTRL = CTRL; PF.FIELDS = FIELDS; PF.fieldOk = fieldOk;
 PF.setField = function (i) { game.field = i; loadField(i); };
-PF.menuButtons = function () { return BTN.map(function (b) { return { x: (b.x + b.w / 2) * S / DPR, y: (b.y + b.h / 2) * S / DPR, w: b.w * S / DPR, h: b.h * S / DPR }; }); };
+PF.menuButtons = function () { return BTN.map(function (b) { return { x: (b.x + b.w / 2) * S / DPR, y: (b.y + b.h / 2) * S / DPR, w: b.w * S / DPR, h: b.h * S / DPR, label:b.label||null }; }); };
 PF.step = function (n) { var p = PF.paused; PF.paused = false; PF.pauseWhen = null; for (var i = 0; i < (n || 1); i++) update(); PF.paused = p; };   // solo test: avanza di n passi a gioco fermo
 PF.confirmField = confirmField; PF.confirmSelect = confirmSelect; PF.loadFields = loadFields;
 PF.view = function () { return { S: S, DPR: DPR, GROUND: GROUND, VW: VW, VH: VH, cam: game.cam }; };

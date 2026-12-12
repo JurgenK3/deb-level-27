@@ -103,12 +103,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const sup = await pg.evaluate(() => PF.CHARS.find(c => c.id === 'sponchia').mv);
     check('selezione: Sponchia mostra «Sguardo Seducente»', /sguardo seducente/i.test(sup.sup) && !/bacio volante/i.test(sup.sup) && /gigantografia/i.test(sup.supD), sup);
     await pg.keyboard.press('Enter'); await pg.waitForTimeout(300);
+    if (await pg.evaluate(() => PF.game.screen) === 'opponent') {
+      await pg.keyboard.press('Enter'); await pg.waitForTimeout(300);
+    }
     check('dopo il personaggio compare la scelta del campo', await pg.evaluate(() => PF.game.screen) === 'field');
     await pg.waitForFunction(() => PF.FIELDS.slice(1).every(f => f.ready), null, { timeout: 8000 });
     await pg.waitForTimeout(300);
     await pg.screenshot({ path: SHOT + '/03-scelta-campo-telefono.png' });
     const nTiles = await pg.evaluate(() => PF.menuButtons().length);
-    check('scelta campo: 6 campi + Casuale + pulsante GIOCA', nTiles === 8, nTiles);
+    const fieldMenuExpected = await pg.evaluate(() => PF.FIELDS.length + (PF.FIELDS.some(f => f.id === 'barPaolo') ? 3 : 2));
+    check('scelta campo: arene + Casuale e pulsanti', nTiles === fieldMenuExpected, nTiles);
     // tocco su Vulcano (1a volta seleziona, 2a conferma)
     const mb = await pg.evaluate(() => PF.menuButtons());
     await pg.touchscreen.tap(mb[2].x, mb[2].y - 5); await pg.waitForTimeout(250);
@@ -146,11 +150,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const press = async (code, ms = 70) => { await pg.keyboard.down(code); await sleep(ms); await pg.keyboard.up(code); };
     await pg.keyboard.press('Enter'); await sleep(200);
     await pg.keyboard.press('Enter'); await sleep(200);            // personaggio -> campo
+    if (await pg.evaluate(() => PF.game.screen) === 'opponent') {
+      await pg.keyboard.press('Enter'); await sleep(200);
+    }
     check('PC: Invio sul personaggio apre la scelta del campo', await pg.evaluate(() => PF.game.screen) === 'field');
     for (let q = 0; q < 3; q++) { await pg.keyboard.press('ArrowRight'); await sleep(80); }
     check('PC: frecce scorrono i campi', await pg.evaluate(() => PF.game.fieldSel) === 3);
     await pg.keyboard.press('ArrowDown'); await sleep(100);
-    check('PC: giu\' porta a «Casuale» o alla riga sotto', await pg.evaluate(() => PF.game.fieldSel) === 6);
+    check('PC: giu\' porta a «Casuale» o alla riga sotto', await pg.evaluate(() => PF.game.fieldSel === PF.FIELDS.length));
     await pg.screenshot({ path: SHOT + '/06-scelta-campo-casuale-pc.png' });
     await pg.keyboard.press('Enter'); await sleep(200);
     const fld = await pg.evaluate(() => ({ s: PF.game.screen, f: PF.game.field, n: PF.FIELDS.length }));
