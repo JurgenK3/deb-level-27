@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 18:09 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: rilascio v0.13, con 9 personaggi giocabili; v0.12 e versioni precedenti ancora disponibili (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 20:00 (ora di Santo Domingo, UTC-4). Autore: CEO (Grok Bot).*
+*Stato: rilascio v0.14, con 9 personaggi giocabili; online solo l'ultima versione (le v0.7–v0.12 sono state tolte dal sito, restano nella cronologia git) (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 20:00 | CEO (Grok Bot) | v0.14 | Collaudo della v0.13 (9 personaggi, prima misura completa del bilanciamento) e rilascio v0.14: Chine non era giocabile (3,4% di vittorie) e Marcy troppo forte (70,7%), Bozzo oltre il 60%. Riequilibrati Chine, Marcy e Bozzo; nessun pulsante touch durante i cut-in di tutte le Super. Tabella di bilanciamento a 9 in §7. Corretto il diario (§2.1, §2.3, §3.1, §6, §7, §8). **[Decisione del Founder]** versioni v0.7–v0.12 tolte dal sito. Arte invariata (stessi file della v0.13). |
 | 11/12/2026 18:09 | GPT | v0.13 | Rifinite entrambe le mosse di Marcy e aggiunto Chine #23: Palleggio e Spallata e Pressing alto. Parità dei comandi verificata su tutto il roster. |
 | 11/12/2026 17:56 | GPT | v0.12 | Aggiunto Marcy #11 (vice capitano), ottavo fighter, con Doppia Stampellata e Schema del Vice; test di parità su tutto il roster. |
 | 11/12/2026 17:49 | GPT | v0.10–v0.11 | Registrati link, commit e verifiche della v0.10 (Bozzo e AB) e della v0.11 (Colpo visionario, ritratto di Brollo rifinito). Nessuna modifica al codice del gioco. |
@@ -52,7 +53,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 **PACINOTTI FIGHTERS** è un picchiaduro **uno contro uno** in pixel art, nello stile dei cabinati dei primi anni '90, **pensato per il telefono tenuto in orizzontale** (il PC con la tastiera resta supportato). I lottatori sono **giocatori reali della squadra di basket Pacinotti Mestre**, ritratti con il loro consenso **[Decisione/conferma del Founder: l'11/12/2026 Jurgen ha scritto «Ps ho il consenso di tutti né lo hanno chiesto loro»]**. Il tono è goliardico e affettuoso: è un regalo per la squadra. Le mosse nascono dalle caratteristiche di gioco di ciascuno, trasformate in gesti del basket (tiro, schiacciata, passaggio, palleggio, taglio, stoppata, rimbalzo).
 
-La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **6**.
+La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **9** (Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine).
 
 ### 2.2 Tecnologia e hosting
 
@@ -66,8 +67,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.13** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/) (11/12/2026; vedi §6) |
-| Versioni precedenti | [v0.12](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v12/), [v0.11](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/), [v0.10](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/), [v0.9](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/), [v0.8](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/) e [v0.7](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/?v=gu32-cut), ancora disponibili e invariate. |
+| Ultimo rilascio | **v0.14** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/) (11/12/2026; PR_V14; vedi §6) |
+| Versioni precedenti | [v0.13](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/) ancora online al momento della stesura di questa riga. **[Decisione del Founder, 11/12/2026]** Le versioni v0.7–v0.12 sono state tolte dal sito su richiesta del Founder: restano nella cronologia git (commit citati in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 9: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -105,7 +106,7 @@ Note sui nomi:
 - **MELONS**: nel piano era scritto «MELLONS»; **[Decisione del Founder]** «Chiamalo melons» (con una sola L).
 - Alcune statistiche nel gioco differiscono dal piano v0.2 (es. Jurgi Por 5 → 4 nel gioco, AB Por 2 → 3 nel gioco): valgono quelle del gioco.
 
-### 3.1 Mosse per personaggio (v0.7 online)
+### 3.1 Mosse per personaggio (stato aggiornato alla v0.14)
 
 **JURGI (#8)**
 - Attacco base: «Braccio Lungo».
@@ -130,6 +131,7 @@ Note sui nomi:
 - SUPER: **Sguardo Seducente** (dalla v0.4; prima «Bacio Volante») – posa seducente → **cut-in a tutto schermo di circa 1 s con la gigantografia della faccia**, nome della mossa e cuoricini → **bacio volante** (25; dalla v0.6 era 28). A segno: danno e stordimento con cuoricini sopra la testa dell'avversario.
 
 **BOZZO (#91, Sean)**
+- v0.14: danni dei colpi ×0,96 (era al 63,8% di vittorie a livello medio nella v0.13). Mosse, portata e Super invariate.
 - Attacco base: «Colpo Solido».
 - SPECIALE: **Fisico in Area** – zona attorno a sé che spinge via e colpisce chi si avvicina (8). In v0.10 il raggio orizzontale e la relativa aura visiva passano da 48 a 56 pixel logici (+17% circa); altezza, danno e durata invariati. → + SPECIALE: **Esperienza in Area** – colpo in avanzamento (13), invariato.
 - SUPER: **Stoppata** (v0.5) – dalla v0.10 si apre con il ritratto di Bozzo e «Ti inchiodo a terra!». Poi **è l'avversario a tirare**; Sean salta e **stoppa** il tiro, poi il pallone viene **ricacciato addosso all'avversario** (24).
@@ -152,6 +154,7 @@ Note sui nomi:
 
 **MARCY (#11, dalla v0.12)**
 - Attacchi normali e difese come il resto del roster: pugno A, calcio B, sgambetto con ↓ + A/B, colpo volante con A/B in aria e guardia alta/bassa.
+- v0.14: **Doppia Stampellata** resa più lenta e corta (colpi ai frame 9 e 20 invece di 7 e 17, danni 5+6 invece di 6+7, portata 38/43 invece di 40/47). La Super non cambia: la lavagnetta continua a seguire la testa e colpisce una volta (25 danni totali circa).
 - SPECIALE: **Doppia Stampellata** – due colpi ravvicinati parabili. Dalla v0.13 una sola stampella compare nella mano e rimane impugnata in entrambi i colpi. Usa le regole comuni della barra della Super, senza una ricarica extra.
 - SUPER: **Schema del Vice** – a barra piena si apre la gigantografia; Marcy porta in campo la lavagna, disegna in rapida sequenza cerchi, una croce e una freccia, poi lascia cadere la lavagna sulla testa dell'avversario. In v0.12 l'area di caduta è fissa e il colpo è evitabile. Dalla v0.13 la lavagnetta segue la testa dell'avversario fino a un singolo impatto garantito a round attivo, anche contro spostamento, salto o parata.
 
@@ -159,6 +162,7 @@ Note sui nomi:
 
 **CHINE (#23, dalla v0.13)**
 - Attacchi normali e difese comuni: pugno, calcio, sgambetto, calcio volante e guardia alta/bassa, con pose distinte in entrambe le direzioni.
+- v0.14: **Palleggio e Spallata** molto più rapida: la corsa dura 8 frame invece di 17, mossa totale 25 frame invece di 36, spallata 15 danni invece di 13, portata 52 invece di 44. Causa del problema in v0.13: la mossa partiva troppo tardi, la CPU la parava (45% a livello medio) e Chine perdeva quasi ogni scontro. Super «Pressing alto» invariata (25 danni).
 - SPECIALE: **Palleggio e Spallata** – avanza con due palleggi rapidi e chiude con una spallata parabile. Si usa la barra comune delle Speciali.
 - SUPER: **Pressing alto** – ritratto a tutto schermo, poi due copie in posizione bassa di difesa ruotano attorno all'avversario; tre finestre di danno se resta a portata. La Super consuma la barra piena.
 
@@ -310,6 +314,8 @@ Nota: `LEGGIMI.md` dice «Nulla è stato pubblicato: la pubblicazione spetta al 
 
 ## 6. Storico versioni
 
+**[Decisione del Founder, 11/12/2026]** Con la v0.14 sono state tolte dal sito le versioni **v0.7–v0.12** (cartelle pacinotti-fighters-v07 … v12): resta online solo l'ultima versione. Il codice di tutte le versioni resta nella cronologia git. Dove la tabella riporta «rimossa dal sito» il link non risponde più.
+
 Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo Domingo (UTC-4): per i primi rilasci, unione della PR; per i più recenti, verifica online indicativa.
 
 | Versione | Link | PR / commit | Pubblicata (UTC-4) |
@@ -320,12 +326,14 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.4 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v04/ (rimossa dal sito) | #14 | 11:38 |
 | v0.5 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v05/ (rimossa dal sito) | #15 | 12:25 |
 | v0.6 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v06/ (rimossa dal sito) | #16 | 13:13 |
-| v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ | #17 | 11/12/2026 |
-| v0.8 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/ | [f0e3a19](https://github.com/JurgenK3/deb-level-27/commit/f0e3a1979a9caaab3629215688329a17081b311a) | 17:18 |
-| v0.9 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/ | [3e9aac0](https://github.com/JurgenK3/deb-level-27/commit/3e9aac090913089b17848b05298dea439c5eb8db) | 17:22 |
-| v0.10 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/ | [69822a0](https://github.com/JurgenK3/deb-level-27/commit/69822a022f1af686ebd27fc8184219054f19eb36) | ~17:41 |
-| v0.11 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/ | [c826c6b](https://github.com/JurgenK3/deb-level-27/commit/c826c6b8d4d0e1c266657778824dba7011f002d2) | ~17:46 |
-| v0.12 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v12/ | [e95d18a](https://github.com/JurgenK3/deb-level-27/commit/e95d18ae939c5ccf0c977df68f30a04e791c2454) | ~18:00 |
+| v0.7 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v07/ (rimossa dal sito) | #17 | 11/12/2026 |
+| v0.8 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v08/ (rimossa dal sito) | [f0e3a19](https://github.com/JurgenK3/deb-level-27/commit/f0e3a1979a9caaab3629215688329a17081b311a) | 17:18 |
+| v0.9 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v09/ (rimossa dal sito) | [3e9aac0](https://github.com/JurgenK3/deb-level-27/commit/3e9aac090913089b17848b05298dea439c5eb8db) | 17:22 |
+| v0.10 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v10/ (rimossa dal sito) | [69822a0](https://github.com/JurgenK3/deb-level-27/commit/69822a022f1af686ebd27fc8184219054f19eb36) | ~17:41 |
+| v0.11 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v11/ (rimossa dal sito) | [c826c6b](https://github.com/JurgenK3/deb-level-27/commit/c826c6b8d4d0e1c266657778824dba7011f002d2) | ~17:46 |
+| v0.12 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v12/ (rimossa dal sito) | [e95d18a](https://github.com/JurgenK3/deb-level-27/commit/e95d18ae939c5ccf0c977df68f30a04e791c2454) | ~18:00 |
+| v0.13 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/ | [bf587e7](https://github.com/JurgenK3/deb-level-27/commit/bf587e7) | ~18:09 |
+| v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | PR_V14 | 11/12/2026 *(da completare alla pubblicazione)* |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -430,6 +438,19 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - **[Decisione del Founder]** Aggiungere Chine #23 con Speciale di palleggio e spallata e Super «Pressing alto» con gigantesco ritratto e sdoppiamento in guardia bassa. Il gioco conserva le pose di difesa, gli attacchi a terra e in aria, il sistema di livello e la barra comuni al roster.
 - **Verifica:** 108 attacchi normali mediante touch simulato (9 fighter × 2 direzioni × 6 comandi); separate le pose, verificata la guardia alta e bassa. Per Chine: avanzamento, palleggio, spallata, barra, due copie basse e tre impatti a distanza utile. Per Marcy: stesso ancoraggio della singola stampella nei due colpi; un solo impatto della lavagna contro avversario in movimento, salto, parata o invulnerabilità temporanea. Prove su telefono reale e bilanciamento a 9 ancora da fare.
 
+### v0.14 – Riequilibrio di Chine, Marcy e Bozzo
+
+**[Richiesta del Founder]** «Ok vai» alla proposta del CEO dopo il collaudo della v0.13. Pubblicazione: PR_V14.
+
+- **Collaudo della v0.13** (CEO, 12.240 partite CPU contro CPU a livello medio): Chine 3,4%, Marcy 70,7%, Bozzo 63,8%; gli altri tra 49,8% e 55,2%. Nessun errore in console, nessun file mancante, 60 fps.
+- **Chine** (causa verificata): danni, hitbox e statistiche erano uguali agli altri, ma la Speciale partiva dopo 17 frame di corsa e la CPU la parava; senza Speciale scendeva allo 0,2%, quindi serviva renderla competitiva. Ora Palleggio e Spallata ha 8 frame di corsa (prima 17), durata 25 frame (prima 36), 15 danni (prima 13) e portata 52 (prima 44). Identità e Super «Pressing alto» (25 danni) invariate.
+- **Marcy**: Doppia Stampellata più lenta e corta (frame 9 e 20 invece di 7 e 17; danni 5+6 invece di 6+7; portata 38/43 invece di 40/47). La Super «Schema del Vice» è invariata: la lavagnetta segue sempre il bersaglio, come deciso dal Founder nella v0.13.
+- **Bozzo**: danni dei colpi ×0,96. Portata di Fisico in Area (56) e Super invariate.
+- **Interfaccia**: nessun pulsante touch visibile durante i cut-in di Sponchia e Melons, come per gli altri sette.
+- **Arte**: file sprite e ritratti **identici alla v0.13** (verificato con confronto dei file), compresa la gigantografia di Melons «BACK DOOR».
+- **Melons a difficile (87%)**: tentato un alleggerimento dell'uso della Back-door da parte della CPU a livello difficile, senza effetto misurabile; modifica annullata. Resta da valutare (vedi TODO).
+- **Verifica** (browser simulato 844×390, tocchi veri): 27 controlli superati su 28 (il controllo «schermata VS» fallisce solo per i tempi del test: la schermata VS dura meno di 400 ms, come nella v0.7); tutti e 9 i fighter selezionabili, combattimento, Speciale e Super lanciate; 0 errori in console, 0 file mancanti, 60 fps. Il test storico della v0.7 (Melons: ricarica 240 frame, preavviso, parata, Super a 25; audio; barra +22% / −15%) passa tutto, tranne 3 controlli che verificano la scritta «v0.7», il numero di personaggi (6) e la larghezza delle tessere. Prova su telefono reale ancora da fare.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -453,13 +474,28 @@ Percentuale di vittorie per personaggio in partite **CPU contro CPU a difficolt�
 | **v0.7 (prima di GU)** | 12000 | 53,2 | 44,7 | 44,8 | 53,9 | 55,5 | 47,9 |
 
 Note:
-- Dopo l'aggiunta di GU non c'è ancora una matrice completa di bilanciamento a sette personaggi.
+- ~~Dopo l'aggiunta di GU non c'è ancora una matrice completa di bilanciamento a sette personaggi.~~ *(Superato l'11/12/2026: matrice a 9 personaggi misurata, vedi tabella sopra.)*
 - Nella v0.6 Brollo era il più basso (37,1%): la sua speciale è un contrattacco e con il consumo di barra rende meno. Nella v0.7 ha ricevuto danni ×1,02.
 - Nella prima stesura della v0.7, con la sola Back-door rallentata e senza aumentare i danni, Melons scendeva sotto l'1%.
 - Le singole coppie non sono tutte 50/50 (normale in un picchiaduro): nella v0.6, per esempio, Brollo contro Melons faceva 331 vittorie su 2400.
 - Una simulazione intermedia della rifinitura v0.7 (moltiplicatore ×2,2 senza la super, 12000 partite) dava: Jurgi 53,2 · Brollo 44,7 · AB 44,8 · Sponchia 53,9 · Bozzo 55,5 · Melons 47,9. **Non è detto che sia quella finale.**
 
-**Difficoltà facile e difficile** (misurate solo su alcune versioni):
+
+**Bilanciamento a 9 personaggi (misurato l'11/12/2026 dal CEO, 170 partite per ogni coppia ordinata, CPU contro CPU).** Obiettivo: tutti tra circa 42% e 58% a livello medio. A livello facile e difficile esistono squilibri già noti, non ancora corretti.
+
+| Versione | Partite | Jurgi | Brollo | AB | Sponchia | Bozzo | Melons | GU | Marcy | Chine |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v0.13 medio | 12240 | 55,2 | 51,2 | 49,9 | 49,8 | 63,8 | 54,2 | 51,9 | 70,7 | 3,4 |
+| v0.13 facile | 12240 | 56,5 | 22,2 | 43,1 | 49,3 | 66 | 72,8 | 59 | 64,3 | 16,7 |
+| v0.13 difficile | 12240 | 48,1 | 65,7 | 49,2 | 41,3 | 58,3 | 86,6 | 51,9 | 48,7 | 0,3 |
+| **v0.14 medio** | 12240 | 53,3 | 48,8 | 47,1 | 45,7 | 49,7 | 51,5 | 50,1 | 54,4 | 49,3 |
+| v0.14 facile | 12240 | 56,8 | 20,8 | 44 | 48,2 | 54,3 | 75 | 58,9 | 55,8 | 36,1 |
+| v0.14 difficile | 12240 | 44,8 | 68,1 | 49,9 | 39,2 | 45,3 | 87 | 49 | 25,1 | 41,6 |
+
+- Nella v0.13 Chine perdeva quasi sempre (3,4% a medio, 0,3% a difficile) e Marcy era al 70,7%; la v0.14 porta tutti i personaggi tra 45,7% e 54,4% a livello medio.
+- A facile e difficile restano fuori fascia: Brollo (20,8% a facile, 68,1% a difficile), Melons (75% a facile, 87% a difficile), Marcy (25,1% a difficile), Sponchia (39,2% a difficile) e Chine (36,1% a facile). Non sono regressioni della v0.14 (Brollo e Melons erano già così); vedi TODO.
+
+**Difficoltà facile e difficile** (misurate solo su alcune versioni; per v0.13 e v0.14 vedi la tabella a 9 sopra):
 
 | Versione | Livello | Jurgi | Brollo | AB | Sponchia | Bozzo |
 |---|---|---|---|---|---|---|
@@ -487,11 +523,13 @@ A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a f
 
 ### TODO
 - [x] Pubblicare la v0.7 e gli aggiornamenti approvati di Melons e GU; link, commit e test in §6.
-- [ ] Aggiornare il bilanciamento con tutti e sette i personaggi, incluso GU.
+- [x] Aggiornare il bilanciamento con tutti i personaggi, incluso GU (fatto a 9 nella v0.14, livello medio; facile e difficile ancora fuori fascia per alcuni).
 - [ ] Raccogliere il parere del Founder sui nuovi sprite in campo di Melons e sulla Back-door con ricarica.
 - [x] Pubblicare il diario nel repository in `progetto/PROGRESSI.md`. Tenerlo aggiornato a ogni versione.
 - [ ] Valutare la mossa «Taglio» di Melons.
-- [ ] Misurare e correggere il bilanciamento a difficoltà facile e difficile.
+- [ ] Correggere il bilanciamento a difficoltà facile e difficile (misurato nella v0.14: Brollo, Melons, Marcy e Chine fuori fascia).
+- [ ] **Chine**: il Founder ha chiesto un fisico più magro (simile a Manuel) e un volto migliore, sia negli sprite in campo sia nel ritratto della Super *(richiesta del Founder, 11/12/2026; non ancora fatto: servono foto di riferimento di Chine)*.
+- [ ] Recuperare dal lavoro di GPT i fogli sprite originali (raw, raw2, raw3) di GU, Marcy e Chine: nel repository ci sono solo le versioni finali.
 - [ ] Correggere lo schiacciamento verticale degli sfondi.
 - [ ] Provare il gioco su telefoni reali (Android e iPhone).
 - [ ] Eventuali altri personaggi della rosa (21 in totale), solo su decisione del Founder.
