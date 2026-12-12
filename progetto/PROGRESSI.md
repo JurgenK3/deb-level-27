@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 11:30 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.26, 19 combattenti, con Paolo #33 e la Speciale di Simo aggiornata.*
+*Ultimo aggiornamento: 12/12/2026, ore 11:43 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.27, roster completo di 21 combattenti con Nosky #4 e Carbonari #17.*
 
 ---
 
@@ -31,6 +31,9 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 11:43 | GPT | v0.27 | **[Decisione del Founder]** Approvata la pubblicazione della v0.27 al posto della v0.26. |
+| 12/12/2026 11:35 | GPT | v0.27 | **[Richiesta del Founder]** Carbonari #17, ultimo del roster: «Quale schema?» con pensiero a metà campo, furia rossa e lancio in alto; Speciale Blocco in Testa. |
+| 12/12/2026 11:33 | GPT | v0.27 | **[Richiesta del Founder]** Nosky #4: «Sveglia alle 5:00», paralisi e «Passaporto, prego» in divisa; Speciale Scatto e Tiro. |
 | 12/12/2026 11:30 | GPT | v0.26 | **[Decisione del Founder]** Approvata la pubblicazione della v0.26 al posto della v0.25. |
 | 12/12/2026 11:23 | GPT | v0.26 | **[Richiesta del Founder]** Paolo #33: Super «42km» dalla pista con tre attraversamenti uguali; due passaggi con la copia e 4 s di ricarica. |
 | 12/12/2026 11:21 | GPT | v0.26 | **[Richiesta del Founder]** La Speciale di Simo dà un piccolo danno al contatto durante la penetrazione anche se il tiro viene interrotto. |
@@ -91,9 +94,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.26** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v26/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24, la v0.24 con la v0.25 e la v0.25 con la v0.26. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 19: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo, DSCOVER, Simo, Paolo |
+| Ultimo rilascio | **v0.27** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v27/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24, la v0.24 con la v0.25, la v0.25 con la v0.26 e la v0.26 con la v0.27. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 21: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo, DSCOVER, Simo, Paolo, Nosky, Carbonari |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -134,6 +137,8 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 7 | DSCOVER | **Diego Secchieri** | Tiratore, efficace da freddo (dalla v0.24) | 3 | 3 | 4 | 3 | 130 |
 | 14 | SIMO | **Simone Rizzo** | Esplosività e palleggio (dalla v0.25) | 4 | 3 | 3 | 3 | 130 |
 | 33 | PAOLO | **Paolo Zorzi** | Maratoneta, resistenza e corsa (dalla v0.26) | 4 | 3 | 3 | 4 | 140 |
+| 4 | NOSKY | **Gianluca Baldan** | Controllore, tempo e distanza (dalla v0.27) | 4 | 3 | 4 | 3 | 130 |
+| 17 | CARBONARI | **Amos Carbonari** | Tecnica e furore (dalla v0.27) | 3 | 4 | 3 | 3 | 130 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
@@ -276,6 +281,17 @@ Note sui nomi:
 - **Speciale: Doppio Passaggio.** Una copia si materializza dall'altra parte del rivale. Paolo passa alla copia, che accoglie e rimanda la palla: due traiettorie opposte, 6 danni ciascuna, parabili cambiando il lato della guardia. Conto alla rovescia touch di 4 secondi di combattimento (240 fotogrammi).
 - **Super: 42km.** Gigantografia, blocchi di partenza e corsia di pista. Paolo scatta in tre tratti, attraversa il rivale alternando verso e segnala 1/3, 2/3 e 3/3. Ogni attraversamento a segno fa 8 danni (massimo 24); prova anche sui due bordi.
 - Attacchi normali a terra e in salto e guardia nei due versi. Joystick arcade intatto.
+
+**NOSKY (#4, dalla v0.27)**
+
+- **Speciale: Scatto e Tiro.** Scatto all'indietro tenendo la palla sopra la testa, poi un solo tiro parabile da 13 danni.
+- **Super: Sveglia alle 5:00.** La gigantografia anticipa una grande sveglia sopra il rivale, con suono e paralisi effettiva. Nosky appare dietro al bersaglio in divisa da controllore e cappello, dice «Passaporto, prego» e apre il libretto. La sveglia infligge un solo danno da 25 alla chiusura. Fuori portata il personaggio non viene paralizzato.
+
+**CARBONARI (#17, dalla v0.27)**
+
+- **Speciale: Blocco in Testa.** Blocca con la mano alzata un pallone in discesa e lo devia verso la testa (13 danni effettivi, parabile in piedi).
+- **Super: Quale schema?** Gigantografia, pausa di pensiero a metà campo, trasformazione rossa con aura di furia, presa ravvicinata e lancio fisico sopra l'inquadratura (27 danni). Il bersaglio ridiscende e si rialza normalmente.
+- Entrambi hanno attacchi normali a terra e in aria e guardie nei due versi. Il joystick arcade è invariato.
 
 ## 4. Controlli e meccaniche
 
@@ -454,7 +470,8 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 | v0.23 | Rimossa dal sito con la v0.24 | #27 | 12/12/2026 |
 | v0.24 | Rimossa dal sito con la v0.25 | #28 | 12/12/2026 |
 | v0.25 | Rimossa dal sito con la v0.26 | #29 | 12/12/2026 |
-| v0.26 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v26/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.26 | Rimossa dal sito con la v0.27 | #30 | 12/12/2026 |
+| v0.27 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v27/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -661,6 +678,12 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 - Fumo 95/95, parità 647/647, regressione rapida 103/103; 816 incontri comparati dei 17 fighter non toccati esattamente uguali.
 - Nessuna telemetria, foto originale o test su telefono fisico.
 
+### v0.27 – Nosky #4 e Carbonari #17
+
+- Roster finale da 21, in due file (11 + 10). Selezione touch verificata su schermo compatto: tutte le tessere da almeno 44 px a 568 × 320.
+- Fumo 103/103, parità 715/715, regressione rapida 103/103. Nei 1.026 confronti tra i 19 fighter precedenti, risultati, tempi e mosse identici.
+- Nessuna telemetria, foto originale o test su telefono fisico.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -800,6 +823,16 @@ Errori/timeout: 0
 | Facile | 55,7% | 51,2% |
 | Medio | 54,9% | 47,0% |
 | Difficile | 47,1% | 60,7% |
+
+---
+
+**Bilanciamento v0.27, 21 combattenti:** 71.400 incontri per difficoltà, 13.260 nuovi (Nosky o Carbonari), 58.140 precedenti invariati. Errori/timeout: 0. A Medio: Nosky 54,0%, Carbonari 49,2%. Fuori fascia 42–58% nel campione: Gian 59,2%, Edo Ar 39,0%. Controlli indipendenti a Medio di 6.800 incontri ciascuno: Gian 59,1%, Edo Ar 39,5%; non modificati.
+
+| Difficoltà | Nosky | Carbonari |
+|---|---:|---:|
+| Facile | 52,0% | 54,3% |
+| Medio | 54,0% | 49,2% |
+| Difficile | 45,9% | 52,5% |
 
 ---
 
