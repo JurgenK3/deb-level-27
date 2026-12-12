@@ -69,7 +69,7 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.16** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/) (11/12/2026; PR_V16; vedi §6) |
+| Ultimo rilascio | **v0.16** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/) (11/12/2026; #21; vedi §6) |
 | Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 11: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian |
 | Campi | 6 + «Casuale» |
@@ -358,7 +358,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.13 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/ | [bf587e7](https://github.com/JurgenK3/deb-level-27/commit/bf587e7) | ~18:09 |
 | v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | #19 | 11/12/2026 *(da completare alla pubblicazione)* |
 | v0.15 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/ | #20 | 11/12/2026 *(da completare alla pubblicazione)* |
-| v0.16 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/ | PR_V16 | 11/12/2026 *(da completare alla pubblicazione)* |
+| v0.16 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v16/ | #21 | 11/12/2026 *(da completare alla pubblicazione)* |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -489,7 +489,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 
 ### v0.16 – Mihalich e Gian; Chine sistemato
 
-**[Richiesta del Founder]** nuovi fighter Mihalich e Gian con le mosse descritte in §3.1 e «Per entrambi voglio la gigantografia per la super mossa»; **[Richiesta del Founder]** «Ricontrolla anche chine nella V.016 perché il pallone della sua special non si vede più e poi ogni tanto cambia faccia o diventa più piccolo su determinate mosse». Pubblicazione: PR_V16.
+**[Richiesta del Founder]** nuovi fighter Mihalich e Gian con le mosse descritte in §3.1 e «Per entrambi voglio la gigantografia per la super mossa»; **[Richiesta del Founder]** «Ricontrolla anche chine nella V.016 perché il pallone della sua special non si vede più e poi ogni tanto cambia faccia o diventa più piccolo su determinate mosse». Pubblicazione: #21.
 
 - **Nuovi fighter**: MIHALICH #19 e GIAN #13, ciascuno con le 10 pose comuni (idle, camminata, pugno, calcio, guardia, accovacciato, sgambetto, calcio volante, colpito, K.O.) più le pose delle mosse (Mihalich: lancio, testata, jab, gancio; Gian: passaggio, indicazione). Fogli su magenta, scontornati, foglio sinistro `_sx` con i numeri 19 e 13 nel verso giusto, stessa scala del roster (dimensione della testa e volto uguali in tutte le pose, controllati fotogramma per fotogramma; 5 pose di Mihalich rigenerate perché il volto aveva la barba). Gigantografie nuove 640×360: mihalich_faccia.png e gian_faccia.png.
 - **Regole del Founder**: attacchi normali, salto, guardia, accovacciato, sgambetto, calcio volante, colpito e K.O. con i tempi e i danni comuni; barra della speciale +22% / −15%; Super a circa 25 danni (misurato: 25 e 25).
