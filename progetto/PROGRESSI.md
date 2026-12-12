@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 10:17 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.23, 16 combattenti, con Lollo #20.*
+*Ultimo aggiornamento: 12/12/2026, ore 10:54 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.24, 17 combattenti, con DSCOVER #7, Lollo rivisto e joystick arcade.*
 
 ---
 
@@ -31,6 +31,10 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 10:54 | GPT | v0.24 | **[Decisione del Founder]** Approvata la pubblicazione della v0.24 al posto della v0.23. |
+| 12/12/2026 10:40 | GPT | v0.24 | **[Richiesta del Founder]** Joystick arcade touch al posto della croce: salti diagonali, scivolate basse avanti/indietro e guardia in ritirata; multitouch e tastiera invariati. |
+| 12/12/2026 10:28 | GPT | v0.24 | **[Richiesta del Founder]** Bilanciamento, ricarica di 4 secondi per il Selfie di Diego e mosse di Lollo distinte: Speciale in avanzamento; Super sul posto, stordimento e paperelle. |
+| 12/12/2026 10:20 | GPT | v0.24 | **[Richiesta del Founder]** DSCOVER #7: Tiro da Freddo con gigantografia, ghiaccio e tre palloni; Selfie di Spalle con bastone. |
 | 12/12/2026 10:17 | GPT | v0.23 | **[Decisione del Founder]** Approvata la pubblicazione della v0.23 al posto della v0.22. |
 | 12/12/2026 09:56 | GPT | v0.23 | **[Richiesta del Founder]** Lollo #20: penetrazione in palleggio, Super con gigantografia, crossover e paperelle. |
 | 12/12/2026 09:28 | GPT | v0.22 | **[Decisione del Founder]** Approvata la pubblicazione della v0.22 al posto della v0.21. |
@@ -82,9 +86,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.23** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v23/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20 la v0.20 con la v0.21 la v0.21 con la v0.22 e la v0.22 con la v0.23. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 16: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo |
+| Ultimo rilascio | **v0.24** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v24/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23 e la v0.23 con la v0.24. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 17: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo, DSCOVER |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -122,6 +126,7 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 2 | EDO | **EDO AR** | Toro, fisico imponente (dalla v0.21) | 3 | 3 | 3 | 4 | 140 |
 | 1 | EDO BA | **EDO BA** | Tiratore, tecnica e leggerezza (dalla v0.22) | 4 | 3 | 3 | 3 | 130 |
 | 20 | LOLLO | **Lorenzo Grava** | Regista, regia e palleggio (dalla v0.23) | 4 | 3 | 3 | 3 | 130 |
+| 7 | DSCOVER | **Diego Secchieri** | Tiratore, efficace da freddo (dalla v0.24) | 3 | 3 | 4 | 3 | 130 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
@@ -243,13 +248,21 @@ Note sui nomi:
 - **Super: Dribbling da Papere.** Gigantografia di Lollo e crossover davanti al rivale. Sequenza ravvicinata da 6 + 6 + 13: se il finale entra, il rivale è stordito e tre paperelle gli girano sopra la testa. Se para, niente stordimento.
 - Pose dedicate in entrambi i versi, attacchi normali a terra e in salto, guardia alta e bassa.
 
+**Lollo: correzione v0.24.** Penetrazione Lampo ha una sola posa di corsa, sei palleggi bassi davanti e una scia di avanzamento. Dribbling da Papere segue una breve entrata, poi Lollo tiene fermi i piedi durante i crossover sul posto. Se è a portata da terra, l'avversario viene stordito al primo colpo anche in guardia: orbitano tre paperelle grandi con la scritta «CONFUSO!». La sequenza fa 6 + 6 + 14 danni; a distanza non aggancia.
+
+**DSCOVER (#7, dalla v0.24)**
+
+- **Speciale: Selfie di Spalle.** Si gira dalla parte opposta all'avversario, allunga il bastone e scatta. La foto disegnata dal gioco mostra entrambi quando il rivale è nell'inquadratura; il flash a portata infligge 11 danni ed è parabile. Ricarica di **4 secondi di combattimento** con indicatore touch; nessun accesso alla fotocamera.
+- **Super: Tiro da Freddo.** Gigantografia, corpo interamente di ghiaccio e tre palloni con scia gelata che mirano alla testa (8 + 8 + 9 danni contro un rivale fermo). Le tre traiettorie sono parabili alte o evitabili.
+- Attacchi a terra e in salto e guardie alte e basse in entrambi i versi.
+
 ## 4. Controlli e meccaniche
 
 ### 4.1 Controlli
 
 **Telefono in orizzontale**
-- **Croce direzionale** a sinistra: ← → muovono, ↑ salta, ↓ si accovaccia, **indietro = guardia** (parata automatica).
-- **4 pulsanti a rombo** a destra, da circa 68 px: **A** (pugno), **B** (calcio), **SPECIALE**, **SUPER**. Multitouch con la croce.
+- **Joystick arcade** a sinistra: su/giù per salto e posizione bassa; diagonali alte per saltare avanti o indietro, diagonali basse per scivolare. La scivolata all’indietro mantiene la guardia bassa. Il joystick torna neutro al rilascio.
+- **4 pulsanti a rombo** a destra, da circa 68 px: **A** (pugno), **B** (calcio), **SPECIALE**, **SUPER**. Multitouch con il controllo direzionale, anche per attacchi bassi e in salto.
 - In verticale compare «RUOTA IL TELEFONO».
 - Pulsanti per musica e muto; sullo schermo del titolo c'è anche «SCHERMO INTERO».
 
@@ -417,7 +430,8 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 | v0.20 | Rimossa dal sito con la v0.21 | #24 | 12/12/2026 |
 | v0.21 | Rimossa dal sito con la v0.22 | #25 | 12/12/2026 |
 | v0.22 | Rimossa dal sito con la v0.23 | #26 | 12/12/2026 |
-| v0.23 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v23/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.23 | Rimossa dal sito con la v0.24 | #27 | 12/12/2026 |
+| v0.24 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v24/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -605,6 +619,13 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 - Fumo 83/83, parità 545/545, regressione completa 103/103. Collaudo mirato passato nei due versi; 630 incontri precedenti identici. Lollo: 49,1% a Facile, 52,9% a Medio, 56% a Difficile.
 - Solo gli asset derivati di Lollo entrano nel gioco: niente foto originale e nessuna raccolta dati. Telefono fisico non verificato.
 
+### v0.24 – DSCOVER #7 e revisione di Lollo
+
+- Roster da 17; Selfie nel gioco e ricarica, Super ghiacciata e correzione delle due mosse di Lollo.
+- Joystick arcade testato in landscape 568×320, 667×375 e 844×390: tutte le diagonali, attacchi multitouch, guardia bassa, rilascio e rotazione. Frecce PC invariate.
+- Fumo 87/87, parità 579/579, regressione 103/103. Confronto con v0.23: 630 incontri degli altri 15 combattenti identici. Test mirati di cooldown, guardia, stordimento, tiri e telefono in emulazione superati.
+- Nessuna telemetria, foto originale o accesso alla fotocamera. Telefono fisico non verificato.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -714,6 +735,16 @@ Errori/timeout: 0
 ---
 
 **Bilanciamento v0.23, 16 combattenti:** 40.800 partite per difficoltà, di cui 5.100 con Lollo per livello ripetute dopo la taratura della sua sola CPU. Nessun errore o timeout. Lollo: 49,1% a Facile, 52,9% a Medio, 56,0% a Difficile. Nessun intervento sugli altri fighter.
+
+---
+
+**Bilanciamento v0.24, 17 combattenti:** 46.240 incontri per difficoltà: 35.700 invariati dal campione omologo v0.23 e 10.540 nuovi per livello fra coppie con Diego o Lollo. Zero errori/timeout. A Medio, tutti e 17 i fighter sono tra 42,4% e 57,7% (fascia obiettivo 42–58%). Ricontrollo indipendente di Bozzo a Medio: 42,2% su 5.440 incontri; nessuna modifica. A Facile e Difficile restano differenze fra i personaggi già note.
+
+| Difficoltà | DSCOVER | Lollo | Intervallo roster |
+|---|---:|---:|---:|
+| Facile | 50,9% | 54,9% | 21,1%–73,5% |
+| Medio | 47,1% | 56,3% | 42,4%–57,7% |
+| Difficile | 44,4% | 58,6% | 27,7%–86,8% |
 
 ---
 
