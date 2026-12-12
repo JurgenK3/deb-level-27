@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 06:36 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: rilascio v0.19 con Cippo #24 e 13 personaggi giocabili. Online resta solo l’ultima versione.*
+*Ultimo aggiornamento: 12/12/2026, ore 06:47 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: rilascio v0.20 con la Raffica No Look di Cippo corretta e 13 personaggi giocabili. Online resta solo l’ultima versione.*
 
 ---
 
@@ -31,6 +31,8 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 06:47 | GPT | v0.20 | **[Decisione del Founder]** Approvato il rilascio della Raffica No Look corretta al posto della v0.19. |
+| 12/12/2026 06:43 | GPT | v0.20 | **[Richiesta del Founder]** Raffica No Look: Cippo di profilo rivolto dalla parte opposta al rivale; carica, passaggio sopra la testa e lancio all’indietro. Gigantografia, Scatto Ninja e gameplay invariati. |
 | 12/12/2026 06:36 | GPT | v0.19 | **[Decisione del Founder]** Approvata la pubblicazione della v0.19 al posto della v0.18. Collaudo completato secondo TEST.md. |
 | 12/12/2026 06:33 | GPT | v0.19 | **[Richiesta del Founder]** Cippo #24: Scatto Ninja con appoggio delle mani, risalita e pallonata, e Raffica No Look di spalle, cinque palloni dopo la gigantografia. Collaudo secondo TEST.md. |
 | 12/12/2026 06:20 | GPT | v0.18 | **[Decisione del Founder]** Approvata la pubblicazione della v0.18 al posto della v0.17. Collaudo completo; nessuna modifica a statistiche, mosse o IA degli altri personaggi. |
@@ -74,8 +76,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.19** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v19/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18 e la v0.18 con la v0.19. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Ultimo rilascio | **v0.20** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v20/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19 e la v0.19 con la v0.20. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 13: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -382,7 +384,8 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.16 | Rimossa dal sito con la v0.17 | #21 | 11/12/2026 |
 | v0.17 | Rimossa dal sito con la v0.18 | `9bb537b` | 12/12/2026 |
 | v0.18 | Rimossa dal sito con la v0.19 | #22 | 12/12/2026 |
-| v0.19 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v19/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.19 | Rimossa dal sito con la v0.20 | #23 | 12/12/2026 |
+| v0.20 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v20/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -544,6 +547,13 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - Tre nuovi asset (due atlas, una gigantografia) e selezione su due righe da 7 e 6. Per bilanciare Cippo non sono cambiate statistiche, mosse o IA degli altri.
 - Collaudo: Fumo 71/71, parità 443/443, regressione 103/103. 26.520 partite CPU per livello; Cippo 47,7% a medio. Prima misura a medio: Gian al 58,2% appena sopra la fascia 42–58%. Controllo indipendente mirato, 4.080 incontri di Gian: 57,0%. Gli altri combattenti non sono stati ritoccati.
 - Foto originale non inclusa; telefono fisico non verificato.
+
+### v0.20 – Raffica No Look corretta
+
+- **Correzione visiva:** tre pose in entrambi i versi (caricamento, passaggio sopra la testa, rilascio). Viso e busto rivolti lontano dal rivale durante tutti i cinque lanci; braccia e palla passano sopra la nuca, i proiettili proseguono all'indietro.
+- **Invariati:** cadenza, traiettorie dei proiettili, danni, costo della barra, IA, gigantografia, Scatto Ninja e tutti gli altri combattenti.
+- **Collaudo:** statico e arte senza errori; fumo 71/71, parità 443/443, regressione rapida 103/103. Verifica mirata nei due versi e 936 partite CPU replicate per versione con gli stessi semi: esiti, round, durata e conteggi mosse identici.
+- **Telefono fisico:** non verificato.
 
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
