@@ -18,7 +18,7 @@
 'use strict';
 
 // ---------------------------------------------------------------- costanti
-var VERSION = 'v0.19';
+var VERSION = 'v0.20';
 var LW = 384, LH = 216;           // risoluzione logica minima
 var ARENA_W = 520;                // larghezza della palestra
 var STEP = 1000 / 60;             // passo fisso 60 fps
@@ -870,8 +870,17 @@ var SPECIALS = {
         else f.dir = o.x >= f.x ? 1 : -1;
         var elapsed = t - CIP_FIRST, slot = elapsed % CIP_STEP;
         if (elapsed >= 0 && elapsed < CIP_SHOTS * CIP_STEP && slot === 0) cippoBall(f, true, mv.throwDir);
-        mv.pose = elapsed >= CIP_SHOTS * CIP_STEP ? 'guard' : (elapsed >= 0 && slot < 3 ? 'cipRelease' : 'cipBack');
-        mv.ball = mv.pose === 'cipBack' ? function () { return [-3,99]; } : null;
+        // Il profilo resta rivolto lontano dal rivale: braccia e palla passano dalla fronte
+        // alla nuca sopra la testa. Cambiano solo sprite e palla impugnata, non i proiettili.
+        mv.ball = null;
+        if (elapsed >= CIP_SHOTS * CIP_STEP) mv.pose = 'guard';
+        else if (elapsed >= 0 && slot < 3) mv.pose = 'cipRelease';
+        else {
+          var wind = elapsed < 0 ? Math.min(7,t) : slot;
+          mv.pose = wind >= 5 ? 'cipArc' : 'cipBack';
+          var over = elapsed < 0 ? clampN((t - 3) / 5, 0, 1) : clampN((slot - 3) / 4, 0, 1);
+          mv.ball = function () { return [12 - 32 * over, 94 + 5 * over + 6 * Math.sin(over * Math.PI)]; };
+        }
       } };
     }
   },
@@ -1860,8 +1869,7 @@ function drawFighter(f, cam) {
   if (f.invul && f.state !== 'ko' && !raging && (f.t % 6 < 3)) o.alpha = 0.55;
   if (f.state === 'move' && f.mv.fade) o.alpha = f.mv.fade;
   if (raging) { var rp = rageProg(f); x += (t % 2 ? 1 : -1) * (0.8 + 1.8 * rp); if (t % 3 === 0) base -= 1; }
-  var artDir = pose === 'cipBack' || pose === 'cipRelease' ? -f.dir : f.dir;
-  drawSprite(f.c.id, pose, x, base, artDir, o);
+  drawSprite(f.c.id, pose, x, base, f.dir, o);
   if (f.state === 'move' && f.mv.viceCrutch != null) {
     drawViceCrutch(x, base, f.dir, f.mv.viceCrutch);
     // Ridisegna solo le dita davanti all'impugnatura, non l'intero sprite.
@@ -1878,7 +1886,7 @@ function drawFighter(f, cam) {
   if (raging && t % 6 < 2) { var o2 = { sx: 1, sy: 1, rot: 0, white: true, alpha: 0.4 + 0.3 * rageProg(f) }; drawSprite(f.c.id, pose, x, base, f.dir, o2); }
   if (f.hearts > 0) drawHearts(x, base - 96, t);
   if (f.state === 'move' && f.mv.ball) { var bp = f.mv.ball(f); if (bp) drawBigBall(x + f.dir * bp[0], base - bp[1], BIG_R, f.mv.flash > 0, !!bp[2]); }
-  if (f.flash > 0) { o.white = true; o.alpha = 0.75; drawSprite(f.c.id, pose, x, base, artDir, o); }
+  if (f.flash > 0) { o.white = true; o.alpha = 0.75; drawSprite(f.c.id, pose, x, base, f.dir, o); }
   // scudo parata / muro / esperienza
   if (f.state === 'block') { ctx.strokeStyle = 'rgba(140,210,255,0.9)'; ctx.lineWidth = 2; var by0 = f.blockLow ? 30 : 46; ctx.beginPath(); ctx.arc(x + f.dir * 10, base - by0, 30, f.dir > 0 ? -1 : 2.14, f.dir > 0 ? 1 : 4.14); ctx.stroke(); }
   if (f.state === 'move' && (f.mv.reflect && f.t >= f.mv.reflect[0] && f.t <= f.mv.reflect[1])) {
