@@ -68,7 +68,7 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.15** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/) (11/12/2026; PR_V15; vedi §6) |
+| Ultimo rilascio | **v0.15** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/) (11/12/2026; #20; vedi §6) |
 | Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 9: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine |
 | Campi | 6 + «Casuale» |
@@ -336,7 +336,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.12 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v12/ (rimossa dal sito) | [e95d18a](https://github.com/JurgenK3/deb-level-27/commit/e95d18ae939c5ccf0c977df68f30a04e791c2454) | ~18:00 |
 | v0.13 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/ | [bf587e7](https://github.com/JurgenK3/deb-level-27/commit/bf587e7) | ~18:09 |
 | v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | #19 | 11/12/2026 *(da completare alla pubblicazione)* |
-| v0.15 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/ | PR_V15 | 11/12/2026 *(da completare alla pubblicazione)* |
+| v0.15 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/ | #20 | 11/12/2026 *(da completare alla pubblicazione)* |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -456,7 +456,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 
 ### v0.15 – Chine ridisegnato sulla foto
 
-**[Richiesta del Founder]** «Chine è più mingherlino, fallo meglio, ha più o meno il fisico di Manuel» e «E fagli meglio anche la faccia»; foto di riferimento inviata dal Founder l'11/12/2026. Pubblicazione: PR_V15.
+**[Richiesta del Founder]** «Chine è più mingherlino, fallo meglio, ha più o meno il fisico di Manuel» e «E fagli meglio anche la faccia»; foto di riferimento inviata dal Founder l'11/12/2026. Pubblicazione: #20.
 
 - **Sprite in campo**: rifatte tutte le 13 pose di Chine (idle, walk, attack, kick, guard, crouch, sweep, jumpkick, hit, ko, chineRun, chineShoulder; special usa lo stesso fotogramma di chineRun), più asciutte e con il volto della foto. Fogli generati su magenta, scontornati (bordi rosa ripuliti), portati alla stessa scala della v0.14 e montati in assets/sprites/chine.png; foglio sinistro chine_sx.png specchiato posa per posa con i numeri 23 rimessi nel verso giusto.
 - **Ritratto della Super** «Pressing alto»: **[Decisione del Founder]** «La gigantografia della super non la cambiare»: chine_faccia.png resta identico alla v0.14.
