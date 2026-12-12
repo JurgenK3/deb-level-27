@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 11:43 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.27, roster completo di 21 combattenti con Nosky #4 e Carbonari #17.*
+*Ultimo aggiornamento: 12/12/2026, ore 11:59 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.28, 21 combattenti. Super di Marcy, Speciale di Amos e ricariche di Amos e Nosky aggiornate.*
 
 ---
 
@@ -31,6 +31,12 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 11:59 | GPT | v0.28 | **[Decisione del Founder]** Approvata la pubblicazione della v0.28 al posto della v0.27. |
+| 12/12/2026 11:58 | GPT | v0.28 | **[Richiesta del Founder]** Ripristinata la prima gigantografia da cowboy; cappello ridotto solo nello sprite di combattimento. |
+| 12/12/2026 11:55 | GPT | v0.28 | **[Richiesta del Founder]** Cappello più piccolo per Marcy, galli più realistici e gabbie sempre a sinistra: i galli corrono fino al rivale. |
+| 12/12/2026 11:50 | GPT | v0.28 | **[Richiesta del Founder]** Amos salta, ferma la palla sul tabellone e lo rompe; il pezzo ricade in testa al rivale. Ricarica di 4 secondi. |
+| 12/12/2026 11:49 | GPT | v0.28 | **[Richiesta del Founder]** Ricarica di 4 secondi per Scatto e Tiro di Nosky. |
+| 12/12/2026 11:44 | GPT | v0.28 | **[Richiesta del Founder]** Super di Marcy «Addetto ai Rooster»: cappello da cowboy e frusta che apre le gabbie dei galli. |
 | 12/12/2026 11:43 | GPT | v0.27 | **[Decisione del Founder]** Approvata la pubblicazione della v0.27 al posto della v0.26. |
 | 12/12/2026 11:35 | GPT | v0.27 | **[Richiesta del Founder]** Carbonari #17, ultimo del roster: «Quale schema?» con pensiero a metà campo, furia rossa e lancio in alto; Speciale Blocco in Testa. |
 | 12/12/2026 11:33 | GPT | v0.27 | **[Richiesta del Founder]** Nosky #4: «Sveglia alle 5:00», paralisi e «Passaporto, prego» in divisa; Speciale Scatto e Tiro. |
@@ -94,8 +100,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.27** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v27/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24, la v0.24 con la v0.25, la v0.25 con la v0.26 e la v0.26 con la v0.27. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Ultimo rilascio | **v0.28** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v28/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24, la v0.24 con la v0.25, la v0.25 con la v0.26, la v0.26 con la v0.27 e la v0.27 con la v0.28. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 21: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo, DSCOVER, Simo, Paolo, Nosky, Carbonari |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -293,6 +299,12 @@ Note sui nomi:
 - **Super: Quale schema?** Gigantografia, pausa di pensiero a metà campo, trasformazione rossa con aura di furia, presa ravvicinata e lancio fisico sopra l'inquadratura (27 danni). Il bersaglio ridiscende e si rialza normalmente.
 - Entrambi hanno attacchi normali a terra e in aria e guardie nei due versi. Il joystick arcade è invariato.
 
+**Correzioni dalla v0.28**
+
+- **Marcy: Addetto ai Rooster.** La Super sostituisce lo Schema del Vice. Gigantografia da cowboy come nella prima anteprima; cappello più piccolo nello sprite di combattimento. La frusta apre tre gabbie sul lato sinistro dello schermo, indipendentemente da dove sta Marcy, e non colpisce il rivale. Sei galli con sprite realistici partono a coppie e corrono verso il rivale, un impatto parabile da 8 per gabbia (massimo 24). La Doppia Stampellata, con una sola stampella impugnata, resta invariata.
+- **Nosky: Scatto e Tiro.** La mossa resta invariata ma ricarica in 4 secondi di combattimento (240 fotogrammi) con indicatore touch. La Super resta invariata.
+- **Amos/Carbonari: Tabellone in Testa.** Salta e ferma il pallone contro il tabellone; si formano crepe e il tabellone si spezza. Il frammento grande cade fisicamente e può colpire alto per 13 danni effettivi; la palla che rimbalza non causa danni. La Speciale ricarica in 4 secondi con indicatore touch; la Super non cambia.
+
 ## 4. Controlli e meccaniche
 
 ### 4.1 Controlli
@@ -471,7 +483,8 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 | v0.24 | Rimossa dal sito con la v0.25 | #28 | 12/12/2026 |
 | v0.25 | Rimossa dal sito con la v0.26 | #29 | 12/12/2026 |
 | v0.26 | Rimossa dal sito con la v0.27 | #30 | 12/12/2026 |
-| v0.27 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v27/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.27 | Rimossa dal sito con la v0.28 | #31 | 12/12/2026 |
+| v0.28 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v28/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -684,6 +697,12 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 - Fumo 103/103, parità 715/715, regressione rapida 103/103. Nei 1.026 confronti tra i 19 fighter precedenti, risultati, tempi e mosse identici.
 - Nessuna telemetria, foto originale o test su telefono fisico.
 
+### v0.28 – Marcy, Nosky e Amos
+
+- Nessun nuovo fighter: roster da 21. Gigantografia di Marcy aggiornata, Speciale di Amos rifatta, ricariche di Amos e Nosky.
+- Fumo 103/103, parità 715/715, regressione rapida 103/103. Esiti, tempi e mosse identici in 918 confronti tra i 18 fighter non modificati.
+- Nessuna telemetria, foto originale o test su telefono fisico.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -833,6 +852,16 @@ Errori/timeout: 0
 | Facile | 52,0% | 54,3% |
 | Medio | 54,0% | 49,2% |
 | Difficile | 45,9% | 52,5% |
+
+---
+
+**Bilanciamento v0.28, 21 combattenti:** 71.400 incontri per difficoltà, 19.380 nuovi (Marcy, Nosky o Amos) e 52.020 precedenti invariati. Nessun errore o timeout. A Medio: Marcy 44,2%, Nosky 52,7%, Amos 49,3%. Fuori fascia 42–58% nel campione: Gian 59,4%, Edo Ar 39,5%. Ricalcolate le 6.800 partite di Marcy per ogni difficoltà dopo il ritocco delle gabbie.
+
+| Difficoltà | Marcy | Nosky | Amos |
+|---|---:|---:|---:|
+| Facile | 54,0% | 53,2% | 51,8% |
+| Medio | 44,2% | 52,7% | 49,3% |
+| Difficile | 57,6% | 41,8% | 62,1% |
 
 ---
 
