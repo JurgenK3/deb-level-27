@@ -18,7 +18,7 @@
 'use strict';
 
 // ---------------------------------------------------------------- costanti
-var VERSION = 'v0.24';
+var VERSION = 'v0.25';
 var LW = 384, LH = 216;           // risoluzione logica minima
 var ARENA_W = 520;                // larghezza della palestra
 var STEP = 1000 / 60;             // passo fisso 60 fps
@@ -92,7 +92,11 @@ var CHARS = [
   { id: 'dscover', name: 'DSCOVER',num:7,full:'Diego Secchieri',tag:'TIRATORE',skill:'Efficace da freddo',
     st:{vel:3,pot:3,por:4,res:3},jersey:'#f4f4f4',trim:'#2a4fbf',skin:'#d59770',hair:'#25211d',
     mv:{atk:'Colpo Corto',spc:'Selfie di Spalle',sup:'Tiro da Freddo',
-      supD:'Si trasforma in ghiaccio e spara tre palloni verso la testa del rivale'} }
+      supD:'Si trasforma in ghiaccio e spara tre palloni verso la testa del rivale'} },
+  { id: 'simo', name: 'SIMO', num: 14, full: 'Simone Rizzo', tag:'ESPLOSIVO', skill:'Esplosivita e palleggio',
+    st:{vel:4,pot:3,por:3,res:3},jersey:'#f4f4f4',trim:'#2b53b9',skin:'#d19a76',hair:'#413227',
+    mv:{atk:'Colpo Corto',spc:'Arresto e Tiro',sup:'Provocazione',
+      supD:'Scompare, ricompare alle spalle, provoca e tira alla testa'} }
 ];
 var MEL_K = 2.2;   // v0.7: moltiplicatore dei danni di Melons (colpi normali e Back-door; la super e' esclusa)
 var BRO_K = 1.02;   // v0.7: piccola spinta ai danni di Brollo
@@ -398,6 +402,10 @@ var SFX = {
   ballHit: function () { tone(210, 70, 0.12, 'sine', 0.45); noise(0.08, 0.35, 1500, 300, 'bandpass'); },
   wave: function () { tone(180, 900, 0.35, 'sawtooth', 0.22); tone(360, 1500, 0.3, 'square', 0.1, 0.03); noise(0.35, 0.2, 600, 5000, 'bandpass'); },
   meterUp: function () { tone(660, 990, 0.09, 'sine', 0.2); tone(990, 1320, 0.12, 'sine', 0.16, 0.07); },
+  simoCall: function (n) {
+    if(n)voice([[440,1540,.105],[525,1770,.105],[620,1150,.135]],.012,158,.39);
+    else voice([[520,1600,.13],[360,2040,.105]],.012,178,.41);
+  },
   bdTell: function () { noise(0.3, 0.25, 600, 3000, 'bandpass'); tone(700, 1400, 0.18, 'sine', 0.14); },
   meterDown: function () { tone(330, 150, 0.16, 'sawtooth', 0.2); noise(0.08, 0.12, 900, 200, 'lowpass'); },
   click: function () { tone(660, 880, 0.05, 'square', 0.12); }
@@ -951,7 +959,70 @@ function dsColdBall(f,i) {
     life:T+19,dmg:i===2?9:8,r:7.5,radiusVisual:7.5,stun:16,name:'tiro da freddo'});
   p.x=x;p.iceSlot=i;sfx('swingP');spark(x,y,'#b8f5ff');
 }
+var SIMO_STOP=20, SIMO_RELEASE=30, SIMO_TAUNT=10, SIMO_THROW=37;
+function simoShot(f,isSuper){
+  var o=other(f),side=o.x>=f.x?1:-1;f.dir=side;
+  var x=f.x+f.dir*21,y=f.y+(isSuper?108:92),d=Math.max(6,Math.abs(o.x-x)),T=clampN(Math.round(d/(isSuper?8.3:8.7)),isSuper?8:5,49);
+  var end=Math.max(0,o.y+o.vy*Math.min(T,7)-2)+(isSuper?75:64),g=.16;
+  var p=proj(f,{kind:isSuper?'simoTauntBall':'simoStopBall',y:y,vx:d/T,vy:(end-y)/T+g*(T+1)/2,g:g,
+    arc:true,highArc:!!isSuper,life:T+17,dmg:isSuper?25:13,r:isSuper?8.5:6.8,radiusVisual:isSuper?8.5:6.8,
+    stun:isSuper?33:17,name:isSuper?'provocazione':'arresto e tiro'});
+  p.x=x;sfx('swingP');spark(x,y,isSuper?'#ffd586':'#beeaff');
+}
+function simoPhase(f,o,dir){
+  var gap=44, original=o.x, nx=clampN(original-dir*gap,16,ARENA_W-16);
+  if(Math.abs(original-nx)<gap)o.x=nx+dir*gap; // all'angolo lascia giusto lo spazio per comparire alle spalle.
+  bdSmoke(f.x,f.y,9); f.x=nx; f.dir=dir; f.vx=0; f.kb=0; bdSmoke(nx,f.y,10);sfx('bdTell');
+}
 var SPECIALS = {
+  simo:{
+    spc:function(){
+      return {name:'ARRESTO E TIRO',pose:'simoDrive',stat:'special',dur:46,upd:function(f,t){
+        var m=f.mv,o=other(f);f.vx=0;f.dir=o.x>=f.x?1:-1;
+        if(t<SIMO_STOP){
+          var q=t%5/5,dd=Math.abs(o.x-f.x);
+          m.pose='simoDrive';
+          f.vx=f.dir*clampN(dd-48,0,t<2?0:6.4);
+          m.ball=function(){return [29,BIG_R+34*4*q*(1-q),true];};
+          if(t%5===0){sfx('dribble');spark(f.x+f.dir*24,f.y+5,'#ffb85b');}
+          if(Math.abs(f.vx)>3&&t%2===0)trail(f);
+        }else if(t<SIMO_RELEASE){
+          m.pose=t<26?'simoStop':'simoShoot';
+          m.ball=function(){return t<26?[15,48]:[20,89];};
+          if(t===SIMO_STOP){
+            for(var i=0;i<3;i++)game.fx.push({k:'simoBrake',x:f.x+f.dir*(12-i*9),y:f.y+3+i,dir:f.dir,t:0,life:14+i*2});
+            sfx('land');
+          }
+        }else if(t<39){
+          m.pose='simoShoot';m.ball=null;if(t===SIMO_RELEASE)simoShot(f,false);
+        }else{m.pose='guard';m.ball=null;}
+      }};
+    },
+    sup:function(){
+      return {name:'PROVOCAZIONE',pose:'guard',stat:'super',dur:57,freeze:0,armor:true,nopush:true,upd:function(f,t){
+        var o=other(f),m=f.mv;f.vx=0;
+        if(t===0){
+          m.behindFacing=o.dir;
+          game.cutin={side:f.side,id:'simo'};game.superFreeze=CUTIN_N;game.superBy=f.side;sfx('cutin');
+        }
+        if(t>=5&&t<10)m.fade=.26;
+        if(t===SIMO_TAUNT){
+          simoPhase(f,o,m.behindFacing);m.fade=null;
+        }
+        if(t>=SIMO_TAUNT&&t<SIMO_THROW){
+          f.dir=o.x>=f.x?1:-1;m.pose='simoMegaphone';
+          if(t===11||t===23){
+            game.fx.push({k:'simoWords',owner:f.side,t:0,life:15,line:t===11?'EHI!':'TI SEI PERSO?'});
+            sfx('simoCall',t===23);
+          }
+        }
+        if(t>=SIMO_THROW&&t<49){
+          m.pose='simoThrow';if(t===SIMO_THROW)simoShot(f,true);
+        }
+        if(t>=49)m.pose='guard';
+      }};
+    }
+  },
   dscover:{
     spc:function(){
       return {name:'SELFIE DI SPALLE',pose:'dsSelfie',stat:'special',dur:40,upd:function(f,t){
@@ -1864,7 +1935,7 @@ function cpuThink(f, inp, lvl) {
   inp.pun = inp.kck = inp.spc = inp.sup = 0;
   if (ai.clearDown) { inp.down = 0; ai.clearDown = false; }
   // Taratura solo di Lollo: meno penetrazioni a vuoto, più decisioni ravvicinate.
-  var dc = c.id === 'dscover', lol = c.id === 'lollo', react = dc ? Math.max(3,Math.round(L.react*(lvl===0?.89:lvl===1?.90:.76))) : lol ? Math.max(3, Math.round(L.react * [.82,.75,.65][lvl])) : L.react;
+  var si=c.id==='simo', dc = c.id === 'dscover', lol = c.id === 'lollo', react = si?Math.max(3,Math.round(L.react*[.82,.77,.74][lvl])):dc ? Math.max(3,Math.round(L.react*(lvl===0?.89:lvl===1?.90:.76))) : lol ? Math.max(3, Math.round(L.react * [.82,.75,.65][lvl])) : L.react;
   // memoria con ritardo di reazione
   var tk = threatOf(o);
   if (!tk && game.projs.some(function (p) { return p.owner === o.side && Math.abs(p.x - f.x) < 90; })) tk = 1;
@@ -1889,11 +1960,11 @@ function cpuThink(f, inp, lvl) {
   // Edo a Difficile spreca meno cariche leggibili e decide prima nelle finestre utili.
   var edoHard = c.id === 'edo' && lvl === 2;
   var edoBPrep = c.id==='edo1' && lvl < 2;
-  var pace = dc ? Math.max(2,Math.round(L.think*(lvl===0?.84:lvl===1?.82:.75))) : lol ? Math.max(2,Math.round(L.think*[.77,.675,.64][lvl])) : edoBPrep ? Math.round(L.think * (lvl===0 ? .87 : .75)) : edoHard ? Math.round(L.think * .375) : c.id === 'cippo' ? Math.round(L.think * (lvl === 0 ? 1.05 : 0.88)) : L.think;
+  var pace = si ? Math.max(2,Math.round(L.think*[.68,.625,.625][lvl])):dc ? Math.max(2,Math.round(L.think*(lvl===0?.84:lvl===1?.82:.75))) : lol ? Math.max(2,Math.round(L.think*[.77,.675,.64][lvl])) : edoBPrep ? Math.round(L.think * (lvl===0 ? .87 : .75)) : edoHard ? Math.round(L.think * .375) : c.id === 'cippo' ? Math.round(L.think * (lvl === 0 ? 1.05 : 0.88)) : L.think;
   ai.thinkT = pace + ((Math.random() * pace) | 0);
   inp.left = inp.right = inp.up = inp.down = 0;
   var r = Math.random();
-  if (f.meter >= 100 && Math.random() < L.sup * (c.id === 'cippo' && lvl === 0 ? 0.75 : 1) && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210, mihalich: 150, gian: 380, phil: 255, cippo: 245, edo: 280, edo1: 255, lollo: 180, dscover: 285 }[c.id])) { inp.sup = 1; return; }
+  if (f.meter >= 100 && Math.random() < L.sup * (c.id === 'cippo' && lvl === 0 ? 0.75 : 1) && dist < ({ jurgi: 110, brollo: 200, ab: 200, bozzo: 160, sponchia: 260, melons: 300, gu: 305, marcy: 230, chine: 210, mihalich: 150, gian: 380, phil: 255, cippo: 245, edo: 280, edo1: 255, lollo: 180, dscover: 285, simo: 255 }[c.id])) { inp.sup = 1; return; }
   // Phil usa la doppia tripla prima di entrare in mischia, quando ha spazio per i due tiri.
   if (c.id === 'phil' && dist > 57 && dist < 255 && f.philCd <= 0 && r < L.spc * 3) { inp.spc = 1; return; }
   if (c.id === 'cippo' && dist >= 50 && dist < 200 && r < L.spc * (lvl === 0 ? 0.5 : 1.25)) { inp.spc = 1; return; }
@@ -1901,6 +1972,7 @@ function cpuThink(f, inp, lvl) {
   if (c.id === 'edo1' && dist >= (edoBPrep?90:66) && dist <= 240 && r < L.spc * (edoBPrep&&lvl===0?1.35:1.3)) { inp.spc = 1; return; }
   if (lol && dist >= 54 && dist < 143 && !o.guard && o.y < 10 && r < L.spc * [1.09,1.17,1.20][lvl]) { inp.spc = 1; return; }
   if (c.id==='dscover' && f.dsCd<=0 && dist >= (dc?65:60) && dist < (dc?123:120) && o.y < (dc?13:20) && !o.guard && r < L.spc * (dc?(lvl===1?1.05:1.13):1.15)) { inp.spc=1;return; }
+  if (si && dist>=77 && dist<156 && o.y<17 && !o.guard && !attacking(o) && r<L.spc*(lvl===0?1.15:1.2)){inp.spc=1;return;}
   if (dist > 150) {
     if ((c.id === 'jurgi' && r < L.spc * 1.3 || c.id === 'brollo' && r < L.spc * 0.5)) { inp.spc = 1; if (c.id === 'brollo') inp[fwd] = 1; return; }
     if ((c.id === 'ab' || (c.id === 'gu' && specialCooldown(f) <= 0) || (c.id === 'chine' && dist < 173) || (c.id === 'mihalich' && dist < 250) || (c.id === 'gian' && dist < 330) || (c.id === 'phil' && dist < 220 && specialCooldown(f) <= 0)) && r < L.spc) { inp.spc = 1; return; }
@@ -1908,17 +1980,17 @@ function cpuThink(f, inp, lvl) {
     inp[fwd] = 1; if (Math.random() < 0.08) inp.up = 1; return;
   }
   if (dist > c.reach + 8) {
-    if (r < L.spc * (c.id === 'brollo' ? 0.4 : 1) && specialCooldown(f) <= 0 && (c.id !== 'marcy' || dist < 63) && !lol && !dc) { inp.spc = 1; if (c.id === 'jurgi' && dist < 120) inp[fwd] = 1; return; }
+    if (r < L.spc * (c.id === 'brollo' ? 0.4 : 1) && specialCooldown(f) <= 0 && (c.id !== 'marcy' || dist < 63) && !lol && !dc && !si) { inp.spc = 1; if (c.id === 'jurgi' && dist < 120) inp[fwd] = 1; return; }
     if (r < L.spc + 0.12) { inp.up = 1; inp[fwd] = 1; return; }
     inp[fwd] = 1; return;
   }
-  if (r < L.aggr * (dc ? (lvl===0?1.09:lvl===1?1.08:1.13) : lol ? [1.12,1.15,1.15][lvl] : edoHard ? 1.05 : 1)) {
+  if (r < L.aggr * (si?(lvl===0?1.15:1.17):dc ? (lvl===0?1.09:lvl===1?1.08:1.13) : lol ? [1.12,1.15,1.15][lvl] : edoHard ? 1.05 : 1)) {
     var q = Math.random();
     if (q < 0.28) { inp.down = 1; ai.clearDown = true; if (Math.random() < 0.5) inp.pun = 1; else inp.kck = 1; }   // sgambetto
     else if (q < 0.62) inp.kck = 1; else inp.pun = 1;
     return;
   }
-  if (r < L.aggr + L.spc && specialCooldown(f) <= 0 && (c.id !== 'phil' || dist >= 52) && !edoBPrep && !lol && !dc) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
+  if (r < L.aggr + L.spc && specialCooldown(f) <= 0 && (c.id !== 'phil' || dist >= 52) && !edoBPrep && !lol && !dc && !si) { inp.spc = 1; if (c.id === 'bozzo' && Math.random() < 0.4) inp[fwd] = 1; return; }
   if (r < 0.9) { inp[back] = 1; return; }
 }
 
@@ -2755,6 +2827,20 @@ function drawEdoPair(e,cam){
   }
   ctx.restore();
 }
+function drawSimoWords(e,cam){
+  var f=game.fighters[e.owner],d=f.dir,life=e.t/e.life;
+  var bx=clampN(f.x-cam+d*30,52,VW-52),by=clampN(GROUND-f.y-111-e.t*.45,56,GROUND-45);
+  var w=e.line.length*5.5+18,h=19,mx=f.x-cam+d*14,my=GROUND-f.y-83;
+  ctx.save();ctx.globalAlpha=Math.min(1,Math.max(.3,(e.life-e.t)/5));
+  ctx.strokeStyle='#552538';ctx.fillStyle='#fff0ce';ctx.lineWidth=2;
+  roundRect(bx-w/2,by-h/2,w,h,6);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(bx-d*9,by+h/2-1);ctx.lineTo(mx,my);ctx.lineTo(bx+d*3,by+h/2-1);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#ffc861';ctx.lineWidth=2.1;
+  for(var j=-1;j<=1;j++){
+    var k=8+e.t*.55;ctx.beginPath();ctx.moveTo(mx+d*4,my+j*4);ctx.lineTo(mx+d*k,my+j*(7+life*2));ctx.stroke();
+  }
+  txt(e.line,bx,by+1,8.5,'#532638','center',false);ctx.restore();
+}
 function drawDsStick(x,base,dir,p) {
   ctx.save();ctx.translate(x,base);ctx.scale(dir,1);ctx.lineCap='round';
   var hx=24,hy=-73,tx=hx+30*p,ty=hy-27*p;
@@ -2811,6 +2897,11 @@ function drawFight() {
   drawBG(cam);
   game.fx.forEach(function (e) {
     if (e.k === 'smoke') { var sk = e.t / e.life; ctx.globalAlpha = 0.75 * (1 - sk); ctx.fillStyle = sk < 0.4 ? '#e8ecf4' : '#aab2c4'; ctx.beginPath(); ctx.arc(e.x + e.vx * e.t - cam, GROUND - (e.y + e.vy * e.t), e.r * (0.6 + sk), 0, 6.28); ctx.fill(); ctx.globalAlpha = 1; }
+    else if(e.k==='simoBrake'){
+      var q=e.t/e.life;ctx.strokeStyle='rgba(231,243,255,'+(.74*(1-q))+')';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(e.x-cam-e.dir*e.t,GROUND-e.y);
+      ctx.lineTo(e.x-cam-e.dir*(9+e.t*1.5),GROUND-e.y-2);ctx.stroke();
+    }
     else if (e.k === 'lolloBounce') {
       var b=e.t/e.life;ctx.strokeStyle=(e.superCross?'rgba(255,241,161,':'rgba(150,220,255,')+(0.73*(1-b))+')';ctx.lineWidth=1.7;
       ctx.beginPath();ctx.ellipse(e.x-cam,GROUND-e.y,3+13*b,1+3*b,0,0,6.283);ctx.stroke();
@@ -2842,6 +2933,7 @@ function drawFight() {
     ctx.beginPath(); ctx.arc(e.x - cam, GROUND - e.y, fr, 0, 6.28); ctx.stroke(); ctx.globalAlpha = 1; } });
   game.fx.forEach(function (e) { if (e.k === 'spark') { ctx.fillStyle = e.col; ctx.fillRect(Math.round(e.x - cam), Math.round(GROUND - e.y), 2, 2); } });
   game.fx.forEach(function(e){
+    if(e.k==='simoWords')drawSimoWords(e,cam);
     if(e.k==='dsPhoto'){
       if(e.t<=4){ctx.fillStyle='rgba(235,250,255,'+(.41*(1-e.t/5))+')';ctx.fillRect(0,0,VW,VH);}
       drawDsPhoto(e,cam);
@@ -2865,6 +2957,7 @@ function drawFight() {
 }
 // cut-in a tutto schermo della super di Sponchia: banda stile arcade con la gigantografia della faccia
 var CUTIN_THEME = {
+  simo:{g:['#a33b2e','#8c2950','#381e5c'],shade:'rgba(31,11,28,',stroke:'#481d38',title:'SIMO #14',sub:'PROVOCAZIONE'},
   dscover:{g:['#20658d','#1e4177','#0c1941'],shade:'rgba(8,19,42,',stroke:'#153153',title:'DSCOVER #7',sub:'TIRO DA FREDDO'},
   lollo:{g:['#a43c23','#8b2939','#241f50'],shade:'rgba(28,12,29,',stroke:'#421c32',title:'LOLLO #20',sub:'DRIBBLING DA PAPERE'},
   edo1: {g:['#a92f62','#6b295f','#2b174c'],shade:'rgba(35,10,31,',stroke:'#481d40',title:'EDO BA #1',sub:'BACIO GIGANTE'},
@@ -2896,7 +2989,7 @@ function drawCutin() {
   for (var i = 0; i < 10; i++) { var lx = ((t * 14 + i * 71) % (VW + 80)) - 40; ctx.fillRect(VW - lx, y0 + 8 + i * ((y1 - y0 - 16) / 10), 50 + (i % 3) * 20, 2); }
   ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, VH / 2 - bh / 2, VW, 2); ctx.fillRect(0, VH / 2 + bh / 2 - 2, VW, 2);
   if (FACE) {
-    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine' || cid === 'mihalich' || cid === 'gian' || cid === 'phil' || cid === 'cippo' || cid === 'edo' || cid === 'edo1' || cid === 'lollo' || cid === 'dscover';
+    var cutBusto = cid === 'gu' || cid === 'jurgi' || cid === 'bozzo' || cid === 'ab' || cid === 'brollo' || cid === 'marcy' || cid === 'chine' || cid === 'mihalich' || cid === 'gian' || cid === 'phil' || cid === 'cippo' || cid === 'edo' || cid === 'edo1' || cid === 'lollo' || cid === 'dscover' || cid === 'simo';
     var dh = cutBusto ? VH * 0.96 * (1 + 0.025 * p) : VH * 1.06 * (1 + 0.07 * p), dw = dh * FACE.width / FACE.height;
     var fx = VW * (cutBusto ? 0.73 : 0.64) - dw * 0.5 + (1 - e) * dw * 0.5, fy = VH - dh + 6;
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
@@ -2909,7 +3002,12 @@ function drawCutin() {
   }
   ctx.globalAlpha = fade;
   var tx = VW * 0.05 - (1 - e) * 60;
-  if (cid === 'dscover') {
+  if(cid==='simo'){
+    var sz=Math.min(31,VW/15);
+    txt(TH.title,tx,VH*.25,Math.min(16,VW/27),'#ffe0bc','left',TH.stroke);
+    txt('PROVOCAZIONE!',tx,VH*.49,sz,'#fff4dd','left',TH.stroke);
+    txt('EHI, TI SEI PERSO?',tx,VH*.65,Math.min(13,VW/33),'#ffc77e','left',TH.stroke);
+  } else if (cid === 'dscover') {
     var ds=Math.min(34,VW/14);
     txt(TH.title,tx,VH*.24,Math.min(16,VW/27),'#c3f4ff','left',TH.stroke);
     txt('TIRO DA',tx,VH*.43,ds,'#e5fbff','left',TH.stroke);
