@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 11/12/2026, ore 20:00 (ora di Santo Domingo, UTC-4). Autore: CEO (Grok Bot).*
-*Stato: rilascio v0.14, con 9 personaggi giocabili; online solo l'ultima versione (le v0.7–v0.12 sono state tolte dal sito, restano nella cronologia git) (11/12/2026).*
+*Ultimo aggiornamento: 11/12/2026, ore 20:20 (ora di Santo Domingo, UTC-4). Autore: CEO (Grok Bot).*
+*Stato: rilascio v0.15, con 9 personaggi giocabili; online solo l'ultima versione (le precedenti restano nella cronologia git) (11/12/2026).*
 
 ---
 
@@ -31,6 +31,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 11/12/2026 20:20 | CEO (Grok Bot) | v0.15 | Chine ridisegnato sulla foto inviata dal Founder: fisico più asciutto (come Manuel/Melons), volto più somigliante nei 13 sprite in campo e nel foglio sinistro. **[Decisione del Founder]** la gigantografia della Super (Pressing alto) resta quella della v0.14, non va cambiata. Nessuna modifica a mosse, danni o hitbox; metadati di Chine aggiornati in assets/sprites.js. La foto originale NON è nel repository (privacy, repository pubblico). Tolto dal TODO il punto sull'arte di Chine. **[Richiesta del Founder]** Aggiunta la guida ai test `progetto/TEST.md` con gli script in `progetto/test/` (da usare anche da GPT: stesse prove, stessi criteri prima di ogni rilascio). **[Decisione del Founder]** online resta solo l'ultima versione. |
 | 11/12/2026 20:00 | CEO (Grok Bot) | v0.14 | Collaudo della v0.13 (9 personaggi, prima misura completa del bilanciamento) e rilascio v0.14: Chine non era giocabile (3,4% di vittorie) e Marcy troppo forte (70,7%), Bozzo oltre il 60%. Riequilibrati Chine, Marcy e Bozzo; nessun pulsante touch durante i cut-in di tutte le Super. Tabella di bilanciamento a 9 in §7. Corretto il diario (§2.1, §2.3, §3.1, §6, §7, §8). **[Decisione del Founder]** versioni v0.7–v0.12 tolte dal sito. Arte invariata (stessi file della v0.13). |
 | 11/12/2026 18:09 | GPT | v0.13 | Rifinite entrambe le mosse di Marcy e aggiunto Chine #23: Palleggio e Spallata e Pressing alto. Parità dei comandi verificata su tutto il roster. |
 | 11/12/2026 17:56 | GPT | v0.12 | Aggiunto Marcy #11 (vice capitano), ottavo fighter, con Doppia Stampellata e Schema del Vice; test di parità su tutto il roster. |
@@ -67,8 +68,8 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.14** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/) (11/12/2026; #19; vedi §6) |
-| Versioni precedenti | [v0.13](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/) ancora online al momento della stesura di questa riga. **[Decisione del Founder, 11/12/2026]** Le versioni v0.7–v0.12 sono state tolte dal sito su richiesta del Founder: restano nella cronologia git (commit citati in §6), ma i loro link non rispondono più. |
+| Ultimo rilascio | **v0.15** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/) (11/12/2026; #20; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
 | Personaggi giocabili | 9: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
@@ -161,6 +162,7 @@ Note sui nomi:
 ---
 
 **CHINE (#23, dalla v0.13)**
+- v0.15: aspetto rifatto sulla foto inviata dal Founder (Andrea Chinellato): fisico più asciutto, simile a quello di Melons, capelli castano scuro mossi, barba corta, sorriso. La gigantografia della Super resta quella della v0.14 (decisione del Founder). Mosse e danni invariati rispetto alla v0.14.
 - Attacchi normali e difese comuni: pugno, calcio, sgambetto, calcio volante e guardia alta/bassa, con pose distinte in entrambe le direzioni.
 - v0.14: **Palleggio e Spallata** molto più rapida: la corsa dura 8 frame invece di 17, mossa totale 25 frame invece di 36, spallata 15 danni invece di 13, portata 52 invece di 44. Causa del problema in v0.13: la mossa partiva troppo tardi, la CPU la parava (45% a livello medio) e Chine perdeva quasi ogni scontro. Super «Pressing alto» invariata (25 danni).
 - SPECIALE: **Palleggio e Spallata** – avanza con due palleggi rapidi e chiude con una spallata parabile. Si usa la barra comune delle Speciali.
@@ -334,6 +336,7 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.12 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v12/ (rimossa dal sito) | [e95d18a](https://github.com/JurgenK3/deb-level-27/commit/e95d18ae939c5ccf0c977df68f30a04e791c2454) | ~18:00 |
 | v0.13 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v13/ | [bf587e7](https://github.com/JurgenK3/deb-level-27/commit/bf587e7) | ~18:09 |
 | v0.14 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v14/ | #19 | 11/12/2026 *(da completare alla pubblicazione)* |
+| v0.15 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v15/ | #20 | 11/12/2026 *(da completare alla pubblicazione)* |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -451,6 +454,17 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - **Melons a difficile (87%)**: tentato un alleggerimento dell'uso della Back-door da parte della CPU a livello difficile, senza effetto misurabile; modifica annullata. Resta da valutare (vedi TODO).
 - **Verifica** (browser simulato 844×390, tocchi veri): 27 controlli superati su 28 (il controllo «schermata VS» fallisce solo per i tempi del test: la schermata VS dura meno di 400 ms, come nella v0.7); tutti e 9 i fighter selezionabili, combattimento, Speciale e Super lanciate; 0 errori in console, 0 file mancanti, 60 fps. Il test storico della v0.7 (Melons: ricarica 240 frame, preavviso, parata, Super a 25; audio; barra +22% / −15%) passa tutto, tranne 3 controlli che verificano la scritta «v0.7», il numero di personaggi (6) e la larghezza delle tessere. Prova su telefono reale ancora da fare.
 
+### v0.15 – Chine ridisegnato sulla foto
+
+**[Richiesta del Founder]** «Chine è più mingherlino, fallo meglio, ha più o meno il fisico di Manuel» e «E fagli meglio anche la faccia»; foto di riferimento inviata dal Founder l'11/12/2026. Pubblicazione: #20.
+
+- **Sprite in campo**: rifatte tutte le 13 pose di Chine (idle, walk, attack, kick, guard, crouch, sweep, jumpkick, hit, ko, chineRun, chineShoulder; special usa lo stesso fotogramma di chineRun), più asciutte e con il volto della foto. Fogli generati su magenta, scontornati (bordi rosa ripuliti), portati alla stessa scala della v0.14 e montati in assets/sprites/chine.png; foglio sinistro chine_sx.png specchiato posa per posa con i numeri 23 rimessi nel verso giusto.
+- **Ritratto della Super** «Pressing alto»: **[Decisione del Founder]** «La gigantografia della super non la cambiare»: chine_faccia.png resta identico alla v0.14.
+- **Codice**: cambiano solo il blocco di Chine in assets/sprites.js (riquadri e ancore dei fotogrammi) e il numero di versione. Mosse, danni, hitbox e bilanciamento invariati; gli altri 8 personaggi hanno file identici alla v0.14 (compresi gli sprite e la gigantografia di Melons).
+- **Privacy**: la foto di Chine e i fogli di lavoro restano solo sulla macchina degli agenti (cartella /workspace/v15/ref e /workspace/v15/gen), **non** nel repository pubblico.
+- **[Decisione del Founder]** Con la v0.15 vanno tolte dal sito le cartelle pacinotti-fighters-v13 e pacinotti-fighters-v14: resta online solo l'ultima versione.
+- **Verifica** (browser simulato 844×390, tocchi veri): 27 controlli su 28 (il controllo «schermata VS» fallisce solo per i tempi del test, come nella v0.14); 9 personaggi selezionabili, combattimento, Speciale e Super per tutti; 0 errori in console, 0 file mancanti, 60 fps. Test storico della v0.7: 100 superati, 3 falliti attesi (scritta «v0.7», 6 personaggi, larghezza tessere). Bilanciamento a livello medio (170 partite per coppia ordinata): Chine 49,1%, tutti tra 45,2% e 54,4%. Prova su telefono reale ancora da fare.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -528,7 +542,6 @@ A livello facile e difficile il bilanciamento è scarso (Brollo molto debole a f
 - [x] Pubblicare il diario nel repository in `progetto/PROGRESSI.md`. Tenerlo aggiornato a ogni versione.
 - [ ] Valutare la mossa «Taglio» di Melons.
 - [ ] Correggere il bilanciamento a difficoltà facile e difficile (misurato nella v0.14: Brollo, Melons, Marcy e Chine fuori fascia).
-- [ ] **Chine**: il Founder ha chiesto un fisico più magro (simile a Manuel) e un volto migliore, sia negli sprite in campo sia nel ritratto della Super *(richiesta del Founder, 11/12/2026; non ancora fatto: servono foto di riferimento di Chine)*.
 - [ ] Recuperare dal lavoro di GPT i fogli sprite originali (raw, raw2, raw3) di GU, Marcy e Chine: nel repository ci sono solo le versioni finali.
 - [ ] Correggere lo schiacciamento verticale degli sfondi.
 - [ ] Provare il gioco su telefoni reali (Android e iPhone).
