@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 11:14 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: v0.25, 18 combattenti, con Simo #14.*
+*Ultimo aggiornamento: 12/12/2026, ore 11:30 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.26, 19 combattenti, con Paolo #33 e la Speciale di Simo aggiornata.*
 
 ---
 
@@ -31,6 +31,9 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 11:30 | GPT | v0.26 | **[Decisione del Founder]** Approvata la pubblicazione della v0.26 al posto della v0.25. |
+| 12/12/2026 11:23 | GPT | v0.26 | **[Richiesta del Founder]** Paolo #33: Super «42km» dalla pista con tre attraversamenti uguali; due passaggi con la copia e 4 s di ricarica. |
+| 12/12/2026 11:21 | GPT | v0.26 | **[Richiesta del Founder]** La Speciale di Simo dà un piccolo danno al contatto durante la penetrazione anche se il tiro viene interrotto. |
 | 12/12/2026 11:14 | GPT | v0.25 | **[Decisione del Founder]** Approvata la pubblicazione della v0.25 al posto della v0.24. |
 | 12/12/2026 11:04 | GPT | v0.25 | **[Richiesta del Founder]** Simo #14: Provocazione con gigantografia, teletrasporto alle spalle e mani a megafono prima della pallonata; Speciale Arresto e Tiro. |
 | 12/12/2026 10:54 | GPT | v0.24 | **[Decisione del Founder]** Approvata la pubblicazione della v0.24 al posto della v0.23. |
@@ -88,9 +91,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.25** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v25/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24 e la v0.24 con la v0.25. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 18: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo, DSCOVER, Simo |
+| Ultimo rilascio | **v0.26** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v26/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20, la v0.20 con la v0.21, la v0.21 con la v0.22, la v0.22 con la v0.23, la v0.23 con la v0.24, la v0.24 con la v0.25 e la v0.25 con la v0.26. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 19: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba, Lollo, DSCOVER, Simo, Paolo |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -130,6 +133,7 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 20 | LOLLO | **Lorenzo Grava** | Regista, regia e palleggio (dalla v0.23) | 4 | 3 | 3 | 3 | 130 |
 | 7 | DSCOVER | **Diego Secchieri** | Tiratore, efficace da freddo (dalla v0.24) | 3 | 3 | 4 | 3 | 130 |
 | 14 | SIMO | **Simone Rizzo** | Esplosività e palleggio (dalla v0.25) | 4 | 3 | 3 | 3 | 130 |
+| 33 | PAOLO | **Paolo Zorzi** | Maratoneta, resistenza e corsa (dalla v0.26) | 4 | 3 | 3 | 4 | 140 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
@@ -264,6 +268,14 @@ Note sui nomi:
 - **Speciale: Arresto e Tiro.** Testa bassa, quattro palleggi forti, arresto a due piedi prima del tiro. Da fermo rilascia un solo pallone parabile (13 danni a segno).
 - **Super: Provocazione.** Gigantografia dallo sguardo provocatorio, teletrasporto sul lato alle spalle, mani a megafono con «EHI!» e «TI SEI PERSO?», poi una pallonata alta (26 danni, parabile in piedi). In angolo la coppia si riposiziona di quanto serve per lasciare spazio dietro.
 - Attacchi a terra e in aria e guardie in entrambi i versi. Joystick arcade e gli altri 17 fighter invariati.
+
+**Simo: revisione v0.26.** La penetrazione a testa bassa di Arresto e Tiro può colpire una sola volta (3 danni, parabili) prima dell'arresto. Se Simo viene fermato, l'urto già riuscito resta valido. Il tiro rimane da 13 danni; massimo 16 complessivi, con un solo guadagno di barra per Speciale. La Super non cambia.
+
+**PAOLO (#33, dalla v0.26)**
+
+- **Speciale: Doppio Passaggio.** Una copia si materializza dall'altra parte del rivale. Paolo passa alla copia, che accoglie e rimanda la palla: due traiettorie opposte, 6 danni ciascuna, parabili cambiando il lato della guardia. Conto alla rovescia touch di 4 secondi di combattimento (240 fotogrammi).
+- **Super: 42km.** Gigantografia, blocchi di partenza e corsia di pista. Paolo scatta in tre tratti, attraversa il rivale alternando verso e segnala 1/3, 2/3 e 3/3. Ogni attraversamento a segno fa 8 danni (massimo 24); prova anche sui due bordi.
+- Attacchi normali a terra e in salto e guardia nei due versi. Joystick arcade intatto.
 
 ## 4. Controlli e meccaniche
 
@@ -441,7 +453,8 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 | v0.22 | Rimossa dal sito con la v0.23 | #26 | 12/12/2026 |
 | v0.23 | Rimossa dal sito con la v0.24 | #27 | 12/12/2026 |
 | v0.24 | Rimossa dal sito con la v0.25 | #28 | 12/12/2026 |
-| v0.25 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v25/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.25 | Rimossa dal sito con la v0.26 | #29 | 12/12/2026 |
+| v0.26 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v26/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -642,6 +655,12 @@ Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): p
 - Fumo 91/91, parità 613/613, regressione rapida 103/103. 816 incontri dei 17 fighter precedenti identici. Joystick ricontrollato su tre viewport orizzontali.
 - Nessuna telemetria o foto originale nel gioco. Telefono fisico non verificato.
 
+### v0.26 – Paolo #33 e Speciale di Simo
+
+- Roster da 19 (10 + 9), Paolo con sprite dedicati e gigantografia, Simo con impatto singolo in penetrazione.
+- Fumo 95/95, parità 647/647, regressione rapida 103/103; 816 incontri comparati dei 17 fighter non toccati esattamente uguali.
+- Nessuna telemetria, foto originale o test su telefono fisico.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -771,6 +790,16 @@ Errori/timeout: 0
 | Facile | 50,2% | 21,4%–73,1% |
 | Medio | 50,7% | 41,8%–57,9% |
 | Difficile | 59,2% | 27,9%–86,5% |
+
+---
+
+**Bilanciamento v0.26, 19 combattenti:** 58.140 incontri per difficoltà, 11.900 nuovi (Paolo o Simo), 46.240 precedenti invariati. Errori/timeout: 0. A Medio: Paolo 54,9%, Simo 47,0%. Fuori fascia 42–58% nel campione: Gian 58,4%, Edo Ar 40,1%. Controlli indipendenti a Medio di 6.120 incontri ciascuno: Gian 58,9%, Edo Ar 39,4%, invariati.
+
+| Difficoltà | Paolo | Simo |
+|---|---:|---:|
+| Facile | 55,7% | 51,2% |
+| Medio | 54,9% | 47,0% |
+| Difficile | 47,1% | 60,7% |
 
 ---
 
