@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 07:05 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: rilascio v0.21 con Edo #2 e 14 personaggi giocabili. Online resta solo l’ultima versione.*
+*Ultimo aggiornamento: 12/12/2026, ore 09:28 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: v0.22 (15 combattenti), con Edo Ba #1 ed Edo Ar #2.*
 
 ---
 
@@ -31,6 +31,8 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 09:28 | GPT | v0.22 | **[Decisione del Founder]** Approvata la pubblicazione della v0.22 al posto della v0.21. |
+| 12/12/2026 09:15 | GPT | v0.22 | **[Richiesta del Founder]** Edo Ba #1: Doppia Sospensione e Big Labbroni con gigantografia. Il #2 si chiama Edo Ar; mosse, statistiche e IA invariate. |
 | 12/12/2026 07:05 | GPT | v0.21 | **[Decisione del Founder]** Approvato il rilascio di Edo con torri gemelle immaginarie in pietra e testa da toro durante la Speciale. Sostituisce la v0.20. |
 | 12/12/2026 07:04 | GPT | v0.21 | **[Richiesta del Founder]** Edo #2: testa da toro e Carica del Toro; Super Antiparabola con gigantografia e tiro obliquo rettilineo sulle torri gemelle immaginarie di pietra. |
 | 12/12/2026 06:47 | GPT | v0.20 | **[Decisione del Founder]** Approvato il rilascio della Raffica No Look corretta al posto della v0.19. |
@@ -78,9 +80,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.21** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v21/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20 e la v0.20 con la v0.21. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 14: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo |
+| Ultimo rilascio | **v0.22** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v22/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20 la v0.20 con la v0.21 e la v0.21 con la v0.22. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 15: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo Ar, Edo Ba |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -115,7 +117,8 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 13 | Gianmario Iadicicco | **GIAN** | Regista, passaggi filtranti (dalla v0.16) | 4 | 3 | 4 | 2 | 120 |
 | 22 | PHIL | **PHIL** | Tiratore (dalla v0.18) | 4 | 3 | 4 | 3 | 130 |
 | 24 | CIPPO | **CIPPO** | Ninja, inventiva (dalla v0.19) | 4 | 3 | 4 | 4 | 140 |
-| 2 | EDO | **EDO** | Toro, fisico imponente (dalla v0.21) | 3 | 3 | 3 | 4 | 140 |
+| 2 | EDO | **EDO AR** | Toro, fisico imponente (dalla v0.21) | 3 | 3 | 3 | 4 | 140 |
+| 1 | EDO BA | **EDO BA** | Tiratore, tecnica e leggerezza (dalla v0.22) | 4 | 3 | 3 | 3 | 130 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
@@ -217,10 +220,17 @@ Note sui nomi:
 
 ---
 
-**EDO (#2, dalla v0.21)**
+**EDO AR (#2, dalla v0.21)**
 - Attacchi base, parate e difese comuni nelle due direzioni.
 - SPECIALE: **Carica del Toro**. La testa si trasforma in quella di un toro, due scalciate, poi scatto in avanti con un singolo colpo parabile. Regole comuni della barra Speciale.
 - SUPER: **Antiparabola**. Gigantografia, tripla in diagonale senza arco, due torri gemelle di pietra inventate del palazzetto si sbriciolano in pixel. Un solo impatto se il rivale resta nella zona (25 PS misurati); barra piena necessaria.
+
+---
+
+**EDO BA (#1, dalla v0.22)**
+- Attacchi normali, parate e difese comuni nei due versi.
+- SPECIALE: **Doppia Sospensione**. Resta sospeso in aria per 27 fotogrammi attivi; rilascia due palloni prima di scendere. Due colpi parabili, 6 danni ciascuno nel collaudo.
+- SUPER: **Big Labbroni**. Gigantografia con labbra caricaturali, poi un bacio gigante a proiettile. Consuma barra piena, 25 danni in prova.
 
 ---
 
@@ -372,7 +382,7 @@ Nota: `LEGGIMI.md` dice «Nulla è stato pubblicato: la pubblicazione spetta al 
 
 **[Decisione del Founder, 11/12/2026]** Con la v0.14 sono state tolte dal sito le versioni **v0.7–v0.12** (cartelle pacinotti-fighters-v07 … v12): resta online solo l'ultima versione. Il codice di tutte le versioni resta nella cronologia git. Dove la tabella riporta «rimossa dal sito» il link non risponde più.
 
-Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo Domingo (UTC-4): per i primi rilasci, unione della PR; per i più recenti, verifica online indicativa.
+Rilasci dell'11 e del 12 dicembre 2026. Orari in ora di Santo Domingo (UTC-4): per i primi rilasci, unione della PR; per i più recenti, verifica online indicativa.
 
 | Versione | Link | PR / commit | Pubblicata (UTC-4) |
 |---|---|---|---|
@@ -396,7 +406,8 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.18 | Rimossa dal sito con la v0.19 | #22 | 12/12/2026 |
 | v0.19 | Rimossa dal sito con la v0.20 | #23 | 12/12/2026 |
 | v0.20 | Rimossa dal sito con la v0.21 | #24 | 12/12/2026 |
-| v0.21 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v21/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.21 | Rimossa dal sito con la v0.22 | #25 | 12/12/2026 |
+| v0.22 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v22/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -571,6 +582,12 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - Asset nuovi solo per Edo; 14 combattenti su due righe da sette. Altri fighter invariati.
 - Collaudo: Fumo 75/75, parità 477/477, regressione 103/103. 30.940 partite CPU per livello; Edo 46,4% a medio. Prima misura a medio: fuori fascia Gian al 58,4%. Ripetizione mirata su Gian (4.420 incontri): 55,8%. Gli altri combattenti non sono stati ritoccati.
 - Foto originale non inclusa; nessun test su telefono fisico.
+
+### v0.22 – Edo Ba #1
+
+- Edo Ba #1 distinto da Edo Ar #2; iniziative di bilanciamento limitate alla CPU del nuovo combattente. Il #2 cambia solo nome.
+- Collaudo: fumo 79/79, parità 511/511, regressione rapida 103/103, sprite e mosse mirate nei due versi. 35.700 incontri CPU per livello; Edo Ba al 54,4% a Medio.
+- Foto originale non inclusa; telefono fisico non verificato.
 
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
