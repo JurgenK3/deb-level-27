@@ -1,7 +1,7 @@
 # PACINOTTI FIGHTERS – Diario di progetto (PROGRESSI.md)
 
-*Ultimo aggiornamento: 12/12/2026, ore 06:47 (ora di Santo Domingo, UTC-4). Autore: GPT.*
-*Stato: rilascio v0.20 con la Raffica No Look di Cippo corretta e 13 personaggi giocabili. Online resta solo l’ultima versione.*
+*Ultimo aggiornamento: 12/12/2026, ore 07:05 (ora di Santo Domingo, UTC-4). Autore: GPT.*
+*Stato: rilascio v0.21 con Edo #2 e 14 personaggi giocabili. Online resta solo l’ultima versione.*
 
 ---
 
@@ -31,6 +31,8 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 | Data e ora (UTC-4) | Autore | Versione | Cosa è cambiato |
 |---|---|---|---|
+| 12/12/2026 07:05 | GPT | v0.21 | **[Decisione del Founder]** Approvato il rilascio di Edo con torri gemelle immaginarie in pietra e testa da toro durante la Speciale. Sostituisce la v0.20. |
+| 12/12/2026 07:04 | GPT | v0.21 | **[Richiesta del Founder]** Edo #2: testa da toro e Carica del Toro; Super Antiparabola con gigantografia e tiro obliquo rettilineo sulle torri gemelle immaginarie di pietra. |
 | 12/12/2026 06:47 | GPT | v0.20 | **[Decisione del Founder]** Approvato il rilascio della Raffica No Look corretta al posto della v0.19. |
 | 12/12/2026 06:43 | GPT | v0.20 | **[Richiesta del Founder]** Raffica No Look: Cippo di profilo rivolto dalla parte opposta al rivale; carica, passaggio sopra la testa e lancio all’indietro. Gigantografia, Scatto Ninja e gameplay invariati. |
 | 12/12/2026 06:36 | GPT | v0.19 | **[Decisione del Founder]** Approvata la pubblicazione della v0.19 al posto della v0.18. Collaudo completato secondo TEST.md. |
@@ -62,7 +64,7 @@ Il file deve bastare da solo a chi non ha mai visto il progetto: descrive cos'è
 
 **PACINOTTI FIGHTERS** è un picchiaduro **uno contro uno** in pixel art, nello stile dei cabinati dei primi anni '90, **pensato per il telefono tenuto in orizzontale** (il PC con la tastiera resta supportato). I lottatori sono **giocatori reali della squadra di basket Pacinotti Mestre**, ritratti con il loro consenso **[Decisione/conferma del Founder: l'11/12/2026 Jurgen ha scritto «Ps ho il consenso di tutti né lo hanno chiesto loro»]**. Il tono è goliardico e affettuoso: è un regalo per la squadra. Le mosse nascono dalle caratteristiche di gioco di ciascuno, trasformate in gesti del basket (tiro, schiacciata, passaggio, palleggio, taglio, stoppata, rimbalzo).
 
-La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **13** (Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo).
+La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `piano-gioco-v0.1.md` e `piano-gioco-v0.2.md`). Il gioco oggi ne contiene **14** (Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo).
 
 ### 2.2 Tecnologia e hosting
 
@@ -76,9 +78,9 @@ La rosa completa della squadra conta 21 giocatori (schede nel piano di gioco `pi
 
 | Voce | Stato |
 |---|---|
-| Ultimo rilascio | **v0.20** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v20/) (12/12/2026; vedi §6) |
-| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19 e la v0.19 con la v0.20. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
-| Personaggi giocabili | 13: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo |
+| Ultimo rilascio | **v0.21** – [Gioca su GitHub Pages](https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v21/) (12/12/2026; vedi §6) |
+| Versioni precedenti | **[Decisione del Founder, 11/12/2026]** Online resta solo l'ultima versione: le v0.7–v0.12 sono state tolte dal sito con la v0.14, le v0.13 e v0.14 con la v0.15, la v0.15 con la v0.16, la v0.16 con la v0.17, la v0.17 con la v0.18, la v0.18 con la v0.19, la v0.19 con la v0.20 e la v0.20 con la v0.21. Restano tutte nella cronologia git (commit e PR in §6), ma i loro link non rispondono più. |
+| Personaggi giocabili | 14: Jurgi, Brollo, AB, Sponchia, Bozzo, Melons, GU, Marcy, Chine, Mihalich, Gian, Phil, Cippo, Edo |
 | Campi | 6 + «Casuale» |
 | Modalità | Giocatore contro CPU, con difficoltà FACILE / MEDIO / DIFFICILE scelta dal titolo |
 
@@ -113,6 +115,7 @@ Statistiche da 1 a 5: **Vel** velocità, **Pot** potenza, **Por** portata, **Res
 | 13 | Gianmario Iadicicco | **GIAN** | Regista, passaggi filtranti (dalla v0.16) | 4 | 3 | 4 | 2 | 120 |
 | 22 | PHIL | **PHIL** | Tiratore (dalla v0.18) | 4 | 3 | 4 | 3 | 130 |
 | 24 | CIPPO | **CIPPO** | Ninja, inventiva (dalla v0.19) | 4 | 3 | 4 | 4 | 140 |
+| 2 | EDO | **EDO** | Toro, fisico imponente (dalla v0.21) | 3 | 3 | 3 | 4 | 140 |
 
 Note sui nomi:
 - **BROLLO**: nel piano di gioco il suo soprannome era «BERTO»; nel gioco è «BROLLO».
@@ -211,6 +214,13 @@ Note sui nomi:
 - Attacchi normali e difese comuni; pose destre e sinistre.
 - SPECIALE: **Scatto Ninja**. Scende a terra, si dà lo slancio con le mani, ricade sui piedi e tira una pallonata parabile.
 - SUPER: **Raffica No Look**. Barra piena e gigantografia, poi volta le spalle all'avversario e lancia cinque palloni sopra la testa nel verso opposto al busto. Danno verificato contro bersaglio fermo: 25 se entrano tutti.
+
+---
+
+**EDO (#2, dalla v0.21)**
+- Attacchi base, parate e difese comuni nelle due direzioni.
+- SPECIALE: **Carica del Toro**. La testa si trasforma in quella di un toro, due scalciate, poi scatto in avanti con un singolo colpo parabile. Regole comuni della barra Speciale.
+- SUPER: **Antiparabola**. Gigantografia, tripla in diagonale senza arco, due torri gemelle di pietra inventate del palazzetto si sbriciolano in pixel. Un solo impatto se il rivale resta nella zona (25 PS misurati); barra piena necessaria.
 
 ---
 
@@ -385,7 +395,8 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 | v0.17 | Rimossa dal sito con la v0.18 | `9bb537b` | 12/12/2026 |
 | v0.18 | Rimossa dal sito con la v0.19 | #22 | 12/12/2026 |
 | v0.19 | Rimossa dal sito con la v0.20 | #23 | 12/12/2026 |
-| v0.20 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v20/ | PR di pubblicazione con questo diario | 12/12/2026 |
+| v0.20 | Rimossa dal sito con la v0.21 | #24 | 12/12/2026 |
+| v0.21 | https://jurgenk3.github.io/deb-level-27/pacinotti-fighters-v21/ | PR di pubblicazione con questo diario | 12/12/2026 |
 
 ### v0.1 – prima versione giocabile («tappa 1»)
 - 5 personaggi: Jurgi, Brollo, AB, Sponchia, Bozzo. Un solo campo (Palazzetto).
@@ -555,6 +566,12 @@ Tutte le versioni sono state pubblicate l'**11/12/2026**. Orari in ora di Santo 
 - **Collaudo:** statico e arte senza errori; fumo 71/71, parità 443/443, regressione rapida 103/103. Verifica mirata nei due versi e 936 partite CPU replicate per versione con gli stessi semi: esiti, round, durata e conteggi mosse identici.
 - **Telefono fisico:** non verificato.
 
+### v0.21 – Edo #2
+
+- Asset nuovi solo per Edo; 14 combattenti su due righe da sette. Altri fighter invariati.
+- Collaudo: Fumo 75/75, parità 477/477, regressione 103/103. 30.940 partite CPU per livello; Edo 46,4% a medio. Prima misura a medio: fuori fascia Gian al 58,4%. Ripetizione mirata su Gian (4.420 incontri): 55,8%. Gli altri combattenti non sono stati ritoccati.
+- Foto originale non inclusa; nessun test su telefono fisico.
+
 ### Altre decisioni e richieste del Founder
 - Gioco pensato per il telefono: «Fai mosse semplici ma diverse per tutti perché si giocherà da telefono» (11/12/2026).
 - Consenso dei compagni confermato (11/12/2026).
@@ -645,6 +662,21 @@ Errori/timeout: 0
 | facile | 26520 | 55,2 | 21,4 | 43,6 | 49,6 | 53,9 | 74,4 | 58,8 | 55,5 | 34,8 | 60,4 | 46,7 | 44,2 | 51,4 |
 | medio | 26520 | 51,6 | 50,3 | 47,6 | 47,6 | 43,4 | 50 | 47,9 | 51,9 | 48,8 | 54,2 | 58,2 | 50,6 | 47,7 |
 | difficile | 26520 | 39 | 69,5 | 52,2 | 50,6 | 38,3 | 87,1 | 47 | 26,1 | 49,3 | 37 | 49,5 | 55,8 | 48,6 |
+
+---
+
+**Bilanciamento v0.21, 14 combattenti:** 30.940 partite a difficoltà. Gian al 58,4% a Medio nella prima misura, 55,8% nel ricontrollo di 4.420 incontri senza modifiche al personaggio.
+
+| Versione | Partite | Jurgi | Brollo | AB | Sponchia | Bozzo | Melons | GU | Marcy | Chine | Mihalich | Gian | Phil | Cippo | Edo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v0.21 facile | 30940 | 54,9 | 19,9 | 43,3 | 48,8 | 54,5 | 73,3 | 59,3 | 55,5 | 35,8 | 60,4 | 45,7 | 42,7 | 50,6 | 55,3 |
+| v0.21 medio | 30940 | 51,2 | 51,9 | 48,2 | 47,6 | 43,4 | 49 | 48,4 | 53,2 | 49,3 | 55,4 | 58,4 | 48,8 | 48,9 | 46,4 |
+| v0.21 difficile | 30940 | 41 | 72,2 | 53 | 46 | 33,6 | 87 | 46,9 | 26,5 | 53,3 | 38 | 52,4 | 54,5 | 46,5 | 48,9 |
+
+Livello medio, fascia 42-58%: FUORI FASCIA: gian 58.4
+Livello facile, fuori 42-58%: brollo 19.9, melons 73.3, gu 59.3, chine 35.8, mihalich 60.4
+Livello difficile, fuori 42-58%: jurgi 41, brollo 72.2, bozzo 33.6, melons 87, marcy 26.5, mihalich 38
+Errori/timeout: 0
 
 ---
 
